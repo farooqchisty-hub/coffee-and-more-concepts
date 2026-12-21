@@ -134,6 +134,19 @@
     OP.stream = { measure };
   }
 
+  /* open or closed right now, worked out from the listed hours in Hyderabad time */
+  const OPEN = { banjara: [7 * 60, 27 * 60, '3 am', '7 am'], hitech: [10 * 60 + 30, 23 * 60, '11 pm', '10:30 am'] };
+  try {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    const now = (+p.find((x) => x.type === 'hour').value % 24) * 60 + +p.find((x) => x.type === 'minute').value;
+    document.querySelectorAll('[data-open]').forEach((el) => {
+      const o = OPEN[el.dataset.open]; if (!o) return;
+      const open = (now >= o[0] && now < o[1]) || now + 1440 < o[1];
+      el.textContent = open ? 'Open now by its listed hours, until ' + o[2] : 'Closed now by its listed hours, opens ' + o[3];
+      el.classList.toggle('shut', !open);
+    });
+  } catch (e) {}
+
   /* footer facts, from the one data file */
   const C = window.CNM;
   if (C) document.querySelectorAll('[data-house]').forEach((el) => {

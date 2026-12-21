@@ -199,6 +199,9 @@ html:not(.js) .film,html:not(.motion) .film{display:none}
 .houses .head .d2{background:var(--ink);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.08em .2em}
 @media (max-width:720px){.houses .l .house{justify-items:start}.houses .l .acts{justify-content:flex-start}.houses .head{text-align:left;padding-left:56px}.houses .house{max-width:none}}
 
+.open{display:block;font-size:13px;color:var(--pour-hi);margin-top:2px}
+.open.shut{color:var(--dim)}
+.open:empty{display:none}
 /* last drop + footer */
 .last{display:grid;justify-items:center;text-align:center;gap:26px;padding:clamp(120px,20vw,280px) var(--gut) 70px}
 .last .sign{width:clamp(170px,24vw,320px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 90px rgba(220,110,40,.42),0 0 0 1px rgba(255,194,122,.3)}
