@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu | Coffee &amp; More, Hyderabad</title>
+<meta name="description" content="The Coffee &amp; More menu with listed prices for Banjara Hills and Hitech City.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0706">
+<link rel="icon" href="../media/seal.png">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+</head>
+<body>
+<a class="vh" href="#main">Skip to content</a>
+<canvas id="stream" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html"><img src="../media/seal.png" alt="" width="34" height="34">Coffee &amp; More</a>
+  <button class="nav-t" aria-expanded="false" aria-controls="nav-l">Menu</button>
+  <ul id="nav-l"><li><a href="index.html">The pour</a></li><li><a href="menu.html" aria-current="page">Menu</a></li><li><a href="spill.html">The spill</a></li><li><a href="story.html">Story</a></li><li><a href="visit.html">Visit</a></li></ul>
+</header>
+<main id="main">
+
+<section class="surface">
+  <canvas aria-hidden="true"></canvas>
+  <h1 class="d1" data-pour="0.3">Menu</h1>
+  <p class="lede" data-in style="--d:.8s">Two houses, two menus. Pick yours.</p>
+</section>
+<div class="mbar">
+  <div class="row">
+    <div class="seg" role="group" aria-label="Choose a house">
+      <button type="button" data-house-btn="banjara" aria-pressed="true">Banjara Hills</button>
+      <button type="button" data-house-btn="hitech" aria-pressed="false">Hitech City</button>
+    </div>
+    <nav class="cats" aria-label="Menu sections"></nav>
+  </div>
+</div>
+<p class="mnote small" data-pnote style="padding-top:26px"></p>
+<div class="mlist" aria-live="polite"></div>
+<noscript><p class="mnote">The menu list needs JavaScript. The full menus are also on <a href="https://www.zomato.com/hyderabad/coffee-and-more-banjara-hills/order">Zomato for Banjara Hills</a> and <a href="https://www.zomato.com/hyderabad/coffee-and-more-madhapur/order">Zomato for Hitech City</a>.</p></noscript>
+
+<section class="range">
+  <h2 class="d2" data-pour>Hot chocolate, four ways.</h2>
+  <p class="lede" data-in style="margin-top:18px;max-width:46ch">Each cup comes topped with a chocolate-dipped cookie stick.</p>
+  <ul data-range></ul>
+</section>
+
+<section class="feed">
+  <div>
+    <h2 class="d3" data-pour>Seen on the feed.</h2>
+    <p class="lede" data-in style="margin-top:18px">These show up on the shop’s Instagram but not on its delivery listings, so there is no price to print. Ask at the counter.</p>
+  </div>
+  <ul data-feed></ul>
+</section>
+<div class="mend"><p class="small" style="max-width:60ch">The counter has the final word on price and availability.</p><a class="btn" href="visit.html">Find us</a></div>
+
+</main>
+<footer>
+  <div>
+    <a class="brand" href="index.html"><img src="../media/seal.png" alt="" width="34" height="34">Coffee &amp; More</a>
+    <p style="margin-top:12px">Where Moments Brew.</p>
+    <p class="small" style="margin-top:10px;max-width:38ch">A concept site. Addresses, hours and prices come from the shop's Instagram and public listings, checked 21 December 2026.</p>
+  </div>
+  <div><h3>Banjara Hills</h3><ul><li>Bhasker Plaza, Road No. 1</li><li>7 am to 3 am, every day</li><li><a href="tel:+917032516999">+91 70325 16999</a></li></ul></div>
+  <div><h3>Hitech City</h3><ul><li>Meera One, Madhapur</li><li>10:30 am to 11 pm, every day</li><li><a href="tel:+917995559764">+91 79955 59764</a></li></ul></div>
+  <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/coffeeandmoreind/" rel="noopener">Instagram</a></li></ul></div>
+</footer>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/SplitText.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../shared/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
