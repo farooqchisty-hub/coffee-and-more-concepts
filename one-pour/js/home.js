@@ -12,14 +12,14 @@
     c.width = small ? 432 : 720; c.height = small ? 768 : 1280;
     const imgs = new Array(N), tEl = film.querySelector('[data-t]'), bar = film.querySelector('.clock b');
     const beats = [...film.querySelectorAll('.beat')].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
-    let loaded = 0, want = 0, shown = -1;
+    let loaded = 0, want = 0, shown = -1, settled = false;
     const paint = () => {
       let i = want; while (i > 0 && !imgs[i]) i--;          // nearest frame already here
       if (!imgs[i] || i === shown) return;
       x.drawImage(imgs[i], 0, 0, c.width, c.height); shown = i;
     };
     const clock = (p) => {
-      if (loaded < N) tEl.textContent = 'Loading film ' + Math.round((loaded / N) * 100) + '%';
+      if (loaded < N && !settled) tEl.textContent = 'Loading film ' + Math.round((loaded / N) * 100) + '%';
       else { const s = want / 8; tEl.textContent = '00:' + (s < 10 ? '0' : '') + s.toFixed(1); }
       bar.style.setProperty('--p', p);
     };
@@ -35,6 +35,9 @@
       for (let i = 0; i < N; i += 8) order.push(i);
       for (let i = 0; i < N; i++) if (i % 8) order.push(i);
       for (let k = 0; k < order.length; k += 6) { await Promise.all(order.slice(k, k + 6).map(load)); clock(st.progress); }
+      const missed = order.filter((i) => !imgs[i]);            // one more try for any frame the host dropped
+      for (let k = 0; k < missed.length; k += 3) await Promise.all(missed.slice(k, k + 3).map(load));
+      settled = true; clock(st.progress);
     })();
     const st = ScrollTrigger.create({
       trigger: film, start: 'top top', end: () => '+=' + innerHeight * 5, pin: true, scrub: 0.5, anticipatePin: 1,
