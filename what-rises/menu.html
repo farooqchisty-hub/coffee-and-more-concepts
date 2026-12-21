@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The menu. Coffee &amp; More, Hyderabad.</title>
+<meta name="description" content="The Coffee &amp; More menu with prices, for the Banjara Hills counter and the Hitech City room, sorted by why you came.">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="../media/seal.png">
+<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>(function(r){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js');setTimeout(function(){if(!window.__ready)r.classList.remove('js')},5000)}})(document.documentElement)</script>
+<script defer src="../shared/data.js"></script>
+<script defer src="../vendor/gsap.min.js"></script>
+<script defer src="../vendor/ScrollTrigger.min.js"></script>
+<script defer src="../vendor/SplitText.min.js"></script>
+<script defer src="../vendor/lenis.min.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/menu.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="nav__brand" href="index.html" aria-label="Coffee &amp; More, home"><i class="nav__seal" aria-hidden="true"></i><span>Coffee &amp; More</span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">The Cup</a>
+    <a href="menu.html" aria-current="page">Menu</a>
+    <a href="window.html">The Window</a>
+    <a href="story.html">Story</a>
+    <a href="visit.html">Visit</a>
+  </nav>
+</header>
+
+<main id="main" class="menu-page">
+
+  <header class="page-head">
+    <h1 data-rise>The menu, by <em>reason.</em></h1>
+    <p data-fade>Pick a house first. The counter and the room do not serve the same things, or at the same prices.</p>
+  </header>
+
+  <div class="mbar" id="mbar" hidden>
+    <div class="seg" role="group" aria-label="Which house">
+      <button type="button" data-house-btn="banjara" aria-pressed="true">Banjara Hills <small>the counter</small></button>
+      <button type="button" data-house-btn="hitech" aria-pressed="false">Hitech City <small>the room</small></button>
+    </div>
+    <div class="seg" role="group" aria-label="How to sort">
+      <button type="button" data-sort-btn="reason" aria-pressed="true">By reason</button>
+      <button type="button" data-sort-btn="listed" aria-pressed="false">As listed</button>
+    </div>
+  </div>
+
+  <div class="mwrap">
+    <p class="mnote" id="priceNote" aria-live="polite"></p>
+    <div id="menu">
+      <noscript>
+        <p class="mnote">This page draws the menu with JavaScript. Both menus are also on Zomato: <a class="link" href="https://www.zomato.com/hyderabad/coffee-and-more-banjara-hills/order">the Banjara Hills counter</a> and <a class="link" href="https://www.zomato.com/hyderabad/coffee-and-more-madhapur/order">the Hitech City room</a>.</p>
+      </noscript>
+    </div>
+  </div>
+
+  <section class="hc" id="hot-chocolate">
+    <header class="hc__head">
+      <h2 data-rise>Four ways to cuddle <em class="up">up</em></h2>
+      <p data-fade>The hot chocolate range, in the shop&rsquo;s own words: winter&rsquo;s best excuse to cuddle up with a cup.</p>
+    </header>
+    <div class="hc__grid">
+      <article class="hc__cup">
+        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-classic.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-classic.webp" width="840" height="600" loading="lazy" alt="Classic hot chocolate from above, dusted with cocoa, with a cookie stick"></figure>
+        <h3 data-cnm="hotChocolate.0.name">Classic</h3>
+        <p data-cnm="hotChocolate.0.note">Rich, creamy and timeless.</p>
+      </article>
+      <article class="hc__cup">
+        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-orange.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-orange.webp" width="840" height="600" loading="lazy" alt="Orange hot chocolate from above, with orange zest and a cookie stick"></figure>
+        <h3 data-cnm="hotChocolate.1.name">Orange</h3>
+        <p data-cnm="hotChocolate.1.note">A zesty twist on a favourite.</p>
+      </article>
+      <article class="hc__cup hc__cup--low">
+        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-nutella.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-nutella.webp" width="840" height="600" loading="lazy" alt="Hot chocolate from above, with cream, chocolate drizzle and a cookie stick"></figure>
+        <h3 data-cnm="hotChocolate.2.name">Nutella</h3>
+        <p data-cnm="hotChocolate.2.note">Silky, nutty and drizzled with chocolate.</p>
+      </article>
+      <article class="hc__cup hc__cup--low">
+        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-snickers.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-snickers.webp" width="840" height="600" loading="lazy" alt="Hot chocolate from above, with caramel, peanuts and a cookie stick"></figure>
+        <h3 data-cnm="hotChocolate.3.name">Snickers</h3>
+        <p data-cnm="hotChocolate.3.note">Caramel, peanuts and pure indulgence.</p>
+      </article>
+    </div>
+    <p class="hc__note" data-fade data-house="banjara"><span data-cnm="hotChocolateNote">Each cup comes topped with a chocolate-dipped cookie stick.</span> The Banjara Hills listing prices two of the four: <span data-item="Hot Chocolate">Hot Chocolate at <span class="p">170</span></span> and <span data-item="Nutella Hot Chocolate">Nutella Hot Chocolate at <span class="p">190</span></span>. Ask at the counter about the other two.</p>
+  </section>
+
+  <section class="feed">
+    <div class="feed__copy">
+      <h2 data-rise>Seen on the feed.</h2>
+      <p data-fade>These are on the shop&rsquo;s Instagram but not on the delivery listings we read, so they carry no prices here. Ask at the counter.</p>
+      <ul class="feed__list" id="feedList">
+        <li>Mango Peach Boba</li>
+        <li>Taro Boba</li>
+        <li>Iced Mocha Boba Latte</li>
+        <li>Momos</li>
+        <li>Paya Soup (Hitech City)</li>
+        <li>Red Bull Iced Coffee</li>
+        <li>Red Velvet Cloud Cake</li>
+        <li>Molten Chocolate Cookie</li>
+        <li>Almond Croissant</li>
+        <li>Soft-serve sundaes</li>
+      </ul>
+    </div>
+    <div class="feed__cuts" aria-hidden="true">
+      <img src="../media/cut/croissant.webp" width="811" height="428" loading="lazy" alt="">
+      <img src="../media/cut/sundae.webp" width="420" height="829" loading="lazy" alt="">
+      <img src="../media/cut/cookie.webp" width="837" height="596" loading="lazy" alt="">
+    </div>
+  </section>
+
+  <p class="final" data-fade data-cnm="priceNote.all">The counter has the final word on price and availability.</p>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__grid">
+    <div>
+      <p class="foot__line" data-cnm="line">Where Moments Brew</p>
+      <p class="foot__src">The shop&rsquo;s own sign-off, from its reels.</p>
+    </div>
+    <div>
+      <h2><span data-cnm="houses.0.name">Banjara Hills</span> <small>the counter</small></h2>
+      <address><span data-cnm="houses.0.address">B4 &amp; B5, Bhasker Plaza<br> Road No. 1, Banjara Hills<br> Hyderabad 500034</span><br><span data-cnm="houses.0.hours">7 am to 3 am, every day</span><br><a href="tel:+917032516999" data-cnm-href="houses.0.tel" data-tel><span data-cnm="houses.0.phone">+91 70325 16999</span></a></address>
+    </div>
+    <div>
+      <h2><span data-cnm="houses.1.name">Hitech City</span> <small>the room</small></h2>
+      <address><span data-cnm="houses.1.address">Ground Floor, Meera One<br> Image Gardens Road, Madhapur<br> Hyderabad 500081</span><br><span data-cnm="houses.1.hours">10:30 am to 11 pm, every day</span><br><a href="tel:+917995559764" data-cnm-href="houses.1.tel" data-tel><span data-cnm="houses.1.phone">+91 79955 59764</span></a></address>
+    </div>
+  </div>
+  <div class="foot__base">
+    <p>Hours, phones and prices are as listed on <span data-cnm="checked">21 December 2026</span>. Call before a late visit.</p>
+    <p>A concept build, not the shop&rsquo;s official site. Photographs and film from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

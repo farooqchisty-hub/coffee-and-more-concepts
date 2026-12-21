@@ -15,7 +15,7 @@ window.CNM = {
       address: ['B4 & B5, Bhasker Plaza', 'Road No. 1, Banjara Hills', 'Hyderabad 500034'],
       near: 'Next to HDFC Bank',
       hours: '7 am to 3 am, every day',
-      hoursNote: 'As listed on Zomato. Regulars say it rarely shuts.',
+      hoursNote: 'As listed on Zomato. Some reviewers say it is open round the clock.',
       phone: '+91 70325 16999', tel: '+917032516999',
       map: 'https://www.google.com/maps/search/?api=1&query=17.412063,78.4499134',
       order: 'https://www.zomato.com/hyderabad/coffee-and-more-banjara-hills/order'
