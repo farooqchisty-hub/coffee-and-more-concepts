@@ -7,12 +7,17 @@
 
   /* Which listing category answers which reason. Every category appears exactly once per house. */
   var REASONS = [
-    { verb: 'To wake', cats: { banjara: ['Hot coffee'], hitech: ['Coffee', 'Breakfast'] } },
-    { verb: 'To make', cats: { banjara: ['Hot chocolate', 'Bakes'], hitech: ['Pancakes, waffles, churros'] } },
-    { verb: 'To catch', cats: { banjara: ['Milkshakes', 'Coolers'], hitech: ['Small plates', 'Pizza and burgers'] } },
+    { verb: 'To wake', cats: { banjara: ['Hot coffee'], hitech: ['Coffee', 'Breakfast'] },
+      pic: { banjara: ['espresso', 'An espresso with crema on a white saucer', 612, 760], hitech: ['frenchtoast', 'A stack of French toast with butter melting on top', 760, 510] } },
+    { verb: 'To make', cats: { banjara: ['Hot chocolate', 'Bakes'], hitech: ['Pancakes, waffles, churros'] },
+      pic: { banjara: ['hc-orange', 'Orange hot chocolate from above with a cookie stick', 760, 760], hitech: ['waffle', 'A waffle with ice cream and syrup', 612, 760] } },
+    { verb: 'To catch', cats: { banjara: ['Milkshakes', 'Coolers'], hitech: ['Small plates', 'Pizza and burgers'] },
+      pic: { banjara: ['coolers', 'Three tall coolers beaded with water', 760, 510], hitech: ['pizza', 'A Margherita pizza with one slice pulled away', 760, 760] } },
     { verb: 'To hole', cats: { banjara: [], hitech: ['Soup and salad', 'Pasta', 'Rolls and sandwiches', 'Rice plates'] },
+      pic: { banjara: null, hitech: ['rice', 'A rice plate with a bowl of curry on a long counter', 760, 510] },
       empty: { banjara: 'The counter has no chairs, so there is nothing to hole up with here. The room in Hitech City has the chairs and the kitchen.' } },
-    { verb: 'To stay', cats: { banjara: ['Cold coffee', 'From the grill'], hitech: ['Iced'] } }
+    { verb: 'To stay', cats: { banjara: ['Cold coffee', 'From the grill'], hitech: ['Iced'] },
+      pic: { banjara: ['coldcoffee', 'A tall glass of cold coffee, milk swirling into it', 612, 760], hitech: ['frappe', 'A frappe with chocolate running down the glass', 612, 760] } }
   ];
   ['banjara', 'hitech'].forEach(function (h) {
     var used = [].concat.apply([], REASONS.map(function (r) { return r.cats[h]; }));
@@ -32,20 +37,26 @@
     var frag = document.createDocumentFragment(), list = CNM.menu[state.house];
     var find = function (n) { return list.filter(function (c) { return c.cat === n; })[0]; };
     if (state.sort === 'listed') {
-      var g = el('section', 'mgroup mgroup--flat'); g.appendChild(el('h2', '', 'As listed'));
+      var g = el('section', 'mgroup mgroup--flat'), fs = el('div', 'mside'); fs.appendChild(el('h2', '', 'As listed')); g.appendChild(fs);
       var cols = el('div', 'mcols'); list.forEach(function (c) { cols.appendChild(catBlock(c)); }); g.appendChild(cols); frag.appendChild(g);
       return frag;
     }
     REASONS.forEach(function (r) {
-      var g = el('section', 'mgroup'), h = el('h2');
-      h.appendChild(document.createTextNode(r.verb + ' ')); h.appendChild(el('em', 'up', 'up')); g.appendChild(h);
-      var names = r.cats[state.house];
+      var g = el('section', 'mgroup'), side = el('div', 'mside'), h = el('h2');
+      h.appendChild(document.createTextNode(r.verb + ' ')); h.appendChild(el('em', 'up', 'up')); side.appendChild(h);
+      var names = r.cats[state.house], pic = r.pic[state.house];
+      if (pic) {
+        var fig = el('figure'), im = new Image();
+        im.loading = 'lazy'; im.decoding = 'async'; im.width = pic[2]; im.height = pic[3]; im.alt = pic[1]; im.src = '../media/gen/' + pic[0] + '-s.webp';
+        fig.appendChild(im); side.appendChild(fig);
+      }
+      g.appendChild(side);
       if (!names.length) {
         var e = el('div', 'mempty'); e.appendChild(el('p', '', r.empty[state.house]));
         var b = el('button', 'btn btn--quiet', 'Show the room\u2019s menu'); b.type = 'button';
         b.addEventListener('click', function () { set({ house: 'hitech' }); }); e.appendChild(b); g.appendChild(e);
       } else {
-        var cols = el('div', 'mcols'); names.forEach(function (n) { cols.appendChild(catBlock(find(n))); }); g.appendChild(cols);
+        var cols = el('div', names.length === 1 ? 'mcols mcols--one' : 'mcols'); names.forEach(function (n) { cols.appendChild(catBlock(find(n))); }); g.appendChild(cols);
       }
       frag.appendChild(g);
     });

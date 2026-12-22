@@ -8,8 +8,9 @@
 <meta name="description" content="The window has steamed over. Wipe the glass to see fourteen photographs from Coffee &amp; More, Hyderabad.">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="../media/seal.png">
-<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>(function(r){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js');setTimeout(function(){if(!window.__ready)r.classList.remove('js')},5000)}})(document.documentElement)</script>
 <script defer src="../shared/data.js"></script>
@@ -22,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="world" aria-hidden="true"><i class="world__lamps"></i><i class="world__glass"></i></div>
 <header class="nav">
   <a class="nav__brand" href="index.html" aria-label="Coffee &amp; More, home"><i class="nav__seal" aria-hidden="true"></i><span>Coffee &amp; More</span></a>
   <nav class="nav__links" aria-label="Main">
@@ -36,26 +38,26 @@
 <main id="main" class="win">
 
   <header class="win__head">
-    <h1><span class="if-fog">The glass has <em>steamed over.</em></span><span class="if-clear">Look through <em>the glass.</em></span></h1>
-    <p><span class="if-fog"><span class="n-all">Fourteen</span><span class="n-some">Twelve</span> photographs are behind it. Wipe a pane clear, then tap it to open the photograph.</span><span class="if-clear"><span class="n-all">Fourteen</span><span class="n-some">Twelve</span> photographs from the shop&rsquo;s own feed. Choose one to open it.</span></p>
+    <h1><span class="if-fog">The glass has steamed over.</span><span class="if-clear">Look through the glass.</span></h1>
+    <p><span class="if-fog"><span class="n-all">Fourteen</span><span class="n-some">Twelve</span> photographs are behind it. Wipe a pane clear, then tap it to open the photograph.</span><span class="if-clear"><span class="n-all">Fourteen</span><span class="n-some">Twelve</span> photographs behind the glass. Choose one to open it.</span></p>
   </header>
 
   <div class="win__stage" id="stage">
     <div class="win__panes">
-      <a class="pane" href="../media/img/pour-steam.webp" data-name="pour-steam" data-cap="Espresso landing in a white cup."><img src="../media/img/pour-steam.webp" width="720" height="1280" alt="Espresso pouring into a white cup with steam around it" draggable="false"></a>
-      <a class="pane" href="../media/img/heart.webp" data-name="heart" data-cap="A heart, poured in milk."><img src="../media/img/heart.webp" width="720" height="1280" alt="A latte with a heart in the foam, seen from above" draggable="false"></a>
-      <a class="pane" href="../media/img/momo3.webp" data-name="momo3" data-cap="Momos under chilli sauce."><img src="../media/img/momo3.webp" width="720" height="1280" alt="Steamed momos covered in red chilli sauce" draggable="false"></a>
-      <a class="pane" href="../media/img/churros.webp" data-name="churros" data-cap="Churros, sugared."><img src="../media/img/churros.webp" width="720" height="1280" alt="A pile of sugar-dusted churros" draggable="false"></a>
-      <a class="pane" href="../media/img/boba.webp" data-name="boba" data-cap="Boba, getting its chocolate."><img src="../media/img/boba.webp" width="720" height="1280" alt="A tall glass of milk tea with pearls at the bottom and chocolate running down the inside" draggable="false"></a>
-      <a class="pane" href="../media/img/pizza.webp" data-name="pizza" data-cap="A pizza on its way to a table."><img src="../media/img/pizza.webp" width="720" height="1280" alt="A hand carrying a pizza on a board" draggable="false"></a>
-      <a class="pane" href="../media/img/drip.webp" data-name="drip" data-cap="The pull, with its own steam."><img src="../media/img/drip.webp" width="720" height="1280" alt="Espresso running from the machine with steam curling around the stream" draggable="false"></a>
-      <a class="pane" href="../media/img/sign-glow.webp" data-name="sign-glow" data-cap="The sign, lit."><img src="../media/img/sign-glow.webp" width="720" height="1280" alt="The round Coffee &amp; More sign, lit orange on a dark wall" draggable="false"></a>
-      <a class="pane" href="../media/img/crema-top.webp" data-name="crema-top" data-cap="Crema, from directly above."><img src="../media/img/crema-top.webp" width="720" height="1280" alt="The surface of an espresso, all crema" draggable="false"></a>
-      <a class="pane" href="../media/img/icedtea.webp" data-name="icedtea" data-cap="Poured over ice, with a slice of orange."><img src="../media/img/icedtea.webp" width="720" height="1280" alt="An amber drink being poured over ice and an orange slice in a ribbed glass" draggable="false"></a>
-      <a class="pane" href="../media/img/red.webp" data-name="red" data-cap="The red one, with a rose on the rim."><img src="../media/img/red.webp" width="720" height="1280" alt="A red drink in a stemmed glass with a rose and a slice of lime" draggable="false"></a>
-      <a class="pane" href="../media/img/beans-spill.webp" data-name="beans-spill" data-cap="Beans, mid-fall."><img src="../media/img/beans-spill.webp" width="720" height="1280" alt="Coffee beans falling onto a tray" draggable="false"></a>
-      <a class="pane" href="../media/img/waffle.webp" data-name="waffle" data-cap="A waffle stack under chocolate."><img src="../media/img/waffle.webp" width="720" height="1280" alt="A stack of waffles with chocolate sauce over it" draggable="false"></a>
-      <a class="pane" href="../media/img/logo-cup.webp" data-name="logo-cup" data-cap="The seal, drawn on a cup."><img src="../media/img/logo-cup.webp" width="720" height="1280" alt="A cup seen from above with the Coffee &amp; More seal on the foam" draggable="false"></a>
+      <a class="pane" href="../media/img/pour-steam.webp" data-name="pour-steam" data-fog="../media/fog/pour-steam.jpg" data-ar="0.5625" data-cap="Espresso landing in a white cup."><img src="../media/img/pour-steam.webp" width="720" height="1280" alt="Espresso pouring into a white cup with steam around it" draggable="false"></a>
+      <a class="pane" href="../media/gen/cappuccino.webp" data-name="cappuccino" data-fog="../media/gen/fog/cappuccino.jpg" data-ar="1.0000" data-cap="A rosetta, poured in milk."><img src="../media/gen/cappuccino-s.webp" width="760" height="760" alt="A cappuccino from above with a rosetta in the foam and a few beans beside the saucer" draggable="false"></a>
+      <a class="pane" href="../media/gen/momos.webp" data-name="momos" data-fog="../media/gen/fog/momos.jpg" data-ar="0.8053" data-cap="Momos, still steaming."><img src="../media/gen/momos-s.webp" width="612" height="760" alt="Steamed momos in a bamboo basket with a bowl of red chutney, steam rising" draggable="false"></a>
+      <a class="pane" href="../media/gen/churros.webp" data-name="churros" data-fog="../media/gen/fog/churros.jpg" data-ar="0.8053" data-cap="Churros, sugared, with chocolate to dip."><img src="../media/gen/churros-s.webp" width="612" height="760" alt="A plate of sugared churros beside a bowl of chocolate sauce" draggable="false"></a>
+      <a class="pane" href="../media/gen/boba.webp" data-name="boba" data-fog="../media/gen/fog/boba.jpg" data-ar="0.8053" data-cap="Boba, pearls at the bottom."><img src="../media/gen/boba-s.webp" width="612" height="760" alt="A cup of orange boba tea with dark pearls at the bottom and a wide straw" draggable="false"></a>
+      <a class="pane" href="../media/gen/pizza.webp" data-name="pizza" data-fog="../media/gen/fog/pizza.jpg" data-ar="1.0000" data-cap="A Margherita, first slice pulled."><img src="../media/gen/pizza-s.webp" width="760" height="760" alt="A Margherita pizza on a wooden board with one slice pulled away, the cheese stretching" draggable="false"></a>
+      <a class="pane" href="../media/img/logo-cup.webp" data-name="logo-cup" data-fog="../media/fog/logo-cup.jpg" data-ar="0.5625" data-cap="The seal, drawn on a cup."><img src="../media/img/logo-cup.webp" width="720" height="1280" alt="A cup seen from above with the Coffee &amp; More seal on the foam" draggable="false"></a>
+      <a class="pane" href="../media/img/sign-glow.webp" data-name="sign-glow" data-fog="../media/fog/sign-glow.jpg" data-ar="0.5625" data-cap="The sign, lit."><img src="../media/img/sign-glow.webp" width="720" height="1280" alt="The round Coffee &amp; More sign, lit orange on a dark wall" draggable="false"></a>
+      <a class="pane" href="../media/gen/coolers.webp" data-name="coolers" data-fog="../media/gen/fog/coolers.jpg" data-ar="1.4911" data-cap="Three coolers, sweating."><img src="../media/gen/coolers-s.webp" width="760" height="510" alt="Three tall glasses: a lemonade, a blue cooler and a mint cooler, beaded with water" draggable="false"></a>
+      <a class="pane" href="../media/gen/waffle.webp" data-name="waffle" data-fog="../media/gen/fog/waffle.jpg" data-ar="0.8053" data-cap="A waffle, with syrup on the way down."><img src="../media/gen/waffle-s.webp" width="612" height="760" alt="A waffle with a scoop of ice cream and a thread of syrup falling onto it" draggable="false"></a>
+      <a class="pane" href="../media/gen/burger.webp" data-name="burger" data-fog="../media/gen/fog/burger.jpg" data-ar="0.8053" data-cap="A burger that needs both hands."><img src="../media/gen/burger-s.webp" width="612" height="760" alt="A fried chicken burger with sauce running down it, fries beside it on a board" draggable="false"></a>
+      <a class="pane" href="../media/gen/redvelvet.webp" data-name="redvelvet" data-fog="../media/gen/fog/redvelvet.jpg" data-ar="0.8053" data-cap="Red velvet, one forkful gone."><img src="../media/gen/redvelvet-s.webp" width="612" height="760" alt="A slice of red velvet cake on a dark plate with a fork and one bite taken" draggable="false"></a>
+      <a class="pane" href="../media/gen/sundae.webp" data-name="sundae" data-fog="../media/gen/fog/sundae.jpg" data-ar="0.8053" data-cap="Soft serve under chocolate."><img src="../media/gen/sundae-s.webp" width="612" height="760" alt="A soft-serve sundae in a tall glass with chocolate sauce poured over it" draggable="false"></a>
+      <a class="pane" href="../media/img/drip.webp" data-name="drip" data-fog="../media/fog/drip.jpg" data-ar="0.5625" data-cap="The pull, with its own steam."><img src="../media/img/drip.webp" width="720" height="1280" alt="Espresso running from the machine with steam curling around the stream" draggable="false"></a>
     </div>
     <canvas class="win__fog" aria-hidden="true"></canvas>
   </div>
@@ -70,7 +72,7 @@
     <p class="win__hint" id="winhint" aria-live="polite">It mists back on its own.</p>
   </div>
 
-  <p class="win__note">Every photograph and film frame here is the shop&rsquo;s own, from <a class="link" href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>. Nothing is staged for this site, and no customer&rsquo;s face is shown.</p>
+  <p class="win__note"><span>The cup, the sign and the film frames behind this glass are the shop&rsquo;s own, from <a class="link" href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>. The food photographs are illustrations made for this concept. No customer&rsquo;s face is shown.</span></p>
 
   <dialog class="lb" id="lb" aria-label="Photograph" data-lenis-prevent>
     <button class="lb__close" type="button">Close</button>
@@ -99,7 +101,7 @@
   </div>
   <div class="foot__base">
     <p>Hours, phones and prices are as listed on <span data-cnm="checked">21 December 2026</span>. Call before a late visit.</p>
-    <p>A concept build, not the shop&rsquo;s official site. Photographs and film from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
+    <p>A concept build, not the shop&rsquo;s official site. Food photographs here are illustrations made for this concept. The cup, the sign, the films and the seal are the shop&rsquo;s own. They come from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
   </div>
 </footer>
 </body>

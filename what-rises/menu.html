@@ -8,8 +8,9 @@
 <meta name="description" content="The Coffee &amp; More menu with prices, for the Banjara Hills counter and the Hitech City room, sorted by why you came.">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="../media/seal.png">
-<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>(function(r){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js');setTimeout(function(){if(!window.__ready)r.classList.remove('js')},5000)}})(document.documentElement)</script>
 <script defer src="../shared/data.js"></script>
@@ -22,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="world" aria-hidden="true"><i class="world__lamps"></i><i class="world__glass"></i></div>
 <header class="nav">
   <a class="nav__brand" href="index.html" aria-label="Coffee &amp; More, home"><i class="nav__seal" aria-hidden="true"></i><span>Coffee &amp; More</span></a>
   <nav class="nav__links" aria-label="Main">
@@ -35,9 +37,16 @@
 
 <main id="main" class="menu-page">
 
-  <header class="page-head">
-    <h1 data-rise>The menu, by <em>reason.</em></h1>
-    <p data-fade>Pick a house first. The counter and the room do not serve the same things, or at the same prices.</p>
+  <header class="page-head mhead">
+    <div class="mhead__text">
+      <h1 data-rise>The menu, by reason.</h1>
+      <p data-fade>Pick a house first. The counter and the room do not serve the same things, or at the same prices.</p>
+    </div>
+    <div class="mhead__pics">
+      <figure class="cond cond--arch"><img class="cond__fog" src="../media/gen/fog/cappuccino.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/cappuccino-s.webp" width="760" height="760" alt="A cappuccino from above with a rosetta poured in the foam"></figure>
+      <figure class="cond cond--arch"><img class="cond__fog" src="../media/gen/fog/burger.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/burger-s.webp" width="612" height="760" alt="A fried chicken burger with sauce running down it, fries beside it"></figure>
+      <figure class="cond cond--arch"><img class="cond__fog" src="../media/gen/fog/shake.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/shake-s.webp" width="612" height="760" alt="A strawberry milkshake with whipped cream and a strawberry on the rim"></figure>
+    </div>
   </header>
 
   <div class="mbar" id="mbar" hidden>
@@ -63,26 +72,26 @@
   <section class="hc" id="hot-chocolate">
     <header class="hc__head">
       <h2 data-rise>Four ways to cuddle <em class="up">up</em></h2>
-      <p data-fade>The hot chocolate range, in the shop&rsquo;s own words: winter&rsquo;s best excuse to cuddle up with a cup.</p>
+      <p data-fade>The hot chocolate range. The shop calls it winter&rsquo;s best excuse to cuddle up with a cup.</p>
     </header>
     <div class="hc__grid">
       <article class="hc__cup">
-        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-classic.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-classic.webp" width="840" height="600" loading="lazy" alt="Classic hot chocolate from above, dusted with cocoa, with a cookie stick"></figure>
+        <figure class="cond"><img class="cond__fog" src="../media/gen/fog/hc-classic.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/hc-classic-s.webp" width="760" height="760" loading="lazy" alt="Classic hot chocolate from above, dusted with cocoa, with a chocolate-dipped cookie stick"></figure>
         <h3 data-cnm="hotChocolate.0.name">Classic</h3>
         <p data-cnm="hotChocolate.0.note">Rich, creamy and timeless.</p>
       </article>
       <article class="hc__cup">
-        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-orange.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-orange.webp" width="840" height="600" loading="lazy" alt="Orange hot chocolate from above, with orange zest and a cookie stick"></figure>
+        <figure class="cond"><img class="cond__fog" src="../media/gen/fog/hc-orange.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/hc-orange-s.webp" width="760" height="760" loading="lazy" alt="Orange hot chocolate from above, with a twist of orange peel and a cookie stick"></figure>
         <h3 data-cnm="hotChocolate.1.name">Orange</h3>
         <p data-cnm="hotChocolate.1.note">A zesty twist on a favourite.</p>
       </article>
-      <article class="hc__cup hc__cup--low">
-        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-nutella.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-nutella.webp" width="840" height="600" loading="lazy" alt="Hot chocolate from above, with cream, chocolate drizzle and a cookie stick"></figure>
+      <article class="hc__cup">
+        <figure class="cond"><img class="cond__fog" src="../media/gen/fog/hc-nutella.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/hc-nutella-s.webp" width="760" height="760" loading="lazy" alt="Nutella hot chocolate from above, with chopped hazelnuts and a cookie stick"></figure>
         <h3 data-cnm="hotChocolate.2.name">Nutella</h3>
         <p data-cnm="hotChocolate.2.note">Silky, nutty and drizzled with chocolate.</p>
       </article>
-      <article class="hc__cup hc__cup--low">
-        <figure class="cond"><img class="cond__fog" src="../media/fog/hc-snickers.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hc-snickers.webp" width="840" height="600" loading="lazy" alt="Hot chocolate from above, with caramel, peanuts and a cookie stick"></figure>
+      <article class="hc__cup">
+        <figure class="cond"><img class="cond__fog" src="../media/gen/fog/hc-snickers.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/hc-snickers-s.webp" width="760" height="760" loading="lazy" alt="Snickers hot chocolate from above, with cream, caramel, peanuts and a cookie stick"></figure>
         <h3 data-cnm="hotChocolate.3.name">Snickers</h3>
         <p data-cnm="hotChocolate.3.note">Caramel, peanuts and pure indulgence.</p>
       </article>
@@ -107,10 +116,10 @@
         <li>Soft-serve sundaes</li>
       </ul>
     </div>
-    <div class="feed__cuts" aria-hidden="true">
-      <img src="../media/cut/croissant.webp" width="811" height="428" loading="lazy" alt="">
-      <img src="../media/cut/sundae.webp" width="420" height="829" loading="lazy" alt="">
-      <img src="../media/cut/cookie.webp" width="837" height="596" loading="lazy" alt="">
+    <div class="feed__pics">
+      <figure class="cond cond--arch"><img class="cond__fog" src="../media/gen/fog/boba.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/boba-s.webp" width="612" height="760" loading="lazy" alt="A cup of boba tea with pearls at the bottom and a wide straw"></figure>
+      <figure class="cond"><img class="cond__fog" src="../media/gen/fog/redvelvet.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/redvelvet-s.webp" width="612" height="760" loading="lazy" alt="A slice of red velvet cake with one forkful taken out of it"></figure>
+      <figure class="cond"><img class="cond__fog" src="../media/gen/fog/croissant.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/croissant-s.webp" width="760" height="510" loading="lazy" alt="An almond croissant dusted with sugar on a dark plate"></figure>
     </div>
   </section>
 
@@ -135,7 +144,7 @@
   </div>
   <div class="foot__base">
     <p>Hours, phones and prices are as listed on <span data-cnm="checked">21 December 2026</span>. Call before a late visit.</p>
-    <p>A concept build, not the shop&rsquo;s official site. Photographs and film from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
+    <p>A concept build, not the shop&rsquo;s official site. Food photographs here are illustrations made for this concept. The cup, the sign, the films and the seal are the shop&rsquo;s own. They come from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
   </div>
 </footer>
 </body>

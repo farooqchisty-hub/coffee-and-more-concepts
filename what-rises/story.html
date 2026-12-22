@@ -8,8 +8,10 @@
 <meta name="description" content="Coffee &amp; More never wrote an About. Seven true things about the shop, in the order they come up.">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="../media/seal.png">
-<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../media/gen/window.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/site.css">
 <script>(function(r){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js');setTimeout(function(){if(!window.__ready)r.classList.remove('js')},5000)}})(document.documentElement)</script>
 <script defer src="../shared/data.js"></script>
@@ -22,6 +24,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="world" aria-hidden="true"><i class="world__lamps"></i><i class="world__glass"></i></div>
 <header class="nav">
   <a class="nav__brand" href="index.html" aria-label="Coffee &amp; More, home"><i class="nav__seal" aria-hidden="true"></i><span>Coffee &amp; More</span></a>
   <nav class="nav__links" aria-label="Main">
@@ -35,27 +38,31 @@
 
 <main id="main" class="story">
 
-  <header class="page-head">
-    <h1 data-rise>We never wrote an About. <em>Here is what comes up instead.</em></h1>
-    <p data-fade>Seven true things about Coffee &amp; More, in the order they come up. Every one of them ends in up.</p>
+  <header class="shead">
+    <img src="../media/gen/window.webp" width="2200" height="1228" alt="A caf&eacute; window at night, fogged from the inside, lamps glowing behind the wet glass">
+    <div class="shead__copy">
+      <h1 data-rise>We never wrote an About. Here is what comes up instead.</h1>
+      <p data-fade>Seven true things about Coffee &amp; More, in the order they come up. Every one of them ends in up.</p>
+    </div>
   </header>
 
   <section class="ch ch--steam">
-    <h2 data-rise>Steam goes <em class="up">up</em></h2>
-    <div class="ch__body">
-      <p class="ch__big" data-fade>It starts at a counter with no chairs.</p>
-      <p class="ch__p" data-fade>Road No. 1, Banjara Hills, inside Bhasker Plaza. You order, you collect your bill, you go. The only thing that lingers is what comes off the cup.</p>
+    <div class="ch__text">
+      <h2 data-rise>Steam goes <em class="up">up</em></h2>
+      <div class="ch__body">
+        <p class="ch__big" data-fade>It starts at a counter with no chairs.</p>
+        <p class="ch__p" data-fade>Road No. 1, Banjara Hills, inside Bhasker Plaza. You order, you collect your bill, you go. The only thing that hangs around is what comes off the cup.</p>
+      </div>
     </div>
-    <figure class="cond">
-      <img class="cond__fog" src="../media/fog/ribcup.jpg" alt="" aria-hidden="true">
-      <img class="cond__img" src="../media/img/ribcup.webp" width="780" height="1210" loading="lazy" alt="Espresso running into a ribbed paper cup stamped with the Coffee &amp; More seal, steam around it">
-    </figure>
+    <figure class="cond cond--arch"><img class="cond__fog" src="../media/fog/ribcup.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/ribcup.webp" width="780" height="1210" loading="lazy" alt="Espresso running into a ribbed paper cup stamped with the Coffee &amp; More seal, steam around it"></figure>
   </section>
 
   <section class="ch ch--late">
-    <h2 data-rise>We stay <em class="up">up</em></h2>
-    <p class="ch__hours" data-fade id="lateHours">7 am <i>to</i> 3 am</p>
-    <p class="ch__p" data-fade>Those are the counter&rsquo;s hours, every day. <span data-cnm="houses.0.hoursNote">As listed on Zomato. Some reviewers say it is open round the clock.</span></p>
+    <div class="late">
+      <h2 data-rise>We stay <em class="up">up</em></h2>
+      <p class="ch__hours" data-fade id="lateHours">7 am <i>to</i> 3 am</p>
+      <p class="ch__p" data-fade>Those are the counter&rsquo;s hours, every day. <span data-cnm="houses.0.hoursNote">As listed on Zomato. Some reviewers say it is open round the clock.</span></p>
+    </div>
   </section>
 
   <section class="ch ch--crema">
@@ -81,25 +88,24 @@
   </section>
 
   <section class="ch ch--plates">
-    <h2 data-rise>Plates pile <em class="up">up</em></h2>
-    <div class="ch__body">
-      <p class="ch__big" data-fade>The menu does not stop at coffee.</p>
-      <p class="ch__p" data-fade>It climbs through momos, boba and churros to pasta and rice plates, with a red velvet cloud cake on the way and a paya soup you will only find at Hitech City.</p>
-      <p class="ch__go" data-fade><a class="link" href="menu.html">Read the whole menu</a></p>
+    <div class="ch__text">
+      <h2 data-rise>Plates pile <em class="up">up</em></h2>
+      <div class="ch__body">
+        <p class="ch__big" data-fade>The menu does not stop at coffee.</p>
+        <p class="ch__p" data-fade>It climbs through momos, boba and churros to pasta and rice plates, with a red velvet cloud cake on the way and a paya soup you will only find at Hitech City.</p>
+        <p class="ch__go" data-fade><a class="btn" href="menu.html">See the menu</a></p>
+      </div>
     </div>
     <div class="pile">
-      <figure class="cond"><img class="cond__fog" src="../media/fog/momo3.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/momo3.webp" width="720" height="1280" loading="lazy" alt="Steamed momos covered in red chilli sauce"></figure>
-      <figure class="cond"><img class="cond__fog" src="../media/fog/boba.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/boba.webp" width="720" height="1280" loading="lazy" alt="A tall glass of boba with chocolate running down the inside"></figure>
-      <figure class="cond"><img class="cond__fog" src="../media/fog/churros.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/churros.webp" width="720" height="1280" loading="lazy" alt="Sugar-dusted churros"></figure>
-      <figure class="cond"><img class="cond__fog" src="../media/fog/pasta.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/pasta.webp" width="1080" height="655" loading="lazy" alt="Pasta in a skillet with garlic bread"></figure>
+      <figure class="cond"><img class="cond__fog" src="../media/gen/fog/momos.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/momos-s.webp" width="612" height="760" loading="lazy" alt="Steamed momos in a bamboo basket with red chutney"></figure>
+      <figure class="cond"><img class="cond__fog" src="../media/gen/fog/boba.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/boba-s.webp" width="612" height="760" loading="lazy" alt="A cup of boba tea with pearls at the bottom"></figure>
+      <figure class="cond"><img class="cond__fog" src="../media/gen/fog/churros.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/churros-s.webp" width="612" height="760" loading="lazy" alt="Sugared churros beside a bowl of chocolate sauce"></figure>
+      <figure class="cond"><img class="cond__fog" src="../media/gen/fog/pasta.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/pasta-s.webp" width="612" height="760" loading="lazy" alt="A bowl of penne in a creamy sauce with herbs"></figure>
     </div>
   </section>
 
   <section class="ch ch--chairs">
-    <figure class="cond">
-      <img class="cond__fog" src="../media/fog/bar2.jpg" alt="" aria-hidden="true">
-      <img class="cond__img" src="../media/img/bar2.webp" width="525" height="640" loading="lazy" alt="Pendant lamps under a perforated ceiling inside the cafe, daylight at the far windows">
-    </figure>
+    <figure class="cond"><img class="cond__fog" src="../media/fog/bar2.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/bar2.webp" width="525" height="640" loading="lazy" alt="Pendant lamps under a perforated ceiling inside the caf&eacute;, daylight at the far windows"></figure>
     <div class="ch__text">
       <h2 data-rise>Chairs get pulled <em class="up">up</em></h2>
       <div class="ch__body">
@@ -110,6 +116,7 @@
   </section>
 
   <section class="ch ch--own">
+    <i class="plume" aria-hidden="true"></i><i class="plume plume--b" aria-hidden="true"></i>
     <h2 data-rise>We own <em class="up">up</em></h2>
     <div class="notice" data-fade>
       <p class="notice__head" data-cnm="promise.head">No bill, no pay.</p>
@@ -121,11 +128,13 @@
   </section>
 
   <section class="ch ch--sign">
-    <h2 data-rise>The sign lights <em class="up">up</em></h2>
-    <div class="ch__body">
-      <p class="ch__big" data-fade>A cup seen from above, drawn in light.</p>
-      <p class="ch__p" data-fade>That is the whole logo, and it is the last thing on this list.</p>
-      <p class="ch__go" data-fade><a class="btn" href="visit.html">Find both houses</a></p>
+    <div class="ch__text">
+      <h2 data-rise>The sign lights <em class="up">up</em></h2>
+      <div class="ch__body">
+        <p class="ch__big" data-fade>A cup seen from above, drawn in light.</p>
+        <p class="ch__p" data-fade>That is the whole logo, and it is the last thing on this list.</p>
+        <p class="ch__go" data-fade><a class="btn" href="visit.html">Find us</a></p>
+      </div>
     </div>
     <figure class="lit" id="lit">
       <img src="../media/img/sign-dark.webp" width="720" height="1280" loading="lazy" alt="The round Coffee &amp; More sign">
@@ -152,7 +161,7 @@
   </div>
   <div class="foot__base">
     <p>Hours, phones and prices are as listed on <span data-cnm="checked">21 December 2026</span>. Call before a late visit.</p>
-    <p>A concept build, not the shop&rsquo;s official site. Photographs and film from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
+    <p>A concept build, not the shop&rsquo;s official site. Food photographs here are illustrations made for this concept. The cup, the sign, the films and the seal are the shop&rsquo;s own. They come from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
   </div>
 </footer>
 </body>

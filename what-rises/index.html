@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Coffee &amp; More, Hyderabad. What rises.</title>
-<meta name="description" content="Coffee is what's in the cup. More is what rises. Two houses in Hyderabad: a takeaway counter in Banjara Hills and a sit-down room in Hitech City.">
+<meta name="description" content="Coffee is what&rsquo;s in the cup. More is what rises. Two houses in Hyderabad: a takeaway counter in Banjara Hills and a sit-down room in Hitech City.">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="../media/seal.png">
-<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../media/gen/bokeh.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/site.css">
 <script>(function(r){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js');setTimeout(function(){if(!window.__ready)r.classList.remove('js')},5000)}})(document.documentElement)</script>
 <script defer src="../shared/data.js"></script>
@@ -23,6 +25,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="world" aria-hidden="true"><i class="world__lamps"></i><i class="world__glass"></i></div>
 <header class="nav">
   <a class="nav__brand" href="index.html" aria-label="Coffee &amp; More, home"><i class="nav__seal" aria-hidden="true"></i><span>Coffee &amp; More</span></a>
   <nav class="nav__links" aria-label="Main">
@@ -45,16 +48,17 @@
     <div class="hero__haze" aria-hidden="true"></div>
     <canvas class="hero__steam" aria-hidden="true"></canvas>
     <div class="hero__copy">
-      <h1 class="hero__h"><span class="hero__l1">Coffee is what&rsquo;s in the cup.</span> <span class="hero__l2">More is what <em>rises.</em></span></h1>
-      <p class="hero__sub">Two houses in Hyderabad. A counter for the run and a room for the stay.</p>
-      <a class="btn hero__cta" href="#reasons">Pick a reason</a>
+      <h1 class="hero__h"><span>Coffee is what&rsquo;s</span> <span>in the cup.</span> <span>More is what <em class="sc">rises.</em></span></h1>
+      <p class="hero__sub">Two houses in Hyderabad. A counter that keeps pouring until three, and a room that lets you stay.</p>
+      <div class="hero__cta"><a class="btn" href="menu.html">See the menu</a><a class="btn btn--quiet" href="visit.html">Find us</a></div>
     </div>
   </section>
 
   <section class="rises" aria-label="What comes up with the steam">
     <div class="rises__stage">
       <div class="rises__glow" aria-hidden="true"></div>
-      <p class="rises__lead">Order a coffee and something else comes up with the steam.</p>
+      <i class="plume rises__plume" aria-hidden="true"></i>
+      <p class="rises__lead">Order a coffee. Something else comes up with the steam.</p>
       <ul class="rises__words">
         <li>plans</li>
         <li>gossip</li>
@@ -72,17 +76,14 @@
   <section class="reasons" id="reasons">
     <header class="reasons__head">
       <h2 data-rise>What is on the menu, sorted by why you came.</h2>
-      <p data-fade>Five reasons. Every one of them ends in up.</p>
+      <p data-fade>Five reasons to walk in. Every one of them ends in up.</p>
     </header>
 
     <article class="reason reason--a" data-house="banjara">
-      <figure class="cond reason__fig">
-        <img class="cond__fog" src="../media/fog/pull.jpg" alt="" aria-hidden="true">
-        <img class="cond__img" src="../media/img/pull.webp" width="720" height="1280" loading="lazy" alt="Two streams of espresso falling from the machine into a white cup">
-      </figure>
+      <figure class="cond cond--arch reason__fig"><img class="cond__fog" src="../media/gen/fog/espresso.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/espresso.webp" width="1208" height="1500" loading="lazy" alt="An espresso in a glass on a white saucer, crema on top, under a warm lamp on a dark counter"></figure>
       <div class="reason__body">
         <h3 data-rise>To wake <em class="up">up</em></h3>
-        <p class="reason__say" data-fade>The counter on Road No. 1 is listed from seven in the morning. Nothing on this list takes long.</p>
+        <p class="reason__say" data-fade>The counter on Road No. 1 is listed from seven in the morning. Nothing on this list makes you wait.</p>
         <div class="items" data-fade>
           <span class="items__src">Counter prices, Banjara Hills. <a href="menu.html#banjara">The whole counter menu</a></span>
           <ul>
@@ -98,11 +99,7 @@
     <article class="reason reason--b" data-house="banjara">
       <div class="reason__body">
         <h3 data-rise>To make <em class="up">up</em></h3>
-        <p class="reason__say" data-fade>An apology goes further when the other person is holding a hot chocolate.</p>
-        <figure class="cond reason__fig">
-          <img class="cond__fog" src="../media/fog/hotchoc4.jpg" alt="" aria-hidden="true">
-          <img class="cond__img" src="../media/img/hotchoc4.webp" width="960" height="870" loading="lazy" alt="Four paper cups of hot chocolate seen from above, each with a chocolate-dipped cookie stick">
-        </figure>
+        <p class="reason__say" data-fade>An apology lands softer when the other person is holding a hot chocolate.</p>
         <div class="items" data-fade>
           <span class="items__src">Counter prices, Banjara Hills. <a href="menu.html#hot-chocolate">The hot chocolate range</a></span>
           <ul>
@@ -113,12 +110,17 @@
           </ul>
         </div>
       </div>
+      <div class="duo">
+        <figure class="cond"><img class="cond__fog" src="../media/gen/fog/hc-nutella.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/hc-nutella.webp" width="1500" height="1500" loading="lazy" alt="A paper cup of hot chocolate from above, topped with hazelnuts and a chocolate-dipped cookie stick"></figure>
+        <figure class="cond cond--arch"><img class="cond__fog" src="../media/gen/fog/cheesecake.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/cheesecake.webp" width="1208" height="1500" loading="lazy" alt="A slice of cheesecake with caramel running down it and a fork beside it"></figure>
+      </div>
     </article>
 
     <article class="reason reason--c" data-house="hitech">
+      <figure class="cond reason__fig"><img class="cond__fog" src="../media/gen/fog/table.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/table.webp" width="1500" height="837" loading="lazy" alt="A table seen from above, crowded with lattes, churros, loaded fries, pizza, pasta, cake and doughnuts"></figure>
       <div class="reason__body">
         <h3 data-rise>To catch <em class="up">up</em></h3>
-        <p class="reason__say" data-fade>The room in Hitech City has a kitchen behind it. Order for the table and keep talking.</p>
+        <p class="reason__say" data-fade>The Hitech City room has a kitchen behind it. Order for the table and keep talking.</p>
         <div class="items" data-fade>
           <span class="items__src">Listing prices, Hitech City. <a href="menu.html#hitech">The whole room menu</a></span>
           <ul>
@@ -129,20 +131,12 @@
           </ul>
         </div>
       </div>
-      <figure class="cond reason__fig">
-        <img class="cond__fog" src="../media/fog/table.jpg" alt="" aria-hidden="true">
-        <img class="cond__img" src="../media/img/table.webp" width="1080" height="735" loading="lazy" alt="A table with a doughnut, a plate of biscuits, a cup of coffee and a chocolate shake">
-      </figure>
     </article>
 
     <article class="reason reason--d" data-house="hitech">
-      <figure class="cond reason__fig">
-        <img class="cond__fog" src="../media/fog/latte-side.jpg" alt="" aria-hidden="true">
-        <img class="cond__img" src="../media/img/latte-side.webp" width="720" height="1280" loading="lazy" alt="A latte in a white cup and saucer, alone on a table">
-      </figure>
       <div class="reason__body">
         <h3 data-rise>To hole <em class="up">up</em></h3>
-        <p class="reason__say" data-fade>The shop&rsquo;s own feed calls it WFC: work from cafe. The room has chairs you can keep and a menu that runs to rice plates.</p>
+        <p class="reason__say" data-fade>The shop&rsquo;s own feed calls it WFC: work from caf&eacute;. The room has chairs you can keep and a menu that runs to rice plates.</p>
         <div class="items" data-fade>
           <span class="items__src">Listing prices, Hitech City.</span>
           <ul>
@@ -153,6 +147,10 @@
           </ul>
         </div>
       </div>
+      <div class="stack">
+        <figure class="cond"><img class="cond__fog" src="../media/gen/fog/frenchtoast.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/frenchtoast.webp" width="1500" height="1006" loading="lazy" alt="A stack of French toast with butter melting on top and berries on the plate"></figure>
+        <figure class="cond cond--arch"><img class="cond__fog" src="../media/gen/fog/pasta.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/gen/pasta-s.webp" width="612" height="760" loading="lazy" alt="A bowl of penne in a creamy sauce with herbs, steam coming off it"></figure>
+      </div>
     </article>
 
     <article class="reason reason--e" data-house="banjara">
@@ -161,10 +159,7 @@
           <h3 data-rise>To stay <em class="up">up</em></h3>
           <p class="reason__say" data-fade>The Banjara Hills counter is listed until three in the morning. Some reviewers say it never shuts.</p>
         </div>
-        <figure class="cond reason__fig">
-          <img class="cond__fog" src="../media/fog/sign-glow.jpg" alt="" aria-hidden="true">
-          <img class="cond__img" src="../media/img/sign-glow.webp" width="720" height="1280" loading="lazy" alt="The round Coffee &amp; More sign, lit orange against a dark wall">
-        </figure>
+        <figure class="cond cond--arch reason__fig"><img class="cond__fog" src="../media/fog/sign-glow.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/sign-glow.webp" width="720" height="1280" loading="lazy" alt="The round Coffee &amp; More sign, lit orange against a dark wall"></figure>
         <div class="items" data-fade>
           <span class="items__src">Counter prices, Banjara Hills.</span>
           <ul>
@@ -180,22 +175,21 @@
 
   <section class="peek">
     <a class="peek__link" href="window.html">
-      <figure class="cond" data-hold>
-        <img class="cond__fog" src="../media/fog/plinths.jpg" alt="" aria-hidden="true">
-        <img class="cond__img" src="../media/img/plinths.webp" width="1080" height="815" loading="lazy" alt="Doughnuts, a domed cake and a cup of coffee set out on blocks">
-      </figure>
+      <img src="../media/gen/window.webp" width="2200" height="1228" loading="lazy" alt="A caf&eacute; window at night, fogged from the inside, three lamps glowing behind the wet glass">
       <div class="peek__copy">
         <h2 data-rise>The window has steamed over.</h2>
-        <p data-fade><span class="n-all">Fourteen</span><span class="n-some">Twelve</span> photographs are behind the glass. You will have to wipe it to see them.</p>
-        <span class="link">Go to the window</span>
+        <p data-fade><span class="n-all">Fourteen</span><span class="n-some">Twelve</span> photographs are behind the glass. Wipe it with your finger and look in.</p>
+        <span class="btn">Go to the window</span>
       </div>
     </a>
   </section>
 
   <section class="houses" id="houses">
-    <h2 data-rise><span>One for the run.</span> <span><em>One for the stay.</em></span></h2>
+    <h2 data-rise><span>One for the run.</span> <span>One for the stay.</span></h2>
     <div class="houses__grid">
       <article class="house" data-fade>
+        <figure class="cond cond--arch"><img class="cond__fog" src="../media/fog/ribcup.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/ribcup.webp" width="780" height="1210" loading="lazy" alt="Espresso running into a ribbed paper cup stamped with the Coffee &amp; More seal"></figure>
+        <div class="house__body">
         <p class="house__kind" data-cnm="houses.0.kind">The counter</p>
         <h3 data-cnm="houses.0.name">Banjara Hills</h3>
         <p class="house__what" data-cnm="houses.0.what">A takeaway counter on Road No. 1. No chairs. Open until three in the morning.</p>
@@ -208,11 +202,14 @@
           <dd><a href="tel:+917032516999" data-cnm-href="houses.0.tel" data-tel><span data-cnm="houses.0.phone">+91 70325 16999</span></a></dd>
         </dl>
         <p class="house__go">
-          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=17.412063,78.4499134" data-cnm-href="houses.0.map" rel="noopener">Open in Maps</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=17.412063,78.4499134" data-cnm-href="houses.0.map" rel="noopener">Directions</a>
           <a class="link" href="https://www.zomato.com/hyderabad/coffee-and-more-banjara-hills/order" data-cnm-href="houses.0.order" rel="noopener">Order on Zomato</a>
         </p>
+        </div>
       </article>
       <article class="house" data-fade style="--d:.12s">
+        <figure class="cond cond--arch"><img class="cond__fog" src="../media/fog/hall.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hall.webp" width="525" height="640" loading="lazy" alt="Filament bulbs hanging under the ceiling of the Hitech City room"></figure>
+        <div class="house__body">
         <p class="house__kind" data-cnm="houses.1.kind">The room</p>
         <h3 data-cnm="houses.1.name">Hitech City</h3>
         <p class="house__what" data-cnm="houses.1.what">A sit-down room in Madhapur with a full kitchen, a long bar and chairs you can keep.</p>
@@ -225,14 +222,16 @@
           <dd><a href="tel:+917995559764" data-cnm-href="houses.1.tel" data-tel><span data-cnm="houses.1.phone">+91 79955 59764</span></a></dd>
         </dl>
         <p class="house__go">
-          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=17.4478036,78.3861168" data-cnm-href="houses.1.map" rel="noopener">Open in Maps</a>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=17.4478036,78.3861168" data-cnm-href="houses.1.map" rel="noopener">Directions</a>
           <a class="link" href="https://www.zomato.com/hyderabad/coffee-and-more-madhapur/order" data-cnm-href="houses.1.order" rel="noopener">Order on Zomato</a>
         </p>
+        </div>
       </article>
     </div>
   </section>
 
   <section class="promise" aria-label="The house promise">
+    <i class="plume" aria-hidden="true"></i><i class="plume plume--b" aria-hidden="true"></i>
     <p class="promise__head" data-rise data-cnm="promise.head">No bill, no pay.</p>
     <p class="promise__body" data-fade data-cnm="promise.body">If we forget, it&rsquo;s on us.</p>
     <p class="promise__note" data-fade>The house notice asks you to collect your bill at the counter for every order. It is signed <span data-cnm="promise.sign">CNM Management</span>.</p>
@@ -257,7 +256,7 @@
   </div>
   <div class="foot__base">
     <p>Hours, phones and prices are as listed on <span data-cnm="checked">21 December 2026</span>. Call before a late visit.</p>
-    <p>A concept build, not the shop&rsquo;s official site. Photographs and film from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
+    <p>A concept build, not the shop&rsquo;s official site. Food photographs here are illustrations made for this concept. The cup, the sign, the films and the seal are the shop&rsquo;s own. They come from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
   </div>
 </footer>
 </body>

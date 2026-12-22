@@ -127,9 +127,19 @@
     });
   }
 
+  /* ---------- the world behind the glass drifts as you move down the page ---------- */
+  function driftWorld() {
+    if (RM || !has.gsap || !has.st) return;
+    var lamps = document.querySelector('.world__lamps'), glass = document.querySelector('.world__glass');
+    if (!lamps) return;
+    gsap.to(lamps, { yPercent: -5, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1.2 } });
+    gsap.to(glass, { yPercent: -6, xPercent: -1.5, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.8 } });
+  }
+
   function boot() {
     bindFacts();
     startScroll();
+    driftWorld();
     watchConds();
     watchFilm();
     var fontsReady = (document.fonts && document.fonts.ready) || Promise.resolve();

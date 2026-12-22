@@ -1,5 +1,5 @@
 /* What Rises: the window.
-   Real photographs sit behind a pane of steamed glass. The steam is a canvas: a blurred,
+   Photographs sit behind a pane of steamed glass. The steam is a canvas: a blurred,
    whitened copy of each photograph, cut out by a mask. Wiping erases the mask. Water that
    a wipe pushes aside runs down. Left alone, the glass mists back. */
 (function () {
@@ -15,7 +15,8 @@
   function openPane(p) {
     if (!lb.showModal) { location.href = p.href; return; }
     lbFig.classList.remove('is-clear');
-    lbFog.src = '../media/fog/' + p.dataset.name + '.jpg';
+    lbFog.src = p.dataset.fog;
+    lbFig.style.setProperty('--arn', p.dataset.ar || '.5625');
     lbImg.alt = p.querySelector('img').alt; lbImg.src = p.getAttribute('href');
     lbCap.textContent = p.dataset.cap;
     lb.showModal();
@@ -38,12 +39,14 @@
   var mode = 'wipe', coarse = window.matchMedia('(pointer: coarse)').matches;
   var ink = 0, inkRow = 0;   // until the glass is first touched, the greeting reads as dark glass, the way a window does at night
   var raf = 0, lastT = 0, touched = 0, mistLeft = 0, mistAcc = 0, hold = 0, sweep = null, breath = 0;
-  var fogImgs = panes.map(function (p) { var i = new Image(); i.src = '../media/fog/' + p.dataset.name + '.jpg'; return i; });
+  var fogImgs = panes.map(function (p) { var i = new Image(); i.src = p.dataset.fog; return i; });
 
-  function panePath(c, r, s) {
-    var x = r.x * s, y = r.y * s, w = r.w * s, h = r.h * s;
-    if (r.arch) { var rad = w / 2; c.moveTo(x, y + h); c.lineTo(x, y + rad); c.arc(x + rad, y + rad, rad, Math.PI, 0); c.lineTo(x + w, y + h); c.closePath(); }
-    else c.rect(x, y, w, h);
+  function panePath(c, r, s) {   // each pane keeps its own shape: an arch or a soft rectangle
+    var x = r.x * s, y = r.y * s, w = r.w * s, h = r.h * s, rt = Math.min(r.rt, r.w / 2) * s, rb = Math.min(r.rb, r.w / 2) * s;
+    c.moveTo(x, y + h - rb); c.lineTo(x, y + rt); c.arc(x + rt, y + rt, rt, Math.PI, 1.5 * Math.PI);
+    c.lineTo(x + w - rt, y); c.arc(x + w - rt, y + rt, rt, 1.5 * Math.PI, 0);
+    c.lineTo(x + w, y + h - rb); c.arc(x + w - rb, y + h - rb, rb, 0, 0.5 * Math.PI);
+    c.lineTo(x + rb, y + h); c.arc(x + rb, y + h - rb, rb, 0.5 * Math.PI, Math.PI); c.closePath();
   }
   function measure() {
     var b = canvas.getBoundingClientRect();
@@ -52,7 +55,8 @@
     rects = [];
     panes.forEach(function (p, i) {
       var r = p.getBoundingClientRect(); if (!r.width) return;
-      rects.push({ i: i, el: p, x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height, arch: parseFloat(getComputedStyle(p).borderTopLeftRadius) > 20 });
+      var cs = getComputedStyle(p);
+      rects.push({ i: i, el: p, x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height, rt: cs.clipPath && cs.clipPath !== 'none' ? r.width / 2 : parseFloat(cs.borderTopLeftRadius) || 0, rb: parseFloat(cs.borderBottomLeftRadius) || 0 });
     });
   }
   function buildTex() {
@@ -85,7 +89,7 @@
     ctx.globalCompositeOperation = 'copy'; ctx.drawImage(tex, 0, 0);
     ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mask, 0, 0, canvas.width, canvas.height);
     if (ink > 0) {
-      ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = 'rgba(9,7,6,' + (0.52 * ink) + ')'; ctx.beginPath();
+      ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = 'rgba(9,7,6,' + (0.9 * ink) + ')'; ctx.beginPath();
       rects.forEach(function (r) { if (Math.round(r.y) === inkRow) panePath(ctx, r, dpr); }); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
@@ -219,13 +223,13 @@
     // written inside one row of panes, so the crossbar does not cut through the words
     var rows = []; rects.forEach(function (r) { if (rows.indexOf(Math.round(r.y)) < 0) rows.push(Math.round(r.y)); });
     var rowH = rects[0].h, row = rows[Math.min(rows.length - 1, Math.round((rows.length - 1) * 0.6))], cy = row + rowH * 0.5;
-    var size = Math.min(rowH * 0.62, W * 0.3), text = 'wipe me';
+    var size = W < 520 ? Math.min(rowH * 0.5, W * 0.21) : Math.min(rowH * 0.56, W * 0.3), text = 'wipe me';
     mctx.save(); mctx.globalCompositeOperation = 'destination-out'; mctx.textAlign = 'center'; mctx.textBaseline = 'middle';
     mctx.font = '700 ' + (size * MS) + 'px Caveat, cursive'; mctx.translate(W * MS / 2, cy * MS); mctx.rotate(-0.045);
-    mctx.shadowColor = '#000'; mctx.shadowBlur = 3; mctx.fillStyle = mctx.strokeStyle = 'rgba(0,0,0,.94)'; mctx.lineJoin = mctx.lineCap = 'round'; mctx.lineWidth = size * MS * 0.045;
+    mctx.shadowColor = '#000'; mctx.shadowBlur = W < 520 ? 1 : 3; mctx.fillStyle = mctx.strokeStyle = 'rgba(0,0,0,.94)'; mctx.lineJoin = mctx.lineCap = 'round'; mctx.lineWidth = size * MS * 0.045;
     mctx.fillText(text, 0, 0); mctx.strokeText(text, 0, 0);   // a fingertip is wider than a pen
     mctx.restore();
-    for (var k = 0, n = W < 520 ? 3 : 6; k < n; k++) spawnDrip(W / 2 + (Math.random() - 0.5) * size * 2.4, cy + size * (0.05 + Math.random() * 0.2));
+    for (var k = 0, n = W < 520 ? 1 : 4; k < n; k++) spawnDrip(W / 2 + (Math.random() - 0.5) * size * 2.4, cy + size * (0.05 + Math.random() * 0.2));
     ink = 1; inkRow = row;
     touched = performance.now() + 60000;   // the greeting stays until you touch the glass
     mistLeft = 150;

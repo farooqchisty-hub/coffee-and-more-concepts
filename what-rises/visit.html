@@ -8,8 +8,9 @@
 <meta name="description" content="Addresses, listed hours, phone numbers, maps and ordering links for both Coffee &amp; More houses in Hyderabad.">
 <meta name="theme-color" content="#0b0908">
 <link rel="icon" href="../media/seal.png">
-<link rel="preload" href="../fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/oleo-script.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>(function(r){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('js');setTimeout(function(){if(!window.__ready)r.classList.remove('js')},5000)}})(document.documentElement)</script>
 <script defer src="../shared/data.js"></script>
@@ -22,6 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="world" aria-hidden="true"><i class="world__lamps"></i><i class="world__glass"></i></div>
 <header class="nav">
   <a class="nav__brand" href="index.html" aria-label="Coffee &amp; More, home"><i class="nav__seal" aria-hidden="true"></i><span>Coffee &amp; More</span></a>
   <nav class="nav__links" aria-label="Main">
@@ -42,30 +44,27 @@
     </div>
     <div class="glow__mist" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="glow__copy">
-      <h1>Look for the <em>glow.</em></h1>
+      <h1>Look for the glow.</h1>
       <p>Two houses in Hyderabad. One for the run, one for the stay.</p>
     </div>
   </section>
 
   <section class="vh vh--a" id="banjara">
-    <figure class="cond">
-      <img class="cond__fog" src="../media/fog/ribcup.jpg" alt="" aria-hidden="true">
-      <img class="cond__img" src="../media/img/ribcup.webp" width="780" height="1210" loading="lazy" alt="Espresso running into a ribbed paper cup stamped with the Coffee &amp; More seal">
-    </figure>
+    <figure class="cond"><img class="cond__fog" src="../media/fog/ribcup.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/ribcup.webp" width="780" height="1210" loading="lazy" alt="Espresso running into a ribbed paper cup stamped with the Coffee &amp; More seal"></figure>
     <div class="vh__main">
       <p class="vh__kind" data-cnm="houses.0.kind">The counter</p>
       <h2 data-rise data-cnm="houses.0.name">Banjara Hills</h2>
       <p class="vh__what" data-fade data-cnm="houses.0.what">A takeaway counter on Road No. 1. No chairs. Open until three in the morning.</p>
-      <dl class="facts" data-fade>
-        <dt>Where</dt>
-        <dd><span data-cnm="houses.0.address">B4 &amp; B5, Bhasker Plaza<br> Road No. 1, Banjara Hills<br> Hyderabad 500034</span><small data-cnm="houses.0.near">Next to HDFC Bank</small></dd>
-        <dt>Hours</dt>
-        <dd><span data-cnm="houses.0.hours">7 am to 3 am, every day</span><small data-cnm="houses.0.hoursNote">As listed on Zomato. Some reviewers say it is open round the clock.</small></dd>
-        <dt>Phone</dt>
-        <dd><a href="tel:+917032516999" data-cnm-href="houses.0.tel" data-tel><span data-cnm="houses.0.phone">+91 70325 16999</span></a></dd>
-      </dl>
+      <div data-fade><dl class="facts">
+          <dt>Where</dt>
+          <dd><span data-cnm="houses.0.address">B4 &amp; B5, Bhasker Plaza<br> Road No. 1, Banjara Hills<br> Hyderabad 500034</span><small data-cnm="houses.0.near">Next to HDFC Bank</small></dd>
+          <dt>Hours</dt>
+          <dd><span data-cnm="houses.0.hours">7 am to 3 am, every day</span><small data-cnm="houses.0.hoursNote">As listed on Zomato. Some reviewers say it is open round the clock.</small></dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+917032516999" data-cnm-href="houses.0.tel" data-tel><span data-cnm="houses.0.phone">+91 70325 16999</span></a></dd>
+        </dl></div>
       <p class="vh__go" data-fade>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=17.412063,78.4499134" data-cnm-href="houses.0.map" rel="noopener">Open in Maps</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=17.412063,78.4499134" data-cnm-href="houses.0.map" rel="noopener">Directions</a>
         <a class="btn btn--quiet" href="https://www.zomato.com/hyderabad/coffee-and-more-banjara-hills/order" data-cnm-href="houses.0.order" rel="noopener">Order on Zomato</a>
         <a class="btn btn--quiet" href="tel:+917032516999" data-cnm-href="houses.0.tel" data-tel>Call the counter</a>
       </p>
@@ -73,24 +72,21 @@
   </section>
 
   <section class="vh vh--b" id="hitech">
-    <figure class="cond">
-      <img class="cond__fog" src="../media/fog/latte-side.jpg" alt="" aria-hidden="true">
-      <img class="cond__img" src="../media/img/latte-side.webp" width="720" height="1280" loading="lazy" alt="A latte in a cup and saucer on a table">
-    </figure>
+    <figure class="cond"><img class="cond__fog" src="../media/fog/hall.jpg" alt="" aria-hidden="true"><img class="cond__img" src="../media/img/hall.webp" width="525" height="640" loading="lazy" alt="Filament bulbs hanging under the ceiling of the Hitech City room"></figure>
     <div class="vh__main">
       <p class="vh__kind" data-cnm="houses.1.kind">The room</p>
       <h2 data-rise data-cnm="houses.1.name">Hitech City</h2>
       <p class="vh__what" data-fade data-cnm="houses.1.what">A sit-down room in Madhapur with a full kitchen, a long bar and chairs you can keep.</p>
-      <dl class="facts" data-fade>
-        <dt>Where</dt>
-        <dd><span data-cnm="houses.1.address">Ground Floor, Meera One<br> Image Gardens Road, Madhapur<br> Hyderabad 500081</span><small data-cnm="houses.1.near">About 330 m from HITEC City metro</small></dd>
-        <dt>Hours</dt>
-        <dd><span data-cnm="houses.1.hours">10:30 am to 11 pm, every day</span><small data-cnm="houses.1.hoursNote">As listed on Zomato. Other listings show it open past midnight, so call before a late visit.</small></dd>
-        <dt>Phone</dt>
-        <dd><a href="tel:+917995559764" data-cnm-href="houses.1.tel" data-tel><span data-cnm="houses.1.phone">+91 79955 59764</span></a></dd>
-      </dl>
+      <div data-fade><dl class="facts">
+          <dt>Where</dt>
+          <dd><span data-cnm="houses.1.address">Ground Floor, Meera One<br> Image Gardens Road, Madhapur<br> Hyderabad 500081</span><small data-cnm="houses.1.near">About 330 m from HITEC City metro</small></dd>
+          <dt>Hours</dt>
+          <dd><span data-cnm="houses.1.hours">10:30 am to 11 pm, every day</span><small data-cnm="houses.1.hoursNote">As listed on Zomato. Other listings show it open past midnight, so call before a late visit.</small></dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+917995559764" data-cnm-href="houses.1.tel" data-tel><span data-cnm="houses.1.phone">+91 79955 59764</span></a></dd>
+        </dl></div>
       <p class="vh__go" data-fade>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=17.4478036,78.3861168" data-cnm-href="houses.1.map" rel="noopener">Open in Maps</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=17.4478036,78.3861168" data-cnm-href="houses.1.map" rel="noopener">Directions</a>
         <a class="btn btn--quiet" href="https://www.zomato.com/hyderabad/coffee-and-more-madhapur/order" data-cnm-href="houses.1.order" rel="noopener">Order on Zomato</a>
         <a class="btn btn--quiet" href="tel:+917995559764" data-cnm-href="houses.1.tel" data-tel>Call the room</a>
       </p>
@@ -98,6 +94,7 @@
   </section>
 
   <section class="promise" aria-label="The house promise">
+    <i class="plume" aria-hidden="true"></i><i class="plume plume--b" aria-hidden="true"></i>
     <p class="promise__head" data-rise data-cnm="promise.head">No bill, no pay.</p>
     <p class="promise__body" data-fade data-cnm="promise.body">If we forget, it&rsquo;s on us.</p>
     <p class="promise__note" data-fade>The house notice asks you to collect your bill at the counter for every order. It is signed <span data-cnm="promise.sign">CNM Management</span>.</p>
@@ -124,7 +121,7 @@
   </div>
   <div class="foot__base">
     <p>Hours, phones and prices are as listed on <span data-cnm="checked">21 December 2026</span>. Call before a late visit.</p>
-    <p>A concept build, not the shop&rsquo;s official site. Photographs and film from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
+    <p>A concept build, not the shop&rsquo;s official site. Food photographs here are illustrations made for this concept. The cup, the sign, the films and the seal are the shop&rsquo;s own. They come from <a href="https://www.instagram.com/coffeeandmoreind/" data-cnm-href="instagram" rel="noopener">@coffeeandmoreind</a>.</p>
   </div>
 </footer>
 </body>
