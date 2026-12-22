@@ -111,3 +111,15 @@ Voice: barista at one in the morning, dry, warm, specific, one idea per line, no
 Motion: velocity-reactive liquid, scroll-scrubbed film, parallax props, wipe-to-reveal, steam that bends to the pointer, liquid page transition, reduced-motion parity.
 
 Standard: site-of-the-day craft, a screenshot you would frame, nothing without a reason.
+
+## 13. Version 1.4 of the first site: Still Pouring
+
+The owner's review of the second edition, in short: backgrounds bland and flat, the pour looked animated and artificial, food shown in ordinary rectangles, type all one weight, house photographs weak, sections cut off from each other, and a headline ("One pour.") that meant nothing to a visitor. All fair. The first site was rebuilt against each point.
+
+- Name and headline. "One Pour" was a working title that leaked onto the page. The site now opens on something true about the shop: "Still pouring at 3 am." The Banjara Hills counter lists 7 am to 3 am, and that is the hook.
+- World. One continuous slab of dark Emperador marble with gold veins runs the full length of every page. Brass trim frames the window, mica glints catch as you scroll, a sheen slides across the stone, and the light in the room changes colour by section. No section has its own background, so nothing cuts.
+- The pour. Drawn per pixel by a shader as lit liquid: a domed surface with a window reflection, a lamp glint, amber edges where it runs thin and near black where it pools. It starts as a spill at the base of the hero cup, never wobbles, and stays where it has been.
+- Type. Bricolage at 800 set against Bricolage at 200 in the same line, a gold foil script for the one word that carries the idea, and hollow gold outlines for the choices you have not picked.
+- Shapes. No plain rectangles. Films play inside brass medallions with text running round the rim, the bar film sits in a brass arch, dishes are cut out and set straight on the stone, where a mouse can push them around.
+- Pictures. Sixteen dishes re-shot from directly above and cut out. The hero cup and the lit sign are re-rendered from the shop's own photographs. The two houses are drawn as art deco posters and labelled as illustrations.
+- Copy. Every heading had to say something a visitor could repeat. The story page became "A short history of staying open."

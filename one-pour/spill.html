@@ -10,6 +10,7 @@
 <link rel="icon" href="../media/seal.png">
 <link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/v14.css">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
 <body>
@@ -18,15 +19,15 @@
 <header class="nav">
   <a class="brand" href="index.html"><img src="../media/seal.png" alt="" width="34" height="34">Coffee &amp; More</a>
   <button class="nav-t" aria-expanded="false" aria-controls="nav-l">Menu</button>
-  <ul id="nav-l"><li><a href="index.html">The pour</a></li><li><a href="menu.html">Menu</a></li><li><a href="spill.html" aria-current="page">The spill</a></li><li><a href="story.html">Story</a></li><li><a href="visit.html">Visit</a></li></ul>
+  <ul id="nav-l"><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="spill.html" aria-current="page">The spill</a></li><li><a href="story.html">Story</a></li><li><a href="visit.html">Visit</a></li></ul>
 </header>
 <main id="main">
 
 <section class="phead">
   <i class="lamp" style="--x:30%;--y:60%"></i><img class="prop" src="../media/gen/p-beans.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="--x:80%;--y:30%;--w:250px;--rot:30deg">
   <div class="sides">
-    <h1 class="d1 l" data-pour="0.3">The<br>spill.</h1>
-    <p class="lede r" data-in style="--d:.8s;align-self:end">One pour got away and took the menu with it. Fourteen cups and plates it passed on the way down.</p>
+    <h1 class="d1 l" data-pour="0.3"><span class="t">The</span><br><span class="b">spill.</span></h1>
+    <p class="lede r" data-in style="--d:.8s;align-self:end">One coffee got away and took the menu with it. Fourteen cups and plates it passed on the way down.</p>
   </div>
 </section>
 <section class="spill">
@@ -50,7 +51,7 @@
 </section>
 <section class="end">
   <img class="prop" src="../media/gen/p-saucer.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="--x:22%;--y:8%;--w:300px;--rot:-12deg">
-  <h2 class="d2">Seen enough to be hungry?</h2>
+  <h2 class="d2"><span class="t">Seen enough</span> <span class="b">to be hungry?</span></h2>
   <div class="acts"><a class="btn fill" href="menu.html">See the menu</a><a class="link" href="visit.html">Find us</a></div>
 </section>
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
@@ -64,7 +65,7 @@
     <a class="brand" href="index.html"><img src="../media/seal.png" alt="" width="34" height="34">Coffee &amp; More</a>
     <p style="margin-top:12px">Where Moments Brew.</p>
     <p class="small" style="margin-top:10px;max-width:38ch">A concept site. Addresses, hours and prices come from the shop's Instagram and public listings, checked 21 December 2026.</p>
-    <p class="small" style="margin-top:10px;max-width:38ch">Food photographs here are illustrations made for this concept. The cup, the sign, the films and the seal are the shop’s own.</p>
+    <p class="small" style="margin-top:10px;max-width:38ch">Food photographs and the two house posters are illustrations made for this concept. The hero cup and the sign are re-rendered from the shop’s own photographs. The films and the seal are the shop’s own.</p>
   </div>
   <div><h3>Banjara Hills</h3><ul><li>Bhasker Plaza, Road No. 1</li><li>7 am to 3 am, every day</li><li><a href="tel:+917032516999">+91 70325 16999</a></li></ul></div>
   <div><h3>Hitech City</h3><ul><li>Meera One, Madhapur</li><li>10:30 am to 11 pm, every day</li><li><a href="tel:+917995559764">+91 79955 59764</a></li></ul></div>
@@ -76,6 +77,7 @@
 <script src="../vendor/lenis.min.js"></script>
 <script src="../shared/data.js"></script>
 <script src="js/site.js"></script>
+<script src="js/pour.js"></script>
 <script src="js/spill.js"></script>
 </body>
 </html>
