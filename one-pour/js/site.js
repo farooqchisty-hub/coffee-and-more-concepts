@@ -6,14 +6,7 @@
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   const OP = (window.OP = { RM, lenis: null });
 
-  /* smooth scroll (off for reduced motion) */
-  if (!RM && hasGsap && window.Lenis) {
-    const lenis = new Lenis({ lerp: 0.11 });
-    OP.lenis = window.__lenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
+  /* scrolling is the browser's own: nothing sits between the wheel and the page */
 
   /* nav */
   const nav = document.querySelector('.nav');
@@ -23,7 +16,7 @@
       nav.classList.toggle('open', open);
       tog.setAttribute('aria-expanded', open);
       tog.textContent = open ? 'Close' : 'Menu';
-      if (OP.lenis) open ? OP.lenis.stop() : OP.lenis.start();
+      document.documentElement.style.overflow = open ? 'hidden' : '';
     };
     tog.addEventListener('click', () => set(!nav.classList.contains('open')));
     addEventListener('keydown', (e) => e.key === 'Escape' && set(false));

@@ -15,12 +15,12 @@
   document.querySelectorAll('[data-house-btn]').forEach((b) => b.addEventListener('click', () => {
     render(b.dataset.houseBtn);
     const y = pnote.getBoundingClientRect().top + scrollY - 170;
-    if (scrollY > y) OP.lenis ? OP.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
+    if (scrollY > y) scrollTo(0, y);
   }));
   cats.addEventListener('click', (e) => {
     const a = e.target.closest('a'); if (!a) return; e.preventDefault();
     const el = document.querySelector(a.getAttribute('href')); if (!el) return;
-    OP.lenis ? OP.lenis.scrollTo(el, { offset: -150 }) : el.scrollIntoView();
+    scrollTo({ top: el.getBoundingClientRect().top + scrollY - 150, behavior: OP.RM ? 'auto' : 'smooth' });
   });
   render(location.hash === '#hitech' ? 'hitech' : 'banjara');
 

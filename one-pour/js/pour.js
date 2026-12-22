@@ -1,18 +1,30 @@
-/* The pour, version 1.4: shaded as a liquid instead of drawn as a line.
-   One fragment shader builds the run of coffee as a height field (a bead for the stream, flat-topped pools, small
-   drops beside it), takes its surface normal, and lights it the way a photograph would: a window reflected in every
-   curved edge, a warm lamp, amber where it is thin and near black where it is deep, crema where it has slowed.
-   Nothing wobbles on a timer. Once poured it lies still; only the front moves, and only when you scroll. */
+/* The pour, version 1.5: the same shaded liquid, laid down once instead of repainted for ever.
+   A fragment shader builds the run of coffee as a height field (a bead for the stream, flat-topped pools, small drops
+   beside it) and lights it like a photograph: a window in every curved edge, amber where it is thin, near black where
+   it is deep, crema where it has slowed.
+   What changed is where it lives. Version 1.4 drew it on a full-screen canvas on every scroll frame. Poured coffee
+   lies still, so now it is painted once into strips that sit in the page itself and scroll with the stone for free.
+   Only the few pixels around the moving front are ever redrawn, and strips far from the screen give their memory back. */
 (function () {
-  const cv = document.getElementById('stream'); if (!cv) return;
+  const old = document.getElementById('stream'); if (old) old.remove();
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: 'low-power' });
-  if (!gl) { cv.style.display = 'none'; return; }
+
+  /* the room: one soft light whose colour follows the section, and a thin brass trim round the window */
+  const mk = (c, h) => { const e = document.createElement('div'); e.className = c; e.setAttribute('aria-hidden', 'true'); if (h) e.innerHTML = h; document.body.prepend(e); return e; };
+  const mood = mk('w-mood', '<i class="m-amber on"></i><i class="m-choc"></i><i class="m-gold"></i><i class="m-sign"></i>');
+  mk('w-frame');
+  window.__mood = (n) => mood.querySelectorAll('i').forEach((i) => i.classList.toggle('on', i.classList.contains('m-' + n)));
+
+  const glc = document.createElement('canvas');
+  const gl = glc.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: 'low-power' });
+  if (!gl) return;
+  const host = mk('pour');
 
   const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FS = `precision highp float;
-uniform vec2 uRes; uniform float uDpr,uScroll,uHead,uX0,uW,uAmp,uStart,uSX;
-uniform vec3 uPool[8]; uniform vec3 uLight;
+uniform vec2 uOrg; uniform float uDpr,uTop,uHead,uX0,uW,uAmp,uStart,uSX;
+uniform vec3 uPool[8];
+const vec3 L=vec3(-.46,-.52,.72);
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float wander(float y){return uAmp*(.55*sin(y*.00163+.7)+.30*sin(y*.0041+2.1)+.15*sin(y*.0093+4.));}
@@ -39,7 +51,7 @@ float field(vec2 p){
 }
 float dome(float d){float s=clamp(-d/9.,0.,1.);return sqrt(1.-(1.-s)*(1.-s));}
 void main(){
-  vec2 fc=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;vec2 p=vec2(fc.x,fc.y+uScroll);
+  vec2 p=vec2(gl_FragCoord.x,uTop-gl_FragCoord.y)/uDpr+uOrg;
   bool near=abs(p.x-cx(p.y))<230.;
   if(!near){for(int i=0;i<8;i++){vec3 q=uPool[i];if(q.z>0.&&length(p-q.xy)<q.z*1.5+44.)near=true;}}
   if(!near){gl_FragColor=vec4(0.);return;}
@@ -49,7 +61,6 @@ void main(){
   float h=dome(d);
   vec3 n=normalize(vec3(-(dome(dX)-h)*6.6,-(dome(dY)-h)*6.6,1.));
   n.xy+=(vec2(vn(p*.045),vn(p*.045+17.))-.5)*.075*h;n=normalize(n);
-  vec3 L=normalize(vec3(uLight.xy-fc,uLight.z));
   vec3 Hh=normalize(L+vec3(0.,0.,1.));float nh=max(dot(n,Hh),0.);
   float spec=pow(nh,180.)*1.9+pow(nh,22.)*.12;
   vec3 R=vec3(2.*n.z*n.xy,2.*n.z*n.z-1.);
@@ -80,34 +91,36 @@ void main(){
   /* outside the edge: a contact shadow, and on the side away from the light the warm glow coffee throws on stone */
   float od=max(d,0.);
   vec2 gd=normalize(vec2(dX-d,dY-d)+1e-5);
-  float ca=max(dot(gd,-L.xy),0.)*exp(-od/5.5)*.26;
-  float sh=exp(-od/4.2)*.55*(1.-.6*max(dot(gd,-L.xy),0.));
+  float ca=max(dot(gd,-normalize(L.xy)),0.)*exp(-od/5.5)*.26;
+  float sh=exp(-od/4.2)*.55*(1.-.6*max(dot(gd,-normalize(L.xy)),0.));
   vec4 outc=vec4(vec3(.95,.46,.1)*ca,sh);
   gl_FragColor=mix(outc,vec4(col*alpha,alpha),inside);
 }`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.style.display = 'none'; return; }
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
   gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['uRes', 'uDpr', 'uScroll', 'uHead', 'uX0', 'uW', 'uAmp', 'uStart', 'uSX', 'uPool', 'uLight'].forEach((k) => (U[k] = gl.getUniformLocation(pr, k)));
+  const U = {}; ['uOrg', 'uDpr', 'uTop', 'uHead', 'uX0', 'uW', 'uAmp', 'uStart', 'uSX', 'uPool'].forEach((k) => (U[k] = gl.getUniformLocation(pr, k)));
+  gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0);
 
-  let W = 0, H = 0, dpr = 1, x0 = 0, bw = 0, amp = 0, start = -40, sx = 0, end = 1e9, head = 0, laid = 0, dirty = true;
-  const pools = new Float32Array(24), light = [0, 0, 420], aim = [0, 0];
+  const TH = 512;                                            // height of one strip, in CSS pixels
+  let W = 0, H = 0, dpr = 1, x0 = 0, bw = 0, amp = 0, start = -40, sx = 0, end = 1e9, head = 0, laid = 0, lastS = -1, lastT = 0, lastHead = -1;
+  let tiles = [];
+  const pools = new Float32Array(24);
   const wander = (y) => amp * (0.55 * Math.sin(y * 0.00163 + 0.7) + 0.30 * Math.sin(y * 0.0041 + 2.1) + 0.15 * Math.sin(y * 0.0093 + 4));
   const cx = (y) => { let k = Math.min(1, Math.max(0, (y - start) / 620)); k = k * k * (3 - 2 * k); k = k * k * (3 - 2 * k); return sx + (x0 + wander(y) - sx) * k; };
   const pageY = (el, f) => { const r = el.getBoundingClientRect(); return r.top + scrollY + r.height * f; };
+  const poolR = (i) => pools[i * 3 + 2] * 1.5 + 46;
 
   function measure() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, W <= 720 ? 1.5 : 1.75);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    gl.viewport(0, 0, cv.width, cv.height);
+    W = document.documentElement.clientWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
     const nw = W <= 720;
     x0 = nw ? 26 : W * 0.5; bw = nw ? 7.5 : Math.min(17, Math.max(12, W * 0.0105)); amp = nw ? 6 : Math.min(74, Math.max(30, W * 0.045));
     const s = document.querySelector('[data-stream-start]');
-    if (s && !nw) { const r = s.getBoundingClientRect(); start = r.top + scrollY + r.height * (+s.dataset.streamStart || 0.9); sx = r.left + r.width * 0.5; }
+    if (s && !nw) { const r = s.getBoundingClientRect(); start = r.top + scrollY + r.height * (+s.dataset.streamStart || 0.9); sx = r.left + r.width * (+s.dataset.streamX || 0.5); }
     else { start = -40; sx = x0; }
     const e = document.querySelector('[data-stream-end]'); end = e ? pageY(e, 0.5) : document.documentElement.scrollHeight - 200;
     pools.fill(0);
@@ -116,43 +129,67 @@ void main(){
       pools[i * 3] = cx(y) + (nw ? 4 : (i % 2 ? 1 : -1) * r * 0.35); pools[i * 3 + 1] = y; pools[i * 3 + 2] = r;
     });
     if (e) { pools[21] = nw ? x0 + 6 : (e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2); pools[22] = end; pools[23] = nw ? 20 : 46; }
-    light[0] = aim[0] = W * 0.24; light[1] = aim[1] = H * 0.16; light[2] = Math.max(360, H * 0.5);
-    dirty = true;
+
+    /* cut the run into strips, each only as wide as the coffee that crosses it */
+    host.textContent = ''; tiles = [];
+    const m = nw ? 100 : 190, top = Math.floor(start - 70), bottom = end + poolR(7) + 20;
+    let maxW = 0;
+    for (let y = top; y < bottom; y += TH) {
+      let a = 1e9, b = -1e9;
+      for (let yy = y - 20; yy <= y + TH + 20; yy += 16) { const c = cx(Math.max(start, yy)); if (c < a) a = c; if (c > b) b = c; }
+      a -= m; b += m;
+      for (let i = 0; i < 8; i++) if (pools[i * 3 + 2] > 0 && pools[i * 3 + 1] + poolR(i) > y && pools[i * 3 + 1] - poolR(i) < y + TH) { a = Math.min(a, pools[i * 3] - poolR(i)); b = Math.max(b, pools[i * 3] + poolR(i)); }
+      a = Math.max(0, Math.floor(a)); b = Math.min(W, Math.ceil(b)); if (b <= a) continue;
+      const cv = document.createElement('canvas'); cv.width = cv.height = 0;
+      cv.style.cssText = 'left:' + a + 'px;top:' + y + 'px;width:' + (b - a) + 'px;height:' + TH + 'px';
+      host.appendChild(cv); tiles.push({ y, x: a, w: b - a, cv, ctx: null, live: false }); if (b - a > maxW) maxW = b - a;
+    }
+    glc.width = Math.ceil(maxW * dpr) + 2; glc.height = Math.ceil(TH * dpr) + 2;
+    gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uX0, x0); gl.uniform1f(U.uW, bw); gl.uniform1f(U.uAmp, amp); gl.uniform1f(U.uStart, start); gl.uniform1f(U.uSX, sx); gl.uniform3fv(U.uPool, pools);
+    lastS = lastHead = -1;
   }
-  /* the rest of the world: light sliding over polished stone, mica that sparkles as you pass, brass trim, mood */
-  const mk = (c, h) => { const e = document.createElement('div'); e.className = c; e.setAttribute('aria-hidden', 'true'); if (h) e.innerHTML = h; document.body.prepend(e); return e; };
-  const mood = mk('w-mood', '<i class="m-amber on"></i><i class="m-choc"></i><i class="m-gold"></i><i class="m-sign"></i>');
-  const glint = mk('w-glint'), sheen = mk('w-sheen'); mk('w-frame');
-  window.__mood = (n) => mood.querySelectorAll('i').forEach((i) => i.classList.toggle('on', i.classList.contains('m-' + n)));
-  let lastS = -1;
-  let lastT = 0;
+
+  /* paint the part of one strip that lies between two page heights */
+  function paint(t, ya, yb) {
+    const r0 = Math.max(0, Math.floor((ya - t.y) * dpr)), r1 = Math.min(t.cv.height, Math.ceil((yb - t.y) * dpr)), ph = r1 - r0, pw = t.cv.width;
+    if (ph <= 0 || !pw) return;
+    gl.viewport(0, 0, pw, ph); gl.scissor(0, 0, pw, ph);
+    gl.uniform2f(U.uOrg, t.x, t.y + r0 / dpr); gl.uniform1f(U.uTop, ph); gl.uniform1f(U.uHead, head);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    t.ctx.clearRect(0, r0, pw, ph); t.ctx.drawImage(glc, 0, glc.height - ph, pw, ph, 0, r0, pw, ph);
+  }
+  const span = (ya, yb) => { for (const t of tiles) if (t.live && t.y < yb && t.y + TH > ya) paint(t, ya, yb); };
+
   function frame(now) {
     const s = scrollY, dt = Math.min(0.1, lastT ? (now - lastT) / 1000 : 0.016); lastT = now;
     const want = RM ? end : Math.min(end, s + H * (s < 4 ? 0.985 : 0.76));
-    if (want > laid) laid = want;                           // poured coffee does not climb back up the counter
-    if (laid - head > H * 1.3) head = laid - H * 1.3;        // far behind (a jump down the page): catch up from just above
-    const dh = laid - head; if (Math.abs(dh) > 0.3) { head += RM ? dh : dh * (1 - Math.exp(-dt * 4.2)); dirty = true; }
-    const lx = aim[0] - light[0], ly = aim[1] - light[1]; if (Math.abs(lx) + Math.abs(ly) > 0.5) { light[0] += lx * 0.06; light[1] += ly * 0.06; dirty = true; }
-    if (s !== lastS) {
-      lastS = s; dirty = true;
-      const span = Math.max(1, document.documentElement.scrollHeight - H);
-      sheen.style.transform = 'translate3d(0,' + (-(s / span) * 200).toFixed(2) + 'vh,0)';
-      glint.style.webkitMaskPosition = glint.style.maskPosition = '0 ' + (-s * 0.55).toFixed(1) + 'px';
+    if (want > laid) laid = want;                            // poured coffee does not climb back up the counter
+    if (laid - head > H * 1.3) head = laid - H * 1.3;         // far behind (a jump down the page): catch up from just above
+    const dh = laid - head; if (Math.abs(dh) > 0.3) head += RM ? dh : dh * (1 - Math.exp(-dt * 4.2));
+    if (s !== lastS) {                                        // strips near the screen come alive, far ones hand back their memory
+      lastS = s;
+      for (const t of tiles) {
+        const on = t.y + TH > s - H * 2.5 && t.y < s + H * 3.5;
+        if (on && !t.live) { t.cv.width = Math.round(t.w * dpr); t.cv.height = Math.round(TH * dpr); t.ctx = t.cv.getContext('2d'); t.live = true; if (t.y < head + 100) paint(t, t.y, t.y + TH); }
+        else if (!on && t.live) { t.cv.width = t.cv.height = 0; t.live = false; }
+      }
     }
-    if (dirty) {
-      dirty = false;
-      gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uScroll, s); gl.uniform1f(U.uHead, head);
-      gl.uniform1f(U.uX0, x0); gl.uniform1f(U.uW, bw); gl.uniform1f(U.uAmp, amp); gl.uniform1f(U.uStart, start); gl.uniform1f(U.uSX, sx);
-      gl.uniform3fv(U.uPool, pools); gl.uniform3f(U.uLight, light[0], light[1], light[2]);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (head !== lastHead) {                                  // only the front moves: redraw a band around it, and any pool still spreading
+      const a = lastHead < 0 ? start - 70 : Math.min(lastHead, head) - 96, b = Math.max(lastHead, head) + 96;
+      span(a, b);
+      for (let i = 0; i < 8; i++) {
+        const y = pools[i * 3 + 1], r = poolR(i);
+        if (pools[i * 3 + 2] > 0 && b > y - 60 && a < y + 350 && (y + r < a || y - r > b)) span(y - r, y + r);
+        else if (pools[i * 3 + 2] > 0 && b > y - 60 && a < y + 350) span(Math.min(a, y - r), Math.max(b, y + r));
+      }
+      lastHead = head;
     }
     requestAnimationFrame(frame);
   }
   measure(); head = laid = RM ? end : Math.min(end, scrollY + innerHeight * 0.6);
-  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
   addEventListener('load', measure);
   if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', measure);
-  if (!RM && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { aim[0] = W * 0.24 + (e.clientX - W / 2) * 0.35; aim[1] = H * 0.16 + (e.clientY - H / 2) * 0.3; }, { passive: true });
-  window.__pour = { state: () => ({ head, laid, end, start, sx, x0, bw, amp, pools: Array.from(pools) }) };
+  window.__pour = { measure, state: () => ({ head, laid, end, start, sx, x0, bw, amp, tiles: tiles.length, live: tiles.filter((t) => t.live).length, pools: Array.from(pools) }) };
   requestAnimationFrame(frame);
 })();
