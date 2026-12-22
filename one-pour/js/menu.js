@@ -24,7 +24,7 @@
   });
   render(location.hash === '#hitech' ? 'hitech' : 'banjara');
 
-  document.querySelector('[data-range]').innerHTML = C.hotChocolate.map((h) => `<li><img src="../media/img/${h.img}.webp" alt="${esc(h.name)} hot chocolate" loading="lazy" width="840" height="600"><h3>${esc(h.name)}</h3><p class="small">${esc(h.note)}</p></li>`).join('');
+  document.querySelector('[data-range]').innerHTML = C.hotChocolate.map((h) => `<li><img src="../media/gen/${h.img}-s.webp" alt="${esc(h.name)} hot chocolate, seen from above" loading="lazy" width="760" height="760"><h3>${esc(h.name)}</h3><p class="small">${esc(h.note)}</p></li>`).join('');
   document.querySelector('[data-feed]').innerHTML = C.fromTheFeed.map((n) => `<li>${esc(n)}</li>`).join('');
 
   /* crema shader: the photograph of the cup's surface, slowly turning, rippling under the pointer */

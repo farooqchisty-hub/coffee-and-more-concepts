@@ -12,6 +12,7 @@
     c.width = small ? 432 : 720; c.height = small ? 768 : 1280;
     const imgs = new Array(N), tEl = film.querySelector('[data-t]'), bar = film.querySelector('.clock b');
     const beats = [...film.querySelectorAll('.beat')].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+    const reel = [...film.querySelectorAll('.reel li')];
     let loaded = 0, want = 0, shown = -1, settled = false;
     const paint = () => {
       let i = want; while (i > 0 && !imgs[i]) i--;          // nearest frame already here
@@ -43,7 +44,7 @@
       trigger: film, start: 'top top', end: () => '+=' + innerHeight * 5, pin: true, scrub: 0.5, anticipatePin: 1,
       onUpdate: (self) => {
         const p = self.progress; want = Math.round(p * (N - 1)); paint(); clock(p);
-        beats.forEach((b) => b.el.classList.toggle('on', p >= b.a && p < b.b));
+        beats.forEach((b, i) => { const on = p >= b.a && p < b.b; b.el.classList.toggle('on', on); if (reel[i]) { reel[i].classList.toggle('on', on); reel[i].classList.toggle('done', p >= b.b); } });
       }
     });
     clock(0);

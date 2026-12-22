@@ -1,96 +1,113 @@
 # Coffee & More: the build brief, amplified
 
-Written 21 December 2026 from the owner's third brief. It governs two sites: One Pour and What Rises.
+Second edition, 22 December 2026. Rewritten from the owner's review of the first build. It governs two sites: One Pour and What Rises.
 
-## 1. The assignment in one paragraph
+## 1. What the owner said, and what it means
 
-Build two complete, hosted websites for Coffee & More, Hyderabad, from the two approved concepts. Each must look and move like an award entry, carry real information a customer needs, and use the shop's own photographs and film, chosen and regraded with intent. Nothing on either site may be decoration without a reason. If a visitor asks "why does it do that?", the answer has to be about coffee, the shop, or the idea of "& More".
+The first build was correct and under-dressed. The review, in the owner's words and then in ours:
 
-## 2. The idea both sites serve
+- "The coffee pour line should be very realistic, a little thicker, not so uniform, and spill coffee a little. With foam." The stream was a drawn line. It has to be a liquid: it necks and swells, it carries light, it beads, it throws drops, it pools, it leaves crema where it slows.
+- "The background looks empty black. Creative thematic worldbuilding." Black was a void. It has to be a place. Every empty margin is a missed chance to show where we are.
+- "That line is so generically written. Write like a creative copywriter." Copy described the interface. It has to have a voice, a point of view and a wink.
+- "The font is so basic. Something more memorable and brand aligned." The type was tasteful and anonymous. It has to look like it belongs to the hand-lettered seal on the cup.
+- "Squared corners look bad. A lot of empty space." Nothing in a coffee shop has a sharp corner: cups, saucers, foam, doughnuts, the sign. Frames go soft. Sections close up.
+- "Up the visual grandeur and the pictures a billion times. Generate photogenic food photographs." Phone footage of food is out. A single art-directed photographic look is in, across every plate and glass.
 
-Come for the coffee. Stay for the more. The name is read two ways at once: more on the menu (momos, pasta, sundaes, boba) and more to do (talk, work, wait, celebrate, make up, stay). The shop's own feed already says it: "Not just coffee. It's Coffee & More", "you said just one coffee and ended up staying", "Where Moments Brew".
+## 2. The assignment in one paragraph
 
-The two houses make the idea physical, and both sites must show it:
-- Banjara Hills is a counter with no chairs, open until three in the morning. It is the coffee.
-- Hitech City is a room with a kitchen, a bar and chairs. It is the more.
+Rebuild both sites so that one screenshot of any screen could hang in the shop. The idea, the pages and the facts stay. The surface is replaced: a physical pour, a built world behind it, photography with one hand behind it, lettering that carries the brand, soft frames, full screens, and copy with a voice.
 
-## 3. Site one: One Pour
+## 3. The idea both sites still serve
 
-Premise: the whole site is the half minute between the machine and the cup, stretched so you can look at it, and then everything that one pour starts.
+Come for the coffee. Stay for the more. More on the menu, and more to do. Banjara Hills is a counter with no chairs, open until three in the morning: the coffee. Hitech City is a room with a kitchen, a bar and chairs: the more.
 
-- Behaviour: it pours. Scrolling is pouring. One unbroken stream runs the length of the page and every page change is liquid.
-- Home: the shop's real bar footage (beans, dose, tamp, pull, milk, pour, heart) scrubbed frame by frame by the scroll, with a clock that counts the seconds. Then "& more": the other things the shop pours (chocolate into a shake, milk over boba, tea over ice, sauce over a burger). Then the four hot chocolates as a fork in the stream. Then the two houses.
-- Menu: the surface of the cup. Real items and prices by house.
-- Gallery: The Spill. Real photographs carried on the stream, stretching with scroll speed the way liquid does.
-- Story: told in pours, from the first counter to the second room.
-- Visit: the last drop lands on the lit sign.
-- Look: near black, molten caramel, crema. Macro, glossy, exact. A grotesque typeface set small and precise beside the liquid, with a monospaced clock.
+## 4. The world, so black is never empty
 
-## 4. Site two: What Rises
+Both sites happen in the same place at the same hour: the shop at night, after the rush.
 
-Premise: coffee is what is in the cup. More is what rises from it: the talk, the plans, the gossip, the apology.
+One Pour is the counter, seen from above. Dark walnut, warm lamp pools, a film of fine grounds. One pour got away from the barista and is running the length of the counter, past everything a counter collects: spilled beans, a spoon, sugar, a saucer ring, a napkin, cookie crumbs, the bill. The page is that counter. The stream is that coffee. Sections are things set down on it.
 
-- Behaviour: it rises and clears. Things arrive as vapour and sharpen. They leave by drifting up and thinning out.
-- Home: the real pour with live steam that bends around the pointer. Words rise off the cup. The menu sorted by what you came to do. The two houses.
-- Menu: by reason (to wake up, to make up, to catch up, to hole up) or by the counter, with real items and prices by house.
-- Gallery: The Window. The cafe window on a cold night, fogged over. Wipe it to see the photographs. Drips run. It mists back. You can write on it.
-- Story: an honest, slightly odd history of what has risen here.
-- Visit: the lit sign through mist, and how to reach each house.
-- Look: night, warm white steam, one gold. A thin serif that looks as if it could dissolve. Very few things on screen at once.
+What Rises is the window, seen from the street side and then from inside. Cold glass, warm room, lamps reduced to soft discs, breath and steam on everything. Type appears the way writing appears on fogged glass. Photographs sit behind condensation until the reader clears them.
 
-## 5. Real material, chosen and treated
+Rules for the world:
+- It is made of photographic material and light, never of clip-art, icons or drawn doodles.
+- It sits behind content at low contrast and never fights the text. Text contrast is checked on every screen.
+- Props repeat the way they would on a real counter: a few beans, not a pattern of beans.
+- It moves a little: lamp pools breathe, steam drifts, props slide at a different rate from content. It never loops visibly.
 
-- Use the shop's own posts and reels only. Pick the frames that serve the idea and leave the rest.
-- Prefer film frames to poster art, because the posters carry baked-in headlines. Where a poster is used, crop to the photograph.
-- Regrade to one palette per site. Cut out products only where the cutout is clean. Remove the corner watermark from film, since the logo already lives in the page.
-- No customer's face appears. Hands, cups, rooms and backs only, until the shop confirms consent.
-- No generated products, people or interiors. Effects may be synthetic. Subjects may not.
+## 5. The pour, as a liquid
 
-## 6. Real information, visibly
+- Thickness: about a finger wide on desktop, never a hairline. It swells and necks along its length, and slow beads travel down it.
+- Body: dark roast at the edges, caramel in the middle, a thin bright line where the lamp catches it. Slightly transparent so the counter shows through thin parts.
+- Foam: crema gathers where the stream slows, bends or lands. Small bubbles, tan and pale, that pop.
+- Spill: fast scrolling flicks drops off the stream. They land, sit as beads, and dry to a ring. A little, not a mess. The page should look used, not dirty.
+- Pools: where a section begins, the stream may widen into a small pool with a foam edge before it runs on.
+- It ends as one last drop on the lit sign.
+- With reduced motion it is a still, fully rendered stream with its pools and rings in place.
 
-Read from the shop's Instagram and its public listings, and shown on both sites:
-- Both addresses, phone numbers, listed hours, map links and ordering links.
-- The menu with prices, per house, with a plain note on where the prices came from.
-- The house promise: "No bill, no pay. If we forget, it's on us."
-- Where sources disagree (hours do), the site says what is listed and tells the visitor to call. It never guesses.
+## 6. Photography with one hand behind it
 
-## 7. The About section
+Generated, photographic, and all shot by the same imaginary photographer on the same night:
+- Light: one warm lamp from behind and to the side, deep falloff, a soft fill. Highlights glossy, shadows open enough to read.
+- Surface: dark walnut or black stone. Shallow depth of field, an 85 mm look, a little grain.
+- Life: steam where it is hot, condensation where it is cold, a drip, a crumb, a smear of sauce. Nothing plastic, nothing symmetrical.
+- Subjects are only things the shop lists or posts: espresso, cappuccino, cold coffee, mocha frappe, the four hot chocolates with their cookie stick, milkshakes, coolers, boba, churros, waffles, loaded fries, margherita, butter chicken pasta, rice plates, momos, burgers, red velvet, almond croissant, doughnuts, cheesecake, sundaes, French toast.
+- No logos, lettering or faces in any generated picture. Backgrounds stay dark and out of focus, and no generated picture is ever presented as a view of the real rooms.
+- What stays real: the seal, the lit sign, the branded cup, and the bar film of beans, tamp, pull and latte art. The brand is never generated.
+- Honesty: each site says plainly that food photographs are illustrations made for the concept, so nobody mistakes a picture for a promise about the plate.
 
-No official story is published, so one is written. Rules for it:
-- It may be playful about what is true. It may not invent founders, dates, awards or numbers.
-- It is told visually, in the site's own behaviour: in pours on one site, in rising vapour on the other.
-- True beats to build on: a counter with no chairs; open until three; a second house with a kitchen; a menu that runs from espresso to rice plates; a bill promise signed "CNM Management"; a sign you can see from the road.
+## 7. Type that belongs to the seal
 
-## 8. Craft rules (the anti-slop list)
+The seal is a fat, bouncing, hand-lettered script. The type system answers it:
+- A display face with weight and soft curves, chosen by setting the real headlines next to the seal and looking.
+- A script used the way the seal uses it: for the few words that are the idea ("& More", "rises", "up"), never for sentences.
+- A quiet text face under both. Prices in tabular figures.
+- Headlines are short and set large. If a headline needs three lines, the headline is wrong.
 
-- Every animation answers one of four questions: what should I look at, what happens next, did my action register, what changed. If it answers none, it is cut.
-- One behaviour per site. Loaders, hovers, transitions and galleries all use it.
-- One accent colour, one corner radius, one type system per site.
-- The hero fits the first screen: one line of headline, one line of support, the brand, the way in.
-- No filler copy, no invented statistics, no fake reviews, no stock photography, no lorem ipsum, no decorative labels, no em dashes.
-- Real loaders only: if something spins, something is loading.
-- Phone first. Reduced-motion and no-WebGL versions that are still complete pages. Keyboard reachable. Text that passes contrast.
-- Fast: film under 1 MB a clip, frames as WebP, fonts self-hosted, nothing third-party at runtime.
+## 8. Shape and space
 
-## 9. Quality gates before anything ships
+- One soft radius for every photograph and film frame, arches where a window is meant, pills for buttons. No sharp rectangle anywhere.
+- Every screen is at least two thirds full. Where content is short, the picture gets bigger or the world shows more. Section gaps are closed up until scrolling one screen always lands on something.
+- Pictures are large: half the viewport and up on desktop, full width on a phone.
+- Layout families still vary from section to section, and the phone layout is designed, not collapsed.
 
-1. Every page loads with zero console errors and zero failed requests.
-2. Every page checked at desktop and phone widths, top to bottom, in a real browser.
-3. No horizontal scroll, no clipped text, no overlap, no orphaned image.
-4. Every fact on the page traced to its source.
-5. Every string re-read aloud. Anything that sounds like a slogan generator is rewritten or removed.
-6. Links: phone, map, order and navigation all resolve.
+## 9. Copy with a voice
 
-## 10. Keywords and phrases that sharpen the brief
+- The shop talks like a barista at one in the morning: warm, quick, a little cheeky, never salesy.
+- Lines describe coffee and what happens around it, never the website. "Scroll to see" is banned. So is any sentence that could sit on another cafe's site unchanged.
+- Short. One idea per line. A joke is allowed if the next line is useful.
+- The shop's own caption lines are used where they are good: "Where Moments Brew", "you said just one coffee and ended up staying", "Crack it. Melt it. Devour it."
+- Every fact (address, hours, phone, price, the bill promise) stays exactly as sourced, with its source note.
 
-Direction: boutique not chain, cinematic macro, tactile, slow light, one idea per screen, restraint, physical metaphor, thematic navigation, story-led commerce.
+## 10. What does not change
 
-Motion: scroll-scrubbed film sequence, pinned chapters, velocity-reactive liquid, real-time fluid simulation, pointer as wind, focus pull, condensation reveal, wipe-to-reveal, inertia, liquid page transition, shared-element transition, staggered type reveal, reduced-motion parity.
+- The five pages of each site, the real information, the source notes, the two-house story.
+- No customer's face. No invented founders, dates, awards, reviews or numbers.
+- One accent colour per site. Reduced-motion and no-WebGL versions that are complete pages. Self-hosted fonts, nothing third-party at runtime. No em dashes.
 
-Imagery: regrade to palette, crop to subject, clean cutout, feathered mask, film grain, poster frame, looped clip, no faces without consent, honest retouching.
+## 11. Quality gates before anything ships
 
-Build: static and fast, GSAP ScrollTrigger, smooth scroll, WebGL shader, canvas image sequence, View Transitions, WebP, self-hosted variable fonts, progressive enhancement, no-JS fallback.
+1. Zero console errors and zero failed requests on every page.
+2. Every page looked at, top to bottom, on desktop and phone, after the last change.
+3. No screen that is mostly empty. No sharp-cornered picture. No text over a busy part of the world without a check for contrast.
+4. Every generated picture inspected at full size: no lettering, no warped cutlery, no impossible food. Failures are regenerated or dropped.
+5. Every string re-read aloud in the shop's voice.
+6. The pour watched while scrolling slowly, fast and backwards.
 
-Content: real addresses, listed hours, live map links, per-house pricing, source note, house promise, thematic About, plain language.
+## 12. Keywords and phrases that sharpen the brief
 
-Standard: site-of-the-day craft, one screenshot identifies it, the page people record and send, nothing without a reason.
+World: flat-lay counter, night service, lamp pool, walnut and stone, fine grounds, saucer ring, fogged glass, bokeh, condensation, breath on a window, lived-in, after the rush.
+
+Liquid: viscous, necking and beading, meniscus, specular streak, crema, micro-foam, bubbles that pop, satellite drops, coffee ring, pooling, overflow, run-off.
+
+Photography: editorial food photography, low-key lighting, rim light, chiaroscuro, 85 mm macro, shallow depth of field, glossy highlights, steam and condensation, imperfect on purpose, one photographer.
+
+Type: hand-lettered, brush script, soft display serif, swash, tabular figures, set large, short lines.
+
+Shape and space: soft radius, arch, pill, full-bleed, dense not crowded, overlapping frames, picture-led.
+
+Voice: barista at one in the morning, dry, warm, specific, one idea per line, no brochure words.
+
+Motion: velocity-reactive liquid, scroll-scrubbed film, parallax props, wipe-to-reveal, steam that bends to the pointer, liquid page transition, reduced-motion parity.
+
+Standard: site-of-the-day craft, a screenshot you would frame, nothing without a reason.

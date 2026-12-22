@@ -1,5 +1,5 @@
 /* One Pour. Coffee & More, Hyderabad.
-   System: near-black ground, crema text, one accent (molten caramel). Sharp corners everywhere; only the seal is round.
+   System: the walnut counter at night, crema text, one accent (molten caramel). Shape rule and world are in the second-edition block at the end.
    Layers: 0 ground, 1 stream canvas, 2 content, 5 nav, 8 overlays, 9 grain. */
 @font-face{font-family:"Bricolage";src:url(../../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(../../fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);font-weight:400}
 .pourc{color:var(--pour)}
 
-/* buttons: one shape, sharp */
+/* buttons: pills */
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;font-size:15px;font-weight:500;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;border:1px solid var(--crema);transition:background .35s var(--ease),color .35s var(--ease),transform .2s var(--ease)}
 .btn:hover{background:var(--crema);color:var(--ink)}
 .btn:active{transform:scale(.98)}
@@ -330,3 +330,146 @@ html:not(.motion) .vsign .bg .lit,html:not(.js) .vsign .bg .lit{opacity:1}
 }
 
 .drop .ph{display:block;width:100%}
+
+/* ===================== Second edition: the counter at night =====================
+   World: the page is the shop's walnut counter seen from above, after the rush. Lamp pools, a few things left on it, one pour running its length.
+   Shape rule (followed everywhere): pictures and films get a soft radius (--r); cups, the menu surface and the sign are round;
+   buttons and toggles are pills; the paper slip keeps its torn edge. Nothing is a sharp rectangle.
+   Layers: body texture, 0 vignette, 1 the pour (canvas), 2 content (lamps and props sit at -1 inside it), 5 nav, 8 overlays, 9 grain. */
+@font-face{font-family:"Oleo";src:url(../../fonts/oleo-script.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--r:22px;--wood:#150c07;--ink:#120a06;--dim:#b7a388;--script:"Oleo","Bricolage",cursive}
+@media (max-width:720px){:root{--r:16px}}
+html{background:#0d0705}
+body{position:relative;background:var(--wood) url(../../media/gen/counter-tile.webp) top center/max(100%,1100px) auto repeat-y}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(125% 95% at 50% 40%,transparent 30%,rgba(5,2,1,.66) 100%)}
+.nav{background:linear-gradient(rgba(11,6,4,.94) 15%,rgba(11,6,4,0))}
+.script{font-family:var(--script);font-weight:700;letter-spacing:0;color:var(--pour-hi);line-height:1.12;display:inline-block;padding:0 .06em .1em 0}
+.d1 .script{font-size:1.06em;margin-top:-.1em}
+
+/* things on the counter */
+.lamp{position:absolute;z-index:-1;pointer-events:none;left:var(--x,50%);top:var(--y,30%);width:min(1250px,135vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,178,98,.2),rgba(255,150,70,.07) 50%,transparent)}
+.prop{position:absolute;z-index:-1;pointer-events:none;left:var(--x);top:var(--y);width:var(--w,220px);max-width:none;height:auto;rotate:var(--rot,0deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.ring{position:absolute;z-index:-1;pointer-events:none;left:var(--x);top:var(--y);width:var(--w,150px);aspect-ratio:1;border-radius:50%;border:3px solid rgba(150,92,44,.34);box-shadow:inset 0 0 0 1.5px rgba(70,36,12,.5),0 0 0 1px rgba(70,36,12,.28);filter:blur(.5px);rotate:var(--rot,0deg);-webkit-mask-image:conic-gradient(#000 0 71%,transparent 76% 91%,#000 96%);mask-image:conic-gradient(#000 0 71%,transparent 76% 91%,#000 96%)}
+@media (max-width:720px){.prop,.ring{display:none}.prop.mk{display:block;left:var(--mx,60%);top:var(--my,0);width:var(--mw,140px)}}
+
+/* shape */
+.btn{border-radius:999px;background:rgba(18,10,6,.55)}
+.btn.fill{background:var(--pour)}
+.ph,.kitchen figure,.film-still img,.lightbox img{border-radius:var(--r)}
+.ph{background:#1d120b;box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,205,150,.07)}
+.kitchen figure{box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,205,150,.07)}
+.pad{padding-block:clamp(64px,8vw,124px)}
+
+/* hero */
+.hero .cup{height:min(80dvh,860px);-webkit-mask-image:none;mask-image:none;border-radius:calc(var(--r) + 8px);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,205,150,.09)}
+.hero .lede{max-width:30ch;font-size:clamp(18px,1.65vw,23px)}
+@media (max-width:720px){.hero .cup{height:60dvh}.hero .l{margin-top:-16dvh;text-shadow:0 2px 26px rgba(8,4,2,.9)}}
+
+/* film: a soft-cornered frame lying on the counter */
+.film{background:none;--fh:calc(100dvh - var(--nav) - 62px);--fw2:calc(var(--fh)*.28125)}
+.film canvas{top:var(--nav);height:var(--fh);-webkit-mask-image:none;mask-image:none;border-radius:var(--r);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,205,150,.09)}
+.film .clock{bottom:20px}
+.beat{width:min(440px,calc(50vw - var(--fw2) - var(--gut) - 30px))}
+.beat.l{right:calc(50vw + var(--fw2) + 30px)}
+.beat.r{left:calc(50vw + var(--fw2) + 30px)}
+.beat p{color:var(--crema);opacity:.82;font-size:17px}
+@media (max-aspect-ratio:3/4){
+  .film canvas{left:10px;top:var(--nav);translate:none;width:calc(100% - 20px);height:calc(100% - var(--nav) - 10px)}
+  .film::after{inset:auto 10px 10px 10px;border-radius:0 0 var(--r) var(--r)}
+  .beat.l,.beat.r{left:calc(var(--gut) + 10px);right:calc(var(--gut) + 10px);bottom:78px;width:auto}
+  .film .clock{bottom:34px}
+}
+.film-still{background:none}
+
+/* turn, pours */
+.turn{min-height:58dvh}
+.pours .tile{width:min(100%,470px)}
+.pours .tile .ph{aspect-ratio:4/5}
+.pours .tile h3{font-size:26px}
+.pours .sides>*:nth-child(2){margin-top:17vh}
+.pours .sides>*:nth-child(3){margin-top:-3vh}
+.pours .sides>*:nth-child(4){margin-top:13vh}
+@media (max-width:720px){.pours .sides>*:nth-child(n){margin-top:0}.pours .tile{width:100%}}
+
+/* fork: four cups seen from above */
+.fork .cupw{width:min(100%,560px);aspect-ratio:1}
+.fork .cupw img{-webkit-mask-image:none;mask-image:none;border-radius:50%;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,220,180,.14)}
+@media (max-width:720px){.fork .cupw{width:74%}}
+
+/* kitchen */
+.kitchen .grid{grid-auto-rows:clamp(96px,11.6vw,190px);margin-top:clamp(30px,4vw,60px)}
+.kitchen .g .btn{background:rgba(18,10,6,.7)}
+
+/* houses */
+.houses .house{max-width:500px}
+.houses .head{text-align:right;margin:0 0 clamp(34px,5vw,70px);padding:0 0 0 var(--gut);width:calc(50% - var(--spine)/2)}
+.houses .head .d2{background:none;padding:0}
+.houses dt{color:var(--dim)}
+@media (max-width:720px){.houses .head{text-align:left;width:auto;padding:0 var(--gut) 0 56px}}
+
+/* last drop, footer */
+.last{padding-top:clamp(80px,11vw,170px)}
+footer{background:#0f0805}
+
+/* menu: the hero is a cup from above, crema still turning */
+.surface{width:min(76dvh,86vw);height:auto;aspect-ratio:1;margin:calc(var(--nav) + 2.5dvh) auto 0;border-radius:50%;border:clamp(10px,1.5vw,22px) solid #ebe1d2;box-shadow:0 46px 90px rgba(0,0,0,.66),0 0 0 1px rgba(0,0,0,.4),inset 0 0 70px rgba(30,10,0,.75)}
+.surface canvas{border-radius:50%}
+.surface::after{border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,2,.28),rgba(20,8,2,.05) 62%,rgba(30,12,2,.6))}
+.surface .lede{bottom:17%;max-width:22ch;text-shadow:0 1px 18px rgba(20,8,2,.9)}
+.mbar{background:rgba(15,8,5,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-top:clamp(24px,4vw,50px)}
+.seg{border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:10px;gap:2px}
+.seg button{border:0;border-radius:999px;height:38px;margin:0}
+.seg button+button{border-left:0}
+.range img{aspect-ratio:1;border-radius:50%;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.range,.feed{border-top:0}
+.mgroup li span:last-child{color:var(--crema);opacity:.8;font-variant-numeric:tabular-nums}
+
+/* spill: each photograph pours into its frame, corners stay soft */
+.drop .ph{--e:0%;clip-path:inset(0 0 calc(100% - var(--e)) 0 round var(--r));box-shadow:none}
+.drop .ph img{border-radius:var(--r)}
+.drop p{font-size:17px}
+.spill{padding-bottom:8vh}
+
+/* story */
+.chap{min-height:0;padding-block:clamp(60px,9vh,110px)}
+.chap .ph{width:min(100%,520px)}
+.chap .ph.tall{width:min(100%,430px)}
+.chap .pair{width:min(100%,570px)}
+.say{padding:clamp(60px,9vh,110px) 0;text-align:left}
+.say q{background:none;padding:0;font-size:clamp(32px,4.6vw,76px);line-height:1.08;display:block}
+.say p{background:none;padding:0;margin-top:22px;max-width:34ch;display:block}
+.say .l p{margin-left:auto}
+.say .napkin{width:min(100%,430px);rotate:5deg;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+.lines .after{grid-column:2;justify-self:start;text-align:left;background:none;padding:0;margin-top:3vh}
+.end{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--spine);padding:clamp(60px,10vh,120px) var(--gut) clamp(70px,11vh,130px);justify-items:start;text-align:left}
+.end>*{grid-column:2}
+.end .d2,.end .acts{background:none;padding:0}
+.end .acts{justify-content:flex-start}
+@media (max-width:720px){.say{padding-left:0}.lines .after{grid-column:1}.end{grid-template-columns:minmax(0,1fr);padding-left:56px}.end>*{grid-column:1}.say .napkin{width:70%}}
+
+/* visit */
+.vsign::after{display:none}
+.vsign h1{text-shadow:0 2px 30px rgba(8,4,2,.95)}
+.phead{padding:calc(var(--nav) + clamp(40px,7vw,100px)) 0 clamp(34px,5vw,64px)}
+
+/* film: the moment on the left, the whole reel on the right, so neither side of the counter sits empty */
+.beat .d3{font-size:clamp(34px,4.7vw,76px);letter-spacing:-.045em}
+.beat p{font-size:clamp(16px,1.35vw,20px);max-width:26ch;margin-left:auto}
+.reel{position:absolute;top:50%;left:calc(50vw + var(--fw2) + 34px);translate:0 -50%;display:grid;gap:clamp(6px,1.2dvh,14px);font-size:clamp(20px,2.2vw,34px);font-weight:500;letter-spacing:-.035em;line-height:1.05;color:rgba(241,227,200,.3)}
+.reel li{transition:color .5s var(--ease),translate .6s var(--ease);position:relative}
+.reel li.done{color:rgba(241,227,200,.58)}
+.reel li.on{color:var(--pour-hi);translate:16px 0}
+@media (max-aspect-ratio:3/4){.reel{display:none}.beat p{margin-left:0}}
+.film::before{content:"";position:absolute;left:50%;top:50%;width:min(1300px,130vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,178,98,.17),transparent);pointer-events:none}
+main{overflow-x:clip}
+.fork .cupw{width:min(100%,72dvh)}
+.fork ol button{font-size:clamp(44px,6.8vw,112px)}
+.kitchen.pad{padding-bottom:clamp(30px,4vw,64px)}
+.houses.pad{padding-top:clamp(30px,5vw,80px)}
+main{overflow:clip}
+.end>.prop,.end>.lamp,.end>.ring{grid-column:1/-1}
+.range{padding-bottom:clamp(20px,3vw,40px)}
+.feed{padding-top:clamp(40px,5vw,70px)}
+.mbar{margin-top:12px}
+@media (max-width:720px){.last{padding-top:170px}}
+@media (max-width:720px){.hero .cup{height:54dvh}.hero .l{margin-top:-8dvh}}
