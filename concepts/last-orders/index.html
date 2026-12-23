@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - Last Orders</title>
+<meta name="description" content="Concept: a night delivery game on the Coffee & More home page.">
+<link rel="preload" as="image" href="../../media/g17/world.webp">
+<link rel="stylesheet" href="../play.css">
+<style>
+:root{--bg:#0e1446;--ink:#fff3dc;--accent:#ffb347;--on-accent:#0e1446;--panel:#fff3dc;--panel-ink:#0e1446;--tile:#1a2264;--line:#fff3dc44;--scrim:#0e1446d9;--shadow:#03061f99;
+ --display:Oxanium,Sora,sans-serif;--body:Sora,system-ui,sans-serif;--num:Oxanium,monospace;--nw:700;--dw:700;--dtrack:-.01em;
+ --sh:max(100dvh,640px)}
+.nav{background:linear-gradient(#0e1446e6,#0e144600)}
+.snd{background:#0e1446;color:var(--ink)}
+.stage{background:#0e1446;cursor:pointer}
+.world{position:absolute;left:0;top:0;will-change:transform;background:#141b55 url(../../media/g17/world.webp) center/100% 100% no-repeat}
+.pin,.spot{position:absolute;width:0;height:0}
+.pin::before,.spot::before{content:"";position:absolute;left:-46px;top:-26px;width:92px;height:52px;border-radius:50%;border:4px solid var(--accent);background:#ffb34726;animation:ring 1.4s ease-in-out infinite}
+.spot::before{border-color:var(--ink);background:#fff3dc22;border-style:dashed;animation:none}
+.spot.shut::before{opacity:.45}
+@keyframes ring{50%{transform:scale(1.18);opacity:.6}}
+.pin span,.spot span{position:absolute;left:0;bottom:34px;transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px 999px 999px 4px;box-shadow:0 8px 20px var(--shadow)}
+.spot span{background:var(--ink);border-radius:999px}
+.spot.shut span{background:#0e1446;color:var(--ink);border:1.5px solid var(--line)}
+.pin.pop{animation:popout .35s forwards}
+@keyframes popout{to{transform:scale(1.6);opacity:0}}
+.mo{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;z-index:5}
+.mo::before{content:"";position:absolute;left:-52px;top:-14px;width:104px;height:30px;border-radius:50%;background:#ffb347;filter:blur(14px);opacity:.55}
+.mo img{position:absolute;left:-66px;bottom:6px;width:132px;max-width:none;animation:hover 2.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes hover{50%{translate:0 -9px}}
+.copy{position:absolute;left:clamp(18px,3.2vw,44px);top:92px;width:min(400px,calc(100% - 36px));background:#0e1446f2;border:1.5px solid var(--line);border-radius:28px;padding:26px 28px 28px;z-index:10;transition:opacity .4s,transform .4s}
+.copy.off{opacity:0;transform:translateY(-14px);pointer-events:none}
+h1{font-size:clamp(34px,3.4vw,50px)}
+.sub{font-size:16px;margin-top:12px}
+.btn{border-color:var(--ink)}
+.hud{position:absolute;right:clamp(18px,3.2vw,44px);top:92px;background:#0e1446f2;border:1.5px solid var(--line);border-radius:28px;padding:16px 22px;display:flex;gap:26px;align-items:center;z-index:10}
+.hud small{display:block;font-size:12.5px;font-weight:600;opacity:.7;white-space:nowrap}
+.hud .num{font-size:34px;line-height:1.05;white-space:nowrap}
+.cups{display:flex;gap:4px;height:36px;align-items:flex-end}
+.cups img{height:34px;transition:opacity .2s,transform .2s}.cups img.gone{opacity:.18;transform:scale(.85)}
+.card{position:absolute;left:clamp(18px,3.2vw,44px);bottom:26px;width:min(340px,calc(100% - 36px));background:var(--panel);color:var(--panel-ink);border-radius:24px;padding:18px 22px;z-index:10;transition:opacity .3s,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.card.off{opacity:0;transform:translateY(14px);pointer-events:none}
+.card strong{font-family:var(--display);font-size:21px}
+.card p{font-size:14.5px;margin-top:4px}
+.card b{display:block;font-family:var(--num);font-size:24px;margin-top:6px}
+.cue{left:50%;bottom:30px;transform:translateX(-50%);background:var(--accent);color:var(--on-accent)}
+.cue i{background:var(--on-accent)}
+.cue.off{transform:translateX(-50%) translateY(8px)}
+.float{position:absolute;z-index:9;font-family:var(--display);font-weight:700;font-size:19px;color:var(--accent);background:#0e1446;border-radius:999px;padding:7px 15px;white-space:nowrap;pointer-events:none;transform:translateX(-50%);animation:up 1.3s ease-out forwards}
+.ptr{position:absolute;left:0;top:0;z-index:8;display:none;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px var(--shadow)}
+.ptr.on{display:inline-flex}
+.ptr.refill{background:var(--ink)}
+@keyframes up{60%{opacity:1}to{translate:0 -50px;opacity:0}}
+.drinks img{filter:drop-shadow(0 10px 18px #03061f88)}
+@media (max-width:860px){
+ .copy{top:76px;padding:18px 20px}h1{font-size:30px}.sub{font-size:14.5px}.ctas{margin-top:16px}.btn{height:44px;font-size:14.5px;padding:0 18px}
+ .hud{top:auto;bottom:86px;right:12px;left:12px;justify-content:space-between;padding:12px 16px;gap:12px}.hud .num{font-size:24px}
+ .card{bottom:168px;left:12px}.cue{bottom:20px;font-size:13.5px}
+ .mo img{width:104px;left:-52px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Coffee &amp; More</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#houses">Houses</a></li></ul>
+  <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+</header>
+
+<main class="stage" id="stage" aria-label="Last Orders game">
+  <div class="world" id="world">
+    <div class="spot" id="home" style="left:27%;top:67%"><span>Banjara Hills: refill here</span></div>
+    <div class="spot shut" id="shut" style="left:72%;top:63%"><span>Hitech City: closed at 11 pm</span></div>
+    <div class="mo" id="mo"><img id="moimg" src="../../media/g17/mo-saucer.webp" alt="Mo, a small robot barista, riding a hover saucer"></div>
+  </div>
+
+  <div class="copy" id="top">
+    <h1>Last orders, Hyderabad.</h1>
+    <p class="sub">It is 1 am and Banjara Hills is still pouring. Fly Mo around the block and deliver before the 3 am last pour.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#houses">Find a house</a></div>
+  </div>
+
+  <div class="hud" aria-live="off">
+    <div><small>Time</small><div class="num" id="clock">1:00 am</div></div>
+    <div><small>Cups on board</small><div class="cups" id="cups"><img src="../../media/g17/cappuccino.webp" alt=""><img src="../../media/g17/cappuccino.webp" alt=""><img src="../../media/g17/cappuccino.webp" alt=""></div></div>
+    <div><small>Delivered</small><div class="num" id="count">0</div></div>
+  </div>
+
+  <div class="card off" id="card" role="status" aria-live="polite"><strong id="cname"></strong><b id="chrs"></b><p id="caddr"></p></div>
+  <div class="cue" id="cue"><i></i>Click anywhere to fly Mo</div>
+
+  <div class="end" id="end" hidden>
+    <div class="endcard">
+      <img id="endmo" src="../../media/g17/mo-cheer.webp" alt="">
+      <div class="num big" id="final">0</div>
+      <p>orders delivered before last pour</p>
+      <h3 id="rank">Night shift</h3>
+      <p id="bestline">Your best: 0</p>
+      <div class="ctas"><button class="btn pri" id="again" type="button">Fly again</button><a class="btn" href="#menu">See the menu</a></div>
+    </div>
+  </div>
+</main>
+
+<section class="sec" id="menu">
+  <h2>What goes out at 2 am.</h2>
+  <p>The late orders are real: hot chocolate four ways, fifteen milkshakes, coolers, waffles, momos, pasta and burgers.</p>
+  <div class="drinks">
+    <figure><img src="../../media/g17/cappuccino.webp" alt="Cappuccino in a Coffee & More cup" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+    <figure><img src="../../media/g17/hotchoc.webp" alt="Hot chocolate with cream" loading="lazy"><figcaption>Hot chocolate</figcaption></figure>
+    <figure><img src="../../media/g17/icedcoffee.webp" alt="Iced coffee" loading="lazy"><figcaption>Iced coffee</figcaption></figure>
+    <figure><img src="../../media/g17/shake.webp" alt="Chocolate milkshake" loading="lazy"><figcaption>Chocolate shake</figcaption></figure>
+    <figure><img src="../../media/g17/cooler.webp" alt="Blue lagoon cooler" loading="lazy"><figcaption>Blue lagoon</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="houses">
+  <h2>The two houses on the map.</h2>
+  <div class="houses">
+    <div class="house late">
+      <h3>Banjara Hills</h3>
+      <div class="hrs">7 am to 3 am</div>
+      <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+      <a href="tel:+917032516999">+91 70325 16999</a>
+    </div>
+    <div class="house">
+      <h3>Hitech City</h3>
+      <div class="hrs">10:30 am to 11 pm</div>
+      <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+      <a href="tel:+917995559764">+91 79955 59764</a>
+    </div>
+  </div>
+</section>
+<footer>Concept preview for Coffee &amp; More. Pictures are generated for this preview. The map is a toy neighbourhood, not a real street plan.</footer>
+
+<script src="../play.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), P = window.Play;
+  const stage = $('stage'), world = $('world'), mo = $('mo'), cue = $('cue'), card = $('card');
+  // places on the map, as fractions of the picture
+  const HOME = {x:.27, y:.67}, SHUT = {x:.72, y:.63};
+  const DROPS = [{x:.5,y:.62,n:'Fountain square'},{x:.565,y:.82,n:'The food cart'},{x:.9,y:.37,n:'Metro station'},{x:.41,y:.3,n:'Corner flats'},{x:.61,y:.3,n:'Coral tower'},{x:.08,y:.4,n:'West block'},{x:.12,y:.88,n:'South lane'},{x:.86,y:.9,n:'East block'},{x:.38,y:.88,n:'Park gate'}];
+  const DRINKS = ['Hot chocolate','Cappuccino','Chocolate shake','Blue lagoon','Iced coffee','Nutella hot chocolate'];
+  const T = 75;                               // seconds of play, shown as 1:00 am to 3:00 am
+  let W = {w:0,h:0}, m = {x:HOME.x, y:HOME.y + .02}, t = {x:m.x, y:m.y}, v = {x:0,y:0}, cam = {x:0,y:0};
+  let cups = 3, count = 0, el = 0, running = false, over = false, last = performance.now(), pins = [], held = false, keys = {}, warned = 0, shown = '';
+
+  function size(){
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    W.h = Math.max(sh*1.22, sw*1.12*1536/2752); W.w = W.h*2752/1536;
+    world.style.width = W.w + 'px'; world.style.height = W.h + 'px';
+  }
+  function spawn(){
+    const used = pins.map(p => p.k); let k, guard = 0;
+    do { k = Math.floor(Math.random()*DROPS.length); guard++; } while((used.includes(k) || Math.hypot(DROPS[k].x - m.x, (DROPS[k].y - m.y)*.56) < .16) && guard < 40);
+    const d = DROPS[k], e = document.createElement('div'); e.className = 'pin'; e.style.left = d.x*100 + '%'; e.style.top = d.y*100 + '%';
+    const s = document.createElement('span'); s.textContent = DRINKS[Math.floor(Math.random()*DRINKS.length)]; e.append(s); world.insertBefore(e, mo);
+    const ptr = document.createElement('div'); ptr.className = 'ptr'; ptr.textContent = s.textContent; stage.append(ptr);
+    pins.push({k, e, ptr, x:d.x, y:d.y});
+  }
+  function float(text, fx, fy){
+    const f = document.createElement('div'); f.className = 'float'; f.textContent = text; f.style.left = fx*100 + '%'; f.style.top = 'calc(' + fy*100 + '% - 120px)';
+    world.append(f); setTimeout(() => f.remove(), 1100);
+  }
+  function paintCups(){ [...$('cups').children].forEach((c,k) => c.classList.toggle('gone', k >= cups)); }
+  function clock(){ const mins = 60 + Math.floor(Math.min(el,T)/T*24)*5, h = Math.floor(mins/60), mm = mins % 60; $('clock').textContent = h + ':' + String(mm).padStart(2,'0') + ' am'; }
+  function near(a, r){ return Math.hypot((a.x - m.x)*W.w, (a.y - m.y)*W.h) < W.h*r; }
+  function info(k){
+    if(k === shown) return; shown = k;
+    if(!k){ card.classList.add('off'); return; }
+    $('cname').textContent = k === 'home' ? 'Banjara Hills' : 'Hitech City';
+    $('chrs').textContent = k === 'home' ? '7 am to 3 am' : '10:30 am to 11 pm';
+    $('caddr').textContent = k === 'home' ? 'B4 & B5, Bhasker Plaza, Road No. 1, Banjara Hills. Open now, so Mo refills here.' : 'Ground Floor, Meera One, Image Gardens Road, Madhapur. Closed for the night.';
+    card.classList.remove('off');
+  }
+  function start(){ if(!running && !over){ running = true; last = performance.now(); cue.classList.add('off'); $('top').classList.add('off'); } }
+  function aim(e){
+    const r = stage.getBoundingClientRect();
+    t.x = Math.min(.98, Math.max(.02, (cam.x + e.clientX - r.left)/W.w)); t.y = Math.min(.96, Math.max(.1, (cam.y + e.clientY - r.top)/W.h));
+  }
+  stage.addEventListener('pointerdown', e => { if(over || e.target.closest('a,button,.copy')) return; e.preventDefault(); held = true; start(); aim(e); });
+  stage.addEventListener('pointermove', e => { if(held && !over) aim(e); });
+  addEventListener('pointerup', () => held = false); addEventListener('pointercancel', () => held = false);
+  addEventListener('keydown', e => { if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code) && !e.target.closest('a,button') && !over && scrollY < 80){ e.preventDefault(); keys[e.code] = 1; start(); } });
+  addEventListener('keyup', e => { delete keys[e.code]; });
+
+  function finish(){
+    over = true; running = false; held = false; info('');
+    const best = P.best('cm-night-best', count);
+    $('final').textContent = count;
+    $('rank').textContent = count >= 16 ? 'Legend of the night shift' : count >= 11 ? 'Fast flyer' : count >= 6 ? 'Night shift' : 'First night';
+    $('bestline').textContent = count >= best && count > 0 ? 'That is your best yet.' : 'Your best: ' + best;
+    $('endmo').src = '../../media/g17/' + (count >= 6 ? 'mo-cheer' : 'mo-oops') + '.webp';
+    $('end').hidden = false; P.chord([523,659,784,1047], 90); $('again').focus();
+  }
+  function restart(){
+    pins.forEach(p => { p.e.remove(); p.ptr.remove(); }); pins = []; cups = 3; count = 0; el = 0; over = false; running = false; m = {x:HOME.x, y:HOME.y + .02}; t = {x:m.x, y:m.y}; v = {x:0,y:0};
+    $('count').textContent = '0'; $('end').hidden = true; cue.classList.remove('off'); paintCups(); clock(); spawn(); spawn();
+  }
+  function tick(now){
+    const dt = Math.min(.05, (now - last)/1000); last = now;
+    if(!over){
+      const kx = (keys.ArrowRight||keys.KeyD?1:0) - (keys.ArrowLeft||keys.KeyA?1:0), ky = (keys.ArrowDown||keys.KeyS?1:0) - (keys.ArrowUp||keys.KeyW?1:0);
+      if(kx || ky){ t.x = Math.min(.98, Math.max(.02, m.x + kx*.08)); t.y = Math.min(.96, Math.max(.1, m.y + ky*.14)); }
+      const dx = (t.x - m.x)*W.w, dy = (t.y - m.y)*W.h, d = Math.hypot(dx, dy), max = W.h*.62, sp = Math.min(max, d*4.2);
+      const wx = d > 1 ? dx/d*sp : 0, wy = d > 1 ? dy/d*sp : 0, k = Math.min(1, dt*7);
+      v.x += (wx - v.x)*k; v.y += (wy - v.y)*k; m.x += v.x*dt/W.w; m.y += v.y*dt/W.h;
+      if(running){
+        el += dt; clock();
+        for(const p of pins.slice()){
+          if(near(p, .075)){
+            if(cups > 0){
+              cups--; count++; $('count').textContent = count; paintCups(); float('Delivered', p.x, p.y); P.chord([660,880,1175]);
+              p.e.classList.add('pop'); p.ptr.remove(); const dead = p; setTimeout(() => dead.e.remove(), 360); pins.splice(pins.indexOf(p), 1); spawn();
+            } else if(now - warned > 1800){ warned = now; float('Out of cups. Back to Banjara Hills.', m.x, m.y); P.tone(180,.18,'square',.06); }
+          }
+        }
+        if(near(HOME, .085) && cups < 3){ cups = 3; paintCups(); float('+3 cups', HOME.x, HOME.y); P.chord([440,660]); }
+        if(el >= T) finish();
+      }
+      info(near(HOME, .12) && running ? 'home' : near(SHUT, .12) && running ? 'shut' : '');
+    }
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    const cx = Math.min(W.w - sw, Math.max(0, m.x*W.w - sw/2)), cy = Math.min(W.h - sh, Math.max(0, m.y*W.h - sh*.56));
+    const ck = P.calm ? 1 : Math.min(1, dt*5); cam.x += (cx - cam.x)*ck; cam.y += (cy - cam.y)*ck;
+    world.style.transform = 'translate3d(' + (-cam.x).toFixed(1) + 'px,' + (-cam.y).toFixed(1) + 'px,0)';
+    // chips on the screen edge for anything that is off screen
+    const edge = (el, fx, fy, want) => { const sx = fx*W.w - cam.x, sy = fy*W.h - cam.y, off = sx < -6 || sx > sw + 6 || sy < 70 || sy > sh + 30; el.classList.toggle('on', want && off && !over); if(want && off) el.style.transform = 'translate(' + Math.min(sw - el.offsetWidth - 14, Math.max(14, sx - el.offsetWidth/2)).toFixed(0) + 'px,' + Math.min(sh - 50, Math.max(150, sy - 16)).toFixed(0) + 'px)'; };
+    pins.forEach(p => edge(p.ptr, p.x, p.y, true)); edge(refill, HOME.x, HOME.y, cups === 0);
+    const lean = Math.max(-12, Math.min(12, v.x/W.h*26));
+    mo.style.transform = 'translate3d(' + (m.x*W.w).toFixed(1) + 'px,' + (m.y*W.h).toFixed(1) + 'px,0) rotate(' + lean.toFixed(1) + 'deg) scaleX(' + (v.x < -20 ? -1 : 1) + ')';
+    requestAnimationFrame(tick);
+  }
+  const refill = document.createElement('div'); refill.className = 'ptr refill'; refill.textContent = 'Refill at Banjara Hills'; stage.append(refill);
+  $('again').addEventListener('click', restart);
+  addEventListener('resize', size);
+  if(matchMedia('(pointer: coarse)').matches) cue.lastChild.textContent = 'Tap anywhere to fly Mo';
+  size(); cam.x = Math.max(0, m.x*W.w - stage.clientWidth/2); cam.y = Math.max(0, m.y*W.h - stage.clientHeight*.56);
+  paintCups(); clock(); spawn(); spawn(); requestAnimationFrame(tick);
+  // for automated checks
+  window.__night = { go(x,y){ start(); t.x = x; t.y = y; }, get pins(){ return pins.map(p => ({x:p.x,y:p.y})); }, get cups(){ return cups; }, get count(){ return count; }, get over(){ return over; }, get pos(){ return {x:m.x,y:m.y}; }, setEl(s){ el = s; } };
+})();
+</script>
+</body>
+</html>

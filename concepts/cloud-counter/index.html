@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - Cloud Counter</title>
+<meta name="description" content="Concept: a sixty second order rush on the Coffee & More home page.">
+<link rel="preload" as="image" href="../../media/g17/island.webp">
+<link rel="stylesheet" href="../play.css">
+<style>
+:root{--bg:#63bcfb;--ink:#0f2460;--accent:#ffb52e;--on-accent:#0f2460;--panel:#fff7e8;--panel-ink:#0f2460;--tile:#fff7e8;--line:#0f246033;--scrim:#63bcfbd9;--shadow:#0f246040;
+ --display:DynaPuff,Fredoka,sans-serif;--body:Fredoka,system-ui,sans-serif;--num:DynaPuff,sans-serif;--nw:700;--dw:600;
+ --sh:max(100dvh,640px)}
+body{font-size:17px}
+.stage{background:linear-gradient(#58b4f8,#7cc9ff)}
+.copy{position:absolute;left:clamp(18px,3.2vw,44px);top:calc(var(--sh)*.13);width:min(34vw,440px);z-index:6}
+h1{font-size:clamp(36px,4.6vw,70px)}
+.cloud{position:absolute;height:44px;width:150px;border-radius:44px;background:#fff;opacity:.6;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:62px;height:62px;left:22px;top:-30px}.cloud::after{width:46px;height:46px;left:74px;top:-20px}
+.c1{top:18%;left:-12%;animation-duration:70s}.c2{top:56%;left:-12%;transform:scale(.6);animation-duration:95s;animation-delay:-40s;opacity:.55}.c3{top:36%;left:-12%;transform:scale(1.4);animation-duration:120s;animation-delay:-75s;opacity:.5}
+@keyframes drift{to{translate:125vw 0}}
+.island{position:absolute;left:53%;bottom:calc(var(--sh)*.2);height:calc(var(--sh)*.6);transform:translateX(-50%);animation:bob 6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{translate:0 -10px}}
+.mo{position:absolute;left:33%;bottom:calc(var(--sh)*.24);height:calc(var(--sh)*.3);transform-origin:50% 100%;animation:bob 4.4s ease-in-out infinite;pointer-events:none;z-index:3}
+.mo.hop{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}.mo.shake{animation:shk .4s}
+@keyframes hop{30%{transform:translateY(-8%) scale(1.05,.95)}60%{transform:scale(.96,1.05)}}
+@keyframes shk{20%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.ticket{position:absolute;right:clamp(18px,3.2vw,44px);top:calc(var(--sh)*.13);width:min(300px,24vw);background:var(--panel);border-radius:28px;padding:20px 22px 22px;box-shadow:0 22px 50px var(--shadow);z-index:5;transition:transform .32s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.ticket.swap{transform:translateX(40px) rotate(4deg);opacity:0}
+.ticket small{font-weight:600;opacity:.65;font-size:14px}
+.thead{display:flex;align-items:center;gap:14px;margin-top:6px}
+.thead img{height:92px;width:76px;object-fit:contain}
+.thead strong{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.05}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.need span{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 7px;border-radius:999px;background:#0f246012;font-weight:600;font-size:15px;transition:background .2s,opacity .2s}
+.need img{height:26px;width:26px;object-fit:contain}
+.need span.ok{background:var(--accent);opacity:.55;text-decoration:line-through}
+.tray{position:absolute;left:50%;bottom:calc(var(--sh)*.03);transform:translateX(-50%);display:flex;align-items:center;gap:clamp(10px,1.6vw,26px);background:var(--panel);border-radius:999px;padding:12px clamp(18px,2.4vw,34px);box-shadow:0 22px 50px var(--shadow);z-index:6}
+.stat{text-align:center;min-width:84px}
+.stat small{display:block;font-weight:600;font-size:13.5px;opacity:.65}
+.stat .num{font-size:38px;line-height:1}
+.stat.low .num{color:#e2382b}
+.ings{display:flex;gap:clamp(6px,.8vw,12px)}
+.ing{position:relative;width:clamp(74px,6.6vw,96px);padding:8px 4px 6px;border-radius:22px;border:0;background:transparent;text-align:center;transition:transform .16s cubic-bezier(.2,1.6,.4,1),background .2s}
+.ing:hover{background:#0f24600f;transform:translateY(-4px)}.ing:active{transform:scale(.92)}
+.ing img{height:clamp(46px,4.4vw,62px);margin:0 auto;object-fit:contain;pointer-events:none}
+.ing span{display:block;font-weight:600;font-size:14px;margin-top:4px}
+.ing kbd{position:absolute;left:6px;top:4px;font:600 11px var(--body);opacity:.45}
+.ing.no{animation:shk .35s}
+.cue{left:50%;bottom:calc(var(--sh)*.03 + 112px);transform:translateX(-50%)}
+.cue.off{transform:translateX(-50%) translateY(8px)}
+.fly{position:fixed;z-index:40;pointer-events:none;object-fit:contain}
+.float{position:absolute;z-index:9;font-family:var(--display);font-weight:700;font-size:24px;pointer-events:none;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-46px);opacity:0}}
+@media (max-width:860px){
+ .copy{position:relative;left:auto;top:auto;width:auto;padding:80px 18px 0}h1{font-size:34px}.sub{font-size:15px;margin-top:8px}.ctas{display:none}
+ .ticket{left:18px;right:18px;top:auto;bottom:calc(var(--sh)*.39);width:auto;padding:14px 16px}.thead img{height:60px;width:50px}.thead strong{font-size:21px}.need{margin-top:10px}
+ .island{left:66%;bottom:calc(var(--sh)*.56);height:calc(var(--sh)*.2)}.mo{left:8%;bottom:calc(var(--sh)*.58);height:calc(var(--sh)*.15)}
+ .tray{left:10px;right:10px;transform:none;border-radius:28px;flex-wrap:wrap;justify-content:space-between;padding:10px 14px;bottom:10px}
+ .ings{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.ing{width:auto}.ing kbd{display:none}.stat{display:flex;gap:8px;align-items:baseline;min-width:0}.stat .num{font-size:26px}
+ .cue{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Coffee &amp; More</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#houses">Houses</a></li></ul>
+  <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+</header>
+
+<main class="stage" id="stage" aria-label="Cloud Counter game">
+  <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+  <div class="copy" id="top">
+    <h1>Mo's cloud counter.</h1>
+    <p class="sub">Orders float in. Tap what each drink needs and serve as many as you can in sixty seconds.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#houses">Find a house</a></div>
+  </div>
+
+  <img class="island" src="../../media/g17/island.webp" alt="A tiny coffee kiosk on a cloud, with a Coffee & More cup for a roof">
+  <img class="mo" id="mo" src="../../media/g17/mo-wave.webp" alt="Mo, a small robot barista">
+
+  <div class="ticket" id="ticket" role="status" aria-live="polite">
+    <small>Now making</small>
+    <div class="thead"><img id="timg" src="../../media/g17/shot.webp" alt=""><strong id="tname">Espresso</strong></div>
+    <div class="need" id="need"></div>
+  </div>
+
+  <div class="cue" id="cue"><i></i>Tap the ingredients on the ticket</div>
+  <div class="tray">
+    <div class="stat" id="tstat"><small>Time</small><div class="num" id="time">60</div></div>
+    <div class="ings" id="ings"></div>
+    <div class="stat"><small>Served</small><div class="num" id="served">0</div></div>
+  </div>
+
+  <div class="end" id="end" hidden>
+    <div class="endcard">
+      <img id="endmo" src="../../media/g17/mo-cheer.webp" alt="">
+      <div class="num big" id="final">0</div>
+      <p>drinks served in a minute</p>
+      <h3 id="rank">Warming up</h3>
+      <p id="bestline">Your best: 0</p>
+      <div class="ctas"><button class="btn pri" id="again" type="button">Play again</button><a class="btn" href="#menu">See the menu</a></div>
+    </div>
+  </div>
+</main>
+
+<section class="sec" id="menu">
+  <h2>The same drinks, made by people.</h2>
+  <p>Everything on Mo's tickets is on the real menu, with four hot chocolates, fifteen milkshakes, waffles, momos, pasta and burgers.</p>
+  <div class="drinks">
+    <figure><img src="../../media/g17/cappuccino.webp" alt="Cappuccino in a Coffee & More cup" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+    <figure><img src="../../media/g17/hotchoc.webp" alt="Hot chocolate with cream" loading="lazy"><figcaption>Hot chocolate</figcaption></figure>
+    <figure><img src="../../media/g17/icedcoffee.webp" alt="Iced coffee" loading="lazy"><figcaption>Iced coffee</figcaption></figure>
+    <figure><img src="../../media/g17/shake.webp" alt="Chocolate milkshake" loading="lazy"><figcaption>Chocolate shake</figcaption></figure>
+    <figure><img src="../../media/g17/cooler.webp" alt="Blue lagoon cooler" loading="lazy"><figcaption>Blue lagoon</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="houses">
+  <h2>Down on the ground, two houses.</h2>
+  <div class="houses">
+    <div class="house late">
+      <h3>Banjara Hills</h3>
+      <div class="hrs">7 am to 3 am</div>
+      <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+      <a href="tel:+917032516999">+91 70325 16999</a>
+    </div>
+    <div class="house">
+      <h3>Hitech City</h3>
+      <div class="hrs">10:30 am to 11 pm</div>
+      <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+      <a href="tel:+917995559764">+91 79955 59764</a>
+    </div>
+  </div>
+</section>
+<footer>Concept preview for Coffee &amp; More. Pictures are generated for this preview.</footer>
+
+<script src="../play.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), P = window.Play, M = '../../media/g17/';
+  const ING = [['espresso','Espresso'],['milk','Milk'],['chocolate','Chocolate'],['ice','Ice'],['cream','Cream'],['syrup','Blue syrup']];
+  const R = [
+    {id:'shot',       name:'Espresso',        need:['espresso']},
+    {id:'cappuccino', name:'Cappuccino',      need:['espresso','milk']},
+    {id:'cooler',     name:'Blue lagoon',     need:['syrup','ice']},
+    {id:'hotchoc',    name:'Hot chocolate',   need:['chocolate','milk','cream']},
+    {id:'icedcoffee', name:'Iced coffee',     need:['espresso','milk','ice']},
+    {id:'shake',      name:'Chocolate shake', need:['chocolate','milk','ice','cream']}
+  ];
+  const stage = $('stage'), mo = $('mo'), ticket = $('ticket'), need = $('need'), ings = $('ings'), cue = $('cue');
+  const MO = {wave:M+'mo-wave.webp', cheer:M+'mo-cheer.webp', oops:M+'mo-oops.webp'};
+  Object.values(MO).forEach(s => { const im = new Image(); im.src = s; });
+  let order = null, left = [], served = 0, time = 60, running = false, over = false, clean = 0, prev = -1, last = 0, faceT = 0, busy = false;
+
+  ING.forEach(([id, label], k) => {
+    const b = document.createElement('button'); b.className = 'ing'; b.type = 'button'; b.dataset.id = id;
+    b.innerHTML = '<kbd>' + (k+1) + '</kbd><img src="' + M + id + '.webp" alt=""><span>' + label + '</span>';
+    b.addEventListener('click', () => tap(id, b)); ings.append(b);
+  });
+  const btn = id => ings.querySelector('[data-id="' + id + '"]');
+
+  function pick(){
+    const pool = served < 2 ? [0,1,2] : served < 5 ? [0,1,2,3,4] : [1,2,3,4,5];
+    let k; do { k = pool[Math.floor(Math.random()*pool.length)]; } while(k === prev);
+    prev = k; return R[k];
+  }
+  function show(o){
+    order = o; left = o.need.slice();
+    $('timg').src = M + o.id + '.webp'; $('tname').textContent = o.name; need.innerHTML = '';
+    o.need.forEach(id => { const s = document.createElement('span'); s.dataset.id = id; s.innerHTML = '<img src="' + M + id + '.webp" alt="">' + ING.find(x => x[0] === id)[1]; need.append(s); });
+  }
+  function face(k, cls, ms){ mo.src = MO[k]; mo.classList.remove('hop','shake'); void mo.offsetWidth; if(cls) mo.classList.add(cls); clearTimeout(faceT); if(ms) faceT = setTimeout(() => { mo.src = MO.wave; mo.classList.remove('hop','shake'); }, ms); }
+  function fly(src, from, to, size, done){
+    if(P.calm){ done && done(); return; }
+    const im = document.createElement('img'); im.className = 'fly'; im.src = src; im.alt = '';
+    im.style.cssText = 'left:' + (from.left + from.width/2 - size/2) + 'px;top:' + (from.top + from.height/2 - size/2) + 'px;width:' + size + 'px;height:' + size + 'px';
+    document.body.append(im);
+    const dx = to.left + to.width/2 - (from.left + from.width/2), dy = to.top + to.height/2 - (from.top + from.height/2);
+    im.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate(' + dx*.5 + 'px,' + (dy*.5 - 90) + 'px) scale(1.25) rotate(18deg)', offset:.5},{transform:'translate(' + dx + 'px,' + dy + 'px) scale(.45) rotate(36deg)'}], {duration:380, easing:'cubic-bezier(.4,0,.6,1)'}).onfinish = () => { im.remove(); done && done(); };
+  }
+  function float(text, el, color){
+    const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'float'; f.textContent = text; f.style.left = (r.left - s.left + r.width/2 - 14) + 'px'; f.style.top = (r.top - s.top - 20) + 'px'; if(color) f.style.color = color;
+    stage.append(f); setTimeout(() => f.remove(), 1000);
+  }
+  function tap(id, b){
+    if(over || busy) return;
+    if(!running){ running = true; last = performance.now(); cue.classList.add('off'); }
+    const k = left.indexOf(id);
+    if(k < 0){
+      b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+      time = Math.max(0, time - 2); clean = 0; float('-2s', $('tstat'), '#e2382b'); face('oops','shake',600); P.tone(170,.18,'square',.06); paint(); return;
+    }
+    left.splice(k, 1);
+    need.querySelector('[data-id="' + id + '"]:not(.ok)').classList.add('ok');
+    P.tone(520 + (order.need.length - left.length)*90, .09, 'triangle');
+    const complete = left.length === 0; if(complete) busy = true;
+    fly(M + id + '.webp', b.getBoundingClientRect(), mo.getBoundingClientRect(), 62, () => { face(complete ? 'cheer' : 'wave', 'hop', complete ? 700 : 0); if(complete) serve(); });
+  }
+  function serve(){
+    served++; clean++; $('served').textContent = served; P.chord([660,880,1175]);
+    if(clean % 3 === 0){ time = Math.min(60, time + 3); float('+3s', $('tstat'), '#0b8a4d'); }
+    fly(M + order.id + '.webp', mo.getBoundingClientRect(), $('served').getBoundingClientRect(), 96, () => float('+1', $('served')));
+    ticket.classList.add('swap');
+    setTimeout(() => { show(pick()); ticket.classList.remove('swap'); busy = false; }, P.calm ? 0 : 230);
+  }
+  function paint(){ $('time').textContent = Math.ceil(time); $('tstat').classList.toggle('low', time <= 10); }
+  function finish(){
+    over = true; running = false;
+    const best = P.best('cm-cloud-best', served);
+    $('final').textContent = served;
+    $('rank').textContent = served >= 22 ? 'Head of the counter' : served >= 15 ? 'Quick hands' : served >= 8 ? 'Getting there' : 'Warming up';
+    $('bestline').textContent = served >= best && served > 0 ? 'That is your best yet.' : 'Your best: ' + best;
+    $('endmo').src = served >= 8 ? MO.cheer : MO.oops;
+    $('end').hidden = false; P.chord([523,659,784,1047], 90); $('again').focus();
+  }
+  function restart(){ served = 0; time = 60; clean = 0; over = false; running = false; busy = false; prev = -1; $('served').textContent = '0'; $('end').hidden = true; cue.classList.remove('off'); face('wave'); show(R[1]); paint(); }
+  function tick(t){
+    if(running){ time -= Math.min(.1, (t - last)/1000); last = t; if(time <= 0){ time = 0; paint(); finish(); } else paint(); }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('keydown', e => { const n = +e.key; if(n >= 1 && n <= 6 && !e.repeat){ const id = ING[n-1][0]; tap(id, btn(id)); } });
+  $('again').addEventListener('click', restart);
+  show(R[1]); paint(); requestAnimationFrame(tick);
+  // for automated checks
+  window.__rush = { get left(){ return left.slice(); }, get served(){ return served; }, get time(){ return time; }, get over(){ return over; }, get busy(){ return busy; }, setTime(v){ time = v; } };
+})();
+</script>
+</body>
+</html>

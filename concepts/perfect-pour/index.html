@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - Perfect Pour</title>
+<meta name="description" content="Concept: a hold-to-pour game on the Coffee & More home page.">
+<link rel="preload" as="image" href="../../media/g17/glass.jpg">
+<link rel="stylesheet" href="../play.css">
+<style>
+:root{--bg:#e9ecf1;--ink:#12151c;--accent:#ff5a1f;--on-accent:#fff8f2;--panel:#f7f8fa;--panel-ink:#12151c;--tile:#dde1e8;--line:#12151c33;--scrim:#e9ecf1d9;--shadow:#2a334a33;
+ --display:Michroma,Sora,sans-serif;--body:Sora,system-ui,sans-serif;--num:Doto,monospace;--nw:900;--dw:400;--dtrack:-.01em;
+ --sh:max(100dvh,640px);--counter:calc(var(--sh)*.2);--gh:calc(var(--sh)*.36);--gap:calc(var(--sh)*.075)}
+.stage{background:linear-gradient(#eef1f5,#e3e7ee)}
+.copy{position:absolute;left:clamp(18px,3.2vw,44px);top:calc(var(--sh)*.14);width:min(36vw,470px);z-index:6}
+h1{font-size:clamp(30px,3.5vw,54px)}
+.counter{position:absolute;left:0;right:0;bottom:0;height:var(--counter);background:linear-gradient(#cfd4dd,#bfc5d0);box-shadow:inset 0 2px 0 #fff,inset 0 14px 30px #ffffff55}
+.col{position:absolute;left:66%;bottom:calc(var(--counter) - var(--gh)*.03);width:calc(var(--gh)*.784);height:var(--gh);transform:translateX(-50%);transition:transform .5s cubic-bezier(.6,0,.2,1),opacity .35s;mix-blend-mode:multiply}
+.col.out{transform:translateX(calc(-50% + 46vw));opacity:0}
+.col.in{transform:translateX(calc(-50% - 46vw));opacity:0;transition:none}
+.liq{position:absolute;inset:0;clip-path:polygon(4% 5%,96% 5%,90.5% 80.5%,9.5% 80.5%)}
+.fillbox{position:absolute;left:0;right:0;top:5%;bottom:19.5%;overflow:hidden}
+.fill{position:absolute;inset:0;transform:translateY(100%);will-change:transform}
+.fill b{position:absolute;left:0;right:0;top:0;height:16px;opacity:.9}
+.glass{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.mark{position:absolute;left:-14%;right:-14%;height:0;border-top:3px dashed var(--accent);z-index:3}
+.mark span{position:absolute;left:calc(100% + 10px);top:-13px;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:.02em}
+.spout{position:absolute;left:66%;top:0;height:calc(var(--sh) - var(--counter) - var(--gh) - var(--gap) + var(--gh)*.03);aspect-ratio:486/701;transform:translateX(-50%);mix-blend-mode:multiply;pointer-events:none}
+.stream{position:absolute;left:66%;width:calc(var(--gh)*.034);margin-left:calc(var(--gh)*-.017);border-radius:0 0 8px 8px;transform-origin:top;transform:scaleY(0);will-change:transform;z-index:1}
+.drip{position:absolute;bottom:1%;width:9px;height:93%;border-radius:8px;opacity:0;transform-origin:top;transform:scaleY(0);z-index:4}
+.drip.l{left:2%}.drip.r{right:2%}
+.puddle{position:absolute;left:-28%;right:-28%;bottom:-3%;height:5%;border-radius:50%;opacity:0;transform:scaleX(.2);z-index:0}
+.col.spilled .puddle{opacity:.85;transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.8,.3,1) .25s,opacity .2s .25s}
+.col.spilled .drip{opacity:.9;transform:scaleY(1);transition:transform .7s ease-in}
+.mo{position:absolute;left:38%;bottom:calc(var(--counter) - var(--sh)*.012);height:calc(var(--sh)*.36);transform-origin:50% 100%;pointer-events:none}
+.mo.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+.mo.shake{animation:shk .45s}
+@keyframes hop{30%{transform:translateY(-9%) scale(1.04,.96)}60%{transform:translateY(0) scale(.96,1.05)}}
+@keyframes shk{20%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}80%{transform:rotate(-3deg)}}
+.say{position:absolute;left:38%;bottom:calc(var(--counter) + var(--sh)*.37);transform:translateX(-18%) scale(.6);opacity:0;background:var(--ink);color:var(--bg);border-radius:20px 20px 20px 6px;padding:12px 18px;font-weight:700;font-size:17px;white-space:nowrap;transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .2s;z-index:7}
+.say.on{opacity:1;transform:translateX(-18%) scale(1)}
+.say em{font-style:normal;color:var(--accent);font-family:var(--num);font-weight:900;font-size:22px;margin-left:8px}
+.ticket{position:absolute;left:calc(66% + var(--gh)*.62);top:calc(var(--sh)*.22);width:min(230px,17vw);background:var(--panel);border-radius:20px;padding:18px 20px;box-shadow:0 18px 40px var(--shadow)}
+.ticket small{font-size:13px;font-weight:650;opacity:.65}
+.ticket strong{display:block;font-size:21px;line-height:1.15;margin:4px 0 8px}
+.ticket p{font-size:14.5px;opacity:.8}
+.hud{position:absolute;right:clamp(18px,3.2vw,44px);bottom:calc(var(--counter)*.24);text-align:right;z-index:5}
+.hud .num{font-size:calc(var(--counter)*.36);line-height:1}
+.hud small{display:block;font-size:13px;font-weight:650;opacity:.7}
+.queue{position:absolute;left:clamp(18px,3.2vw,44px);bottom:calc(var(--counter)*.16);display:flex;gap:clamp(10px,1.5vw,22px);align-items:flex-end;z-index:5}
+.queue div{text-align:center;opacity:.38;transition:opacity .3s,transform .3s cubic-bezier(.2,1.5,.4,1)}
+.queue img{height:calc(var(--counter)*.5);margin:0 auto}
+.queue b{display:block;font-family:var(--num);font-weight:900;font-size:17px;line-height:1.2;min-height:20px}
+.queue .now{opacity:1;transform:translateY(-6px)}.queue .done{opacity:.9}.queue .now b{color:var(--accent)}
+.cue{left:66%;bottom:calc(var(--counter)*.36);transform:translateX(-50%)}
+.cue.off{transform:translateX(-50%) translateY(8px)}
+.stage.pouring .col{animation:jit .09s linear infinite}
+@keyframes jit{50%{translate:0 1px}}
+@media (max-width:860px){
+ :root{--gh:calc(var(--sh)*.28);--counter:calc(var(--sh)*.16)}
+ .copy{position:relative;left:auto;top:auto;width:auto;padding:84px 18px 0}
+ h1{font-size:30px}.sub{font-size:15px;margin-top:10px}.ctas{display:none}
+ .col,.spout,.stream,.cue{left:62%}.mo{left:4%;height:calc(var(--sh)*.25)}.say{left:6%;bottom:calc(var(--counter) + var(--sh)*.26);font-size:14px}
+ .ticket{left:18px;top:auto;bottom:calc(var(--counter) + var(--sh)*.33);width:150px;padding:12px 14px}.ticket p{display:none}.ticket strong{font-size:17px;margin-bottom:0}
+ .spout{height:calc(var(--sh)*.22);top:auto;bottom:calc(var(--counter) + var(--gh) + var(--gap) - var(--gh)*.03)}
+ .hud{left:auto;right:18px;bottom:60px}.hud .num{font-size:34px}.queue{left:14px;bottom:8px;gap:8px}.queue img{height:44px}.queue b{font-size:13px;min-height:16px}.cue{bottom:calc(var(--counter) + 10px);left:auto;right:14px;transform:none;font-size:13px;height:38px;padding:0 14px}.cue.off{transform:translateY(8px)}.mark span{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Coffee &amp; More</a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#houses">Houses</a></li></ul>
+  <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+</header>
+
+<main class="stage" id="stage" aria-label="Perfect Pour game">
+  <div class="copy" id="top">
+    <h1>Hold. Pour. Stop on the line.</h1>
+    <p class="sub">Five drinks from our menu, one pour each. Mo, our robot barista, keeps score.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#houses">Find a house</a></div>
+  </div>
+
+  <div class="counter"></div>
+  <img class="spout" src="../../media/g17/spout.jpg" alt="">
+  <div class="stream" id="stream"></div>
+  <div class="col" id="col">
+    <div class="liq"><div class="fillbox"><div class="fill" id="fill"><b id="foam"></b></div></div></div>
+    <div class="mark" id="mark"><span>Stop here</span></div>
+    <img class="glass" src="../../media/g17/glass.jpg" alt="An empty glass under the tap">
+    <i class="drip l" id="dl"></i><i class="drip r" id="dr"></i><i class="puddle" id="pud"></i>
+  </div>
+  <img class="mo" id="mo" src="../../media/g17/mo-wave.webp" alt="Mo, a small robot barista built from a Coffee & More cup">
+  <div class="say" id="say" role="status" aria-live="polite"></div>
+
+  <div class="ticket">
+    <small id="tno">Order 1 of 5</small>
+    <strong id="tname">Espresso</strong>
+    <p id="tnote">Short and fast. Let go early.</p>
+  </div>
+
+  <div class="hud">
+    <small>Score</small>
+    <div class="num"><span id="score">000</span></div>
+  </div>
+  <div class="queue" id="queue" aria-hidden="true">
+    <div><img src="../../media/g17/shot.webp" alt=""><b></b></div>
+    <div><img src="../../media/g17/cappuccino.webp" alt=""><b></b></div>
+    <div><img src="../../media/g17/hotchoc.webp" alt=""><b></b></div>
+    <div><img src="../../media/g17/cooler.webp" alt=""><b></b></div>
+    <div><img src="../../media/g17/shake.webp" alt=""><b></b></div>
+  </div>
+  <div class="cue" id="cue"><i></i>Hold to pour. Let go on the line.</div>
+
+  <div class="end" id="end" hidden>
+    <div class="endcard">
+      <img id="endmo" src="../../media/g17/mo-cheer.webp" alt="">
+      <div class="num big"><span id="final">0</span></div>
+      <p>out of 500</p>
+      <h3 id="rank">Trainee</h3>
+      <p id="bestline">Your best: 0</p>
+      <div class="ctas"><button class="btn pri" id="again" type="button">Pour again</button><a class="btn" href="#menu">See the menu</a></div>
+    </div>
+  </div>
+</main>
+
+<section class="sec" id="menu">
+  <h2>What Mo is practising for.</h2>
+  <p>The five drinks in the game are on the real counter, next to four hot chocolates, fifteen milkshakes, waffles, momos, pasta and burgers.</p>
+  <div class="drinks">
+    <figure><img src="../../media/g17/shot.webp" alt="Espresso" loading="lazy"><figcaption>Espresso</figcaption></figure>
+    <figure><img src="../../media/g17/cappuccino.webp" alt="Cappuccino in a Coffee & More cup" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+    <figure><img src="../../media/g17/hotchoc.webp" alt="Hot chocolate with cream" loading="lazy"><figcaption>Hot chocolate</figcaption></figure>
+    <figure><img src="../../media/g17/cooler.webp" alt="Blue lagoon cooler" loading="lazy"><figcaption>Blue lagoon</figcaption></figure>
+    <figure><img src="../../media/g17/shake.webp" alt="Chocolate milkshake" loading="lazy"><figcaption>Chocolate shake</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="houses">
+  <h2>Two houses in Hyderabad.</h2>
+  <div class="houses">
+    <div class="house late">
+      <h3>Banjara Hills</h3>
+      <div class="hrs">7 am to 3 am</div>
+      <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+      <a href="tel:+917032516999">+91 70325 16999</a>
+    </div>
+    <div class="house">
+      <h3>Hitech City</h3>
+      <div class="hrs">10:30 am to 11 pm</div>
+      <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+      <a href="tel:+917995559764">+91 79955 59764</a>
+    </div>
+  </div>
+</section>
+<footer>Concept preview for Coffee &amp; More. Pictures are generated for this preview.</footer>
+
+<script src="../play.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), P = window.Play;
+  // rate: glass per second at full flow. lag: seconds the pour keeps running after you let go.
+  const D = [
+    {name:'Espresso',        note:'Short and fast. Let go early.',            c:'#3b1c0b', f:'#c8894a', rate:.50, lag:.14, target:.34},
+    {name:'Cappuccino',      note:'Steady pour, foam on top.',                c:'#9a6a43', f:'#f4e6cf', rate:.56, lag:.22, target:.70},
+    {name:'Hot chocolate',   note:'Thick. It keeps running after you let go.',c:'#4d2413', f:'#7a4a30', rate:.46, lag:.42, target:.80},
+    {name:'Blue lagoon',     note:'Thin and quick. Watch your timing.',       c:'#1e9be6', f:'#8fd6ff', rate:.86, lag:.12, target:.58},
+    {name:'Chocolate shake', note:'Slowest of all, and it does not stop fast.',c:'#7b4b36', f:'#b98a70', rate:.40, lag:.62, target:.88}
+  ];
+  const stage=$('stage'), col=$('col'), fill=$('fill'), foam=$('foam'), mark=$('mark'), stream=$('stream'), mo=$('mo'), say=$('say'), cue=$('cue');
+  let i=0, lvl=0, flow=0, state='idle', score=0, last=performance.now(), geo=null, buzz=0;
+  const MO = {wave:'../../media/g17/mo-wave.webp', cheer:'../../media/g17/mo-cheer.webp', oops:'../../media/g17/mo-oops.webp'};
+  Object.values(MO).forEach(s => { const im = new Image(); im.src = s; });
+
+  function measure(){
+    const s = stage.getBoundingClientRect(), g = col.getBoundingClientRect(), sp = document.querySelector('.spout').getBoundingClientRect();
+    geo = {tip: sp.bottom - s.top - sp.height*.02, floor: g.top - s.top + g.height*.805, span: g.height*.755};
+    stream.style.top = geo.tip + 'px'; stream.style.height = (geo.floor - geo.tip) + 'px';
+  }
+  function setup(){
+    const d = D[i]; lvl = 0; flow = 0; state = 'idle';
+    fill.style.background = d.c; foam.style.background = d.f; stream.style.background = d.c;
+    $('dl').style.background = $('dr').style.background = $('pud').style.background = d.c;
+    mark.style.top = (5 + (1 - d.target)*75.5) + '%';
+    $('tno').textContent = 'Order ' + (i+1) + ' of 5'; $('tname').textContent = d.name; $('tnote').textContent = d.note;
+    [...$('queue').children].forEach((p,k) => { p.className = k < i ? 'done' : k === i ? 'now' : ''; if(k >= i) p.lastElementChild.textContent = k === i ? 'now' : ''; });
+    col.classList.remove('spilled'); draw();
+  }
+  function draw(){
+    fill.style.transform = 'translateY(' + ((1 - Math.min(lvl,1))*100).toFixed(2) + '%)';
+    if(geo){ const len = geo.floor - geo.tip, surf = len - Math.min(lvl,1)*geo.span; stream.style.transform = flow > .01 ? 'scaleY(' + (surf/len).toFixed(4) + ') scaleX(' + (.45 + .55*Math.min(1, flow/D[i].rate)).toFixed(2) + ')' : 'scaleY(0)'; }
+  }
+  function face(k, cls){ mo.src = MO[k]; mo.classList.remove('hop','shake'); void mo.offsetWidth; if(cls) mo.classList.add(cls); }
+  function talk(text, pts){ say.innerHTML = ''; say.append(text); if(pts != null){ const e = document.createElement('em'); e.textContent = '+' + pts; say.append(e); } say.classList.add('on'); }
+  function judge(spilt){
+    state = 'judged'; stage.classList.remove('pouring');
+    const d = D[i], err = Math.abs(lvl - d.target);
+    let pts = spilt ? 0 : err <= .018 ? 100 : Math.max(0, Math.round(100 - (err - .018)*480));
+    const short = lvl < d.target;
+    const word = spilt ? 'Spilled it.' : pts === 100 ? 'Perfect pour!' : pts >= 80 ? 'So close.' : pts >= 45 ? (short ? 'A bit short.' : 'A bit much.') : (short ? 'Way short.' : 'Way over.');
+    score += pts; $('score').textContent = String(score).padStart(3,'0'); $('queue').children[i].lastElementChild.textContent = pts;
+    talk(word, pts);
+    if(spilt){ col.classList.add('spilled'); face('oops','shake'); P.tone(140,.3,'sawtooth',.08); }
+    else if(pts >= 80){ face('cheer','hop'); P.chord(pts === 100 ? [660,880,1320] : [660,880]); }
+    else if(pts < 45){ face('oops','shake'); P.tone(200,.2,'square',.06); }
+    else { face('wave','hop'); P.tone(520,.12); }
+    setTimeout(next, P.calm ? 900 : 1500);
+  }
+  function next(){
+    say.classList.remove('on');
+    if(i === D.length - 1) return finish();
+    col.classList.add('out');
+    setTimeout(() => { i++; col.classList.remove('out'); col.classList.add('in'); setup(); face('wave'); void col.offsetWidth; col.classList.remove('in'); }, P.calm ? 0 : 420);
+  }
+  function finish(){
+    state = 'done';
+    const best = P.best('cm-pour-best', score);
+    $('final').textContent = score;
+    $('rank').textContent = score >= 450 ? 'Head barista' : score >= 350 ? 'Barista' : score >= 220 ? 'Trainee' : 'Keep practising';
+    $('bestline').textContent = score >= best ? 'That is your best yet.' : 'Your best: ' + best;
+    $('endmo').src = score >= 220 ? MO.cheer : MO.oops;
+    $('end').hidden = false; P.chord([523,659,784,1047], 90); $('again').focus();
+  }
+  function restart(){ i = 0; score = 0; $('score').textContent = '000'; $('end').hidden = true; face('wave'); setup(); cue.classList.remove('off'); }
+  function down(e){
+    if(state !== 'idle') return;
+    if(e && e.target && e.target.closest && e.target.closest('a,button')) return;
+    if(e && e.preventDefault) e.preventDefault();
+    state = 'pour'; cue.classList.add('off'); stage.classList.add('pouring');
+  }
+  function up(){ if(state === 'pour'){ state = 'settle'; stage.classList.remove('pouring'); } }
+  function tick(t){
+    const dt = Math.min(.05, (t - last)/1000); last = t; const d = D[i];
+    if(state === 'pour'){ flow = Math.min(d.rate, flow + d.rate*dt/.2); if((buzz += dt) > .09){ buzz = 0; P.tone(180 + lvl*260, .07, 'sine', .04); } }
+    else if(state === 'settle'){ flow = Math.max(0, flow - d.rate*dt/d.lag); if(flow === 0) judge(false); }
+    if(flow > 0 && (state === 'pour' || state === 'settle')){ lvl += flow*dt; if(lvl >= 1.02){ lvl = 1.02; flow = 0; judge(true); } }
+    draw(); requestAnimationFrame(tick);
+  }
+  stage.addEventListener('pointerdown', down);
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', up);
+  addEventListener('keydown', e => { if((e.code === 'Space' || e.code === 'Enter') && !e.repeat && !e.target.closest('a,button')){ e.preventDefault(); down(); } });
+  addEventListener('keyup', e => { if(e.code === 'Space' || e.code === 'Enter') up(); });
+  $('again').addEventListener('click', restart);
+  addEventListener('resize', measure);
+  document.querySelector('.spout').addEventListener('load', measure); document.querySelector('.glass').addEventListener('load', measure);
+  measure(); setup(); requestAnimationFrame(tick);
+  // for automated checks
+  window.__pour = { down, up, get state(){ return state; }, get lvl(){ return lvl; }, get score(){ return score; }, get i(){ return i; }, target: () => D[i].target };
+})();
+</script>
+</body>
+</html>
