@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - Six concepts</title>
+<meta name="description" content="Six home page concepts for Coffee & More, Hyderabad: three you play and three you touch.">
+<link rel="icon" href="../media/g18/seal.webp">
+<link rel="preload" as="image" href="../media/hub/perfect-pour.webp" fetchpriority="high">
+<style>
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#ff5a1f;--ink:#12151c;--pad:clamp(18px,3.4vw,52px);--w:min(54vw,calc((100dvh - 250px)*1.6));--ease:cubic-bezier(.2,.8,.2,1)}
+html{background:var(--bg);transition:background-color .5s ease}
+body{margin:0;color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:color .5s ease}
+h1,p,ol{margin:0;padding:0}ol{list-style:none}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.nav{height:72px;display:flex;align-items:center;padding:0 var(--pad)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Outfit,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand img{width:44px;height:44px;border-radius:50%}
+.hub{position:relative;display:flex;flex-direction:column;min-height:max(calc(100dvh - 118px),600px);padding:clamp(8px,3vh,36px) var(--pad) 30px}
+h1{font-family:Outfit,sans-serif;font-weight:200;font-size:clamp(26px,3vw,46px);line-height:1.06;letter-spacing:-.03em;max-width:17ch}
+h1 b{font-weight:800}
+.sub{margin-top:12px;max-width:34ch;font-size:16.5px;opacity:.86}
+.sub .ph{display:none}
+.list{margin-top:auto;padding-top:24px;width:38vw}
+.grp{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin:0 0 4px}
+.grp.two{margin-top:clamp(14px,2.6vh,26px)}
+.c{display:block}
+.n{display:block;font-family:Outfit,sans-serif;font-weight:200;font-size:clamp(30px,min(4.4vw,7.6vh),68px);line-height:1.08;letter-spacing:-.035em;opacity:.62;transition:font-weight .35s var(--ease),opacity .3s ease,transform .45s var(--ease);transform-origin:0 50%}
+.c.on .n{font-weight:800;opacity:1;transform:translateX(10px)}
+.shot{position:absolute;right:var(--pad);top:50%;width:var(--w);aspect-ratio:16/10;border-radius:28px;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(-58%) scale(.965);transition:opacity .4s ease,transform .6s var(--ease);box-shadow:0 30px 70px -24px #0a0a1466,0 4px 14px #0a0a1422}
+.shot img{width:100%;height:100%;object-fit:cover}
+.c.on .shot{opacity:1;pointer-events:auto;transform:translateY(-58%) scale(1)}
+.d{position:absolute;right:var(--pad);width:var(--w);top:calc(50% + var(--w)*.2625 + 22px);display:flex;align-items:center;justify-content:space-between;gap:20px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s ease,transform .45s var(--ease)}
+.c.on .d{opacity:1;pointer-events:auto;transform:none}
+.d span{font-size:clamp(16px,1.35vw,19px);max-width:38ch}
+.d i{flex:none;font-style:normal;font-weight:700;font-size:15.5px;height:46px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);transition:background-color .5s ease,color .5s ease,transform .2s var(--ease)}
+.c:hover .d i{transform:translateY(-2px)}.c:active .d i{transform:scale(.97)}
+footer{padding:0 var(--pad) 26px;font-size:14px;opacity:.75}
+@media (max-width:899px){
+ :root{--w:100%}
+ .hub{min-height:0;padding-bottom:24px}
+ h1{font-size:clamp(30px,8.6vw,44px);max-width:none}
+ .sub{max-width:none}.sub .ph{display:inline}.sub .dk{display:none}
+ .list{width:auto;margin-top:26px;padding-top:0}
+ .c{display:flex;flex-direction:column;margin:0 0 44px}
+ .grp{margin-bottom:10px}
+ .n{font-size:clamp(36px,11vw,56px);font-weight:800;opacity:1;order:2;margin-top:14px;transform:none!important}
+ .shot{position:static;width:100%;opacity:1;transform:none!important;order:1;border-radius:22px;pointer-events:auto}
+ .d{position:static;width:auto;opacity:1;transform:none;order:3;flex-direction:column;align-items:flex-start;gap:12px;margin-top:6px;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="#top"><img src="../media/g18/seal.webp" alt="" width="44" height="44"><span>Coffee &amp; More</span></a></header>
+
+<main class="hub" id="top">
+  <h1>Six home pages for <b>one coffee shop.</b></h1>
+  <p class="sub">Three you play, three you touch. <span class="dk">Point at a name to look, click to step inside.</span><span class="ph">Tap one to step inside.</span></p>
+
+  <div class="list" id="list">
+    <p class="grp">Three to play</p>
+    <ol>
+      <li><a class="c on" href="perfect-pour/" data-bg="#ff5a1f" data-ink="#12151c"><span class="n">Perfect Pour</span><span class="shot"><img src="../media/hub/perfect-pour.webp" width="1440" height="900" alt="Perfect Pour first screen: a chrome tap over a glass and Mo the robot barista"></span><span class="d"><span>A game. Hold to pour and let go on the line. Five drinks, one score.</span><i>Open Perfect Pour</i></span></a></li>
+      <li><a class="c" href="cloud-counter/" data-bg="#1668bd" data-ink="#fff6e6"><span class="n">Cloud Counter</span><span class="shot"><img src="../media/hub/cloud-counter.webp" width="1440" height="900" loading="lazy" alt="Cloud Counter first screen: a coffee kiosk floating on a cloud"></span><span class="d"><span>A game. Run a kiosk on a cloud and tap what each drink needs.</span><i>Open Cloud Counter</i></span></a></li>
+      <li><a class="c" href="last-orders/" data-bg="#ffb347" data-ink="#0e1446"><span class="n">Last Orders</span><span class="shot"><img src="../media/hub/last-orders.webp" width="1440" height="900" loading="lazy" alt="Last Orders first screen: a night neighbourhood with Mo flying over it"></span><span class="d"><span>A game. Fly the last deliveries around the neighbourhood before 3 am.</span><i>Open Last Orders</i></span></a></li>
+    </ol>
+    <p class="grp two">Three to touch</p>
+    <ol>
+      <li><a class="c" href="small-worlds/" data-bg="#e0607c" data-ink="#2b1420"><span class="n">Small Worlds</span><span class="shot"><img src="../media/hub/small-worlds.webp" width="1440" height="900" loading="lazy" alt="Small Worlds first screen: a miniature snowy village built around the brown cup"></span><span class="d"><span>Every drink is a tiny place. Drag to travel from one to the next.</span><i>Open Small Worlds</i></span></a></li>
+      <li><a class="c" href="taken-apart/" data-bg="#d7ff3f" data-ink="#121318"><span class="n">Taken Apart</span><span class="shot"><img src="../media/hub/taken-apart.webp" width="1440" height="900" loading="lazy" alt="Taken Apart first screen: a hot chocolate floating as five labelled parts"></span><span class="d"><span>Pull a drink open and see every layer that goes into it.</span><i>Open Taken Apart</i></span></a></li>
+      <li><a class="c" href="the-table/" data-bg="#1c44d8" data-ink="#fff4e2"><span class="n">The Table</span><span class="shot"><img src="../media/hub/the-table.webp" width="1440" height="900" loading="lazy" alt="The Table first screen: six drinks seen from above, one inside a ring of turning text"></span><span class="d"><span>Six cups on a table. Slide one into the ring and it names itself.</span><i>Open The Table</i></span></a></li>
+    </ol>
+  </div>
+</main>
+<footer>Concept previews for Coffee &amp; More, Hyderabad. All pictures are generated for these previews.</footer>
+
+<script>
+(() => {
+  const items = [...document.querySelectorAll('.c')], root = document.documentElement;
+  const wide = matchMedia('(min-width:900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = 0;
+  function show(i) {
+    cur = i; items.forEach((el, j) => el.classList.toggle('on', j === i));
+    root.style.setProperty('--bg', items[i].dataset.bg); root.style.setProperty('--ink', items[i].dataset.ink);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  items.forEach((el, i) => {
+    el.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse' && wide.matches) { stop(); show(i); } });
+    el.addEventListener('focus', () => { stop(); show(i); });
+  });
+  addEventListener('keydown', stop, { once: true }); addEventListener('pointerdown', stop, { once: true });
+  // on a wide screen it walks through the six by itself until you take over: that is the demonstration
+  if (wide.matches && !calm) { items.forEach(el => { const im = new Image(); im.src = el.querySelector('img').src; }); timer = setInterval(() => show((cur + 1) % items.length), 2600); }
+  // on a phone the page takes the colour of whichever concept is in the middle of the screen
+  const io = new IntersectionObserver(en => { if (wide.matches) return; en.forEach(e => { if (e.isIntersecting) show(items.indexOf(e.target)); }); }, { rootMargin: '-45% 0px -45% 0px' });
+  items.forEach(el => io.observe(el));
+  show(0);
+  window.__hub = { show, get cur() { return cur; }, get auto() { return !!timer; } };
+})();
+</script>
+</body>
+</html>
