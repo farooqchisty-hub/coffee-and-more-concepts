@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Till 3 am. Coffee &amp; More, Hyderabad</title>
+<link rel="preload" href="../../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anton";src:url(../../fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(../../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--blue:#2438e0;--deep:#1a2bb8;--cream:#fff3dc;--ink:#0d1552;--r:28px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--blue)}
+body{font-family:"Figtree",system-ui,sans-serif;color:var(--cream);background:var(--blue);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:999px}
+
+.nav{position:absolute;inset:0 0 auto 0;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,44px);z-index:6}
+.nav img{width:52px;height:52px;border-radius:50%}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,36px);list-style:none;padding:0;align-items:center;font-weight:600;font-size:15px}
+.nav li a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .25s}
+.nav li a:hover{border-color:var(--cream)}
+.nav li a.go{padding:12px 22px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);transition:transform .25s}
+.nav li a.go:hover{transform:scale(1.05)}
+
+.hero{position:relative;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,3vw,44px) clamp(28px,5vh,52px)}
+.till{position:absolute;left:0;right:0;top:max(84px,10vh);display:flex;justify-content:center;gap:.2em;font:400 27.6vw/.86 "Anton";letter-spacing:-.005em;white-space:nowrap;text-transform:uppercase;--px:0;--py:0;--k:1;transform:scaleY(var(--k));transform-origin:50% 0;filter:drop-shadow(.022em calc(.022em/var(--k)) 0 var(--cream))}
+.till span{display:block;height:.86em;color:transparent;background-image:var(--i);background-size:var(--bw,150%) var(--bh,auto);background-position:calc(var(--x,50%) + var(--px)*6%) calc(var(--y,50%) + var(--py)*6%);-webkit-background-clip:text;background-clip:text}
+.row{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,430px) 1fr auto;align-items:end;gap:24px}
+.row p{font-size:clamp(16px,1.3vw,20px);line-height:1.45;font-weight:500}
+.cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--cream);color:var(--ink)}.btn.p:hover{transform:scale(1.05)}
+.btn.s{box-shadow:inset 0 0 0 2px var(--cream)}.btn.s:hover{background:var(--cream);color:var(--ink)}
+.live{justify-self:end;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;border-radius:999px;background:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.live i{width:12px;height:12px;border-radius:50%;background:#58e08a;flex:none}
+.live.shut i{background:#ff7a59}
+.live b{display:block;font:400 22px/1 "Anton";letter-spacing:.01em;margin-bottom:3px}
+.cue{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;font-size:14px;transition:opacity .5s}
+.cue svg{width:18px;height:18px}
+.used .cue{opacity:0}
+
+.day{padding:clamp(60px,10vh,120px) clamp(18px,3vw,44px) clamp(40px,6vh,80px)}
+.day h2{font:400 clamp(56px,9.4vw,150px)/.9 "Anton";text-transform:uppercase;letter-spacing:-.005em;max-width:11ch}
+.day .lede{margin-top:20px;max-width:40ch;font-size:clamp(16px,1.3vw,20px);line-height:1.45;font-weight:500}
+.arches{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(28px,5vh,56px);align-items:start}
+.arch{margin:0}
+.arch:nth-child(2){margin-top:72px}.arch:nth-child(3){margin-top:18px}.arch:nth-child(4){margin-top:104px}
+.arch .t{font:400 clamp(40px,5.4vw,84px)/1 "Anton";text-transform:uppercase}
+.arch .ph{margin-top:10px;aspect-ratio:3/4.1;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--deep)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,1,.3,1)}
+.arch:hover img{transform:scale(1.07)}
+.arch figcaption{margin-top:14px;font-weight:600;font-size:clamp(15px,1.2vw,18px);line-height:1.35;max-width:22ch}
+
+.houses{margin:0 clamp(18px,3vw,44px) clamp(18px,3vw,44px);border-radius:var(--r);background:var(--cream);color:var(--ink);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(20px,3vw,48px);align-items:end}
+.houses h2{font:400 clamp(44px,6.4vw,104px)/.9 "Anton";text-transform:uppercase;color:var(--blue)}
+.houses h3{font:400 clamp(26px,2.6vw,40px)/1 "Anton";text-transform:uppercase}
+.houses p{margin-top:10px;font-size:15px;line-height:1.55}
+.houses a{display:inline-block;margin-top:10px;font-weight:700;border-bottom:2px solid var(--blue)}
+
+@media (max-width:820px){
+  .nav ul li:not(:last-child){display:none}
+  .till{top:92px;flex-direction:column;align-items:flex-start;padding-left:16px;gap:.04em;font-size:44vw}
+  .row{grid-template-columns:1fr}.cue{display:none}.live{justify-self:start}
+  .arches{grid-template-columns:1fr 1fr}.arch:nth-child(n){margin-top:0}.arch:nth-child(even){margin-top:40px}
+  .houses{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .till span{animation:up .9s cubic-bezier(.2,1.1,.3,1) both}.till span:nth-child(2){animation-delay:.09s}.till span:nth-child(3){animation-delay:.18s}
+  @keyframes up{from{translate:0 22%;opacity:0}to{translate:0 0;opacity:1}}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" aria-label="Coffee &amp; More, home"><img src="../../media/seal.png" alt="Coffee &amp; More"></a>
+    <ul>
+      <li><a href="#day">Menu</a></li>
+      <li><a href="#houses">Two houses</a></li>
+      <li><a href="#day">Our story</a></li>
+      <li><a class="go" href="#houses">Find us</a></li>
+    </ul>
+  </nav>
+  <h1 class="till" id="till" aria-label="Till 3 am">
+    <span style="--i:url(../../media/g16/flash-m.webp);--y:40%">Till</span>
+    <span data-z="1.25" style="--i:url(../../media/g16/flash-o.webp);--x:62%;--y:70%">3</span>
+    <span style="--i:url(../../media/g16/flash-r.webp);--y:55%">am</span>
+  </h1>
+  <div class="row">
+    <div>
+      <p>Coffee &amp; More keeps the hours Hyderabad actually lives by. Doors at 7 am, last pour at 3.</p>
+      <div class="cta"><a class="btn p" href="#houses">Find a house</a><a class="btn s" href="#day">See the menu</a></div>
+    </div>
+    <div class="cue"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M188 84a28 28 0 0 0-12 2.7V76a28 28 0 0 0-41.4-24.6A28 28 0 0 0 80 60v62.1l-7.6-12.3a28 28 0 0 0-48.5 28l33.7 58.4A84 84 0 0 0 216 168v-56a28 28 0 0 0-28-28Z"/></svg>Move across the letters</div>
+    <div class="live" id="live" role="status"><i></i><span><b id="lt">Open now</b><span id="ls">Banjara Hills, till 3 am</span></span></div>
+  </div>
+</header>
+
+<section class="day" id="day">
+  <h2>One table, all day.</h2>
+  <p class="lede">The same corner seat is a breakfast spot, a desk, a dinner table and a place to end the night.</p>
+  <div class="arches">
+    <figure class="arch"><div class="t">7 am</div><div class="ph"><img src="../../media/g16/flash-am.webp" alt="Morning light on a table with coffee, a croissant and a waffle" loading="lazy"></div><figcaption>Doors open. First pour, warm croissants.</figcaption></figure>
+    <figure class="arch"><div class="t">1 pm</div><div class="ph"><img src="../../media/g16/flash-pm.webp" alt="A laptop, iced coffee and a plate of momos" loading="lazy"></div><figcaption>Laptops out, momos in.</figcaption></figure>
+    <figure class="arch"><div class="t">9 pm</div><div class="ph"><img src="../../media/g16/flash-m.webp" alt="Friends sharing pizza, fries and coffee around a table" loading="lazy"></div><figcaption>The table fills up and nobody is counting plates.</figcaption></figure>
+    <figure class="arch"><div class="t">2 am</div><div class="ph"><img src="../../media/g16/flash-e.webp" alt="Two cups handed across the counter late at night" loading="lazy"></div><figcaption>Still pouring. One for the road.</figcaption></figure>
+  </div>
+</section>
+
+<section class="houses" id="houses">
+  <h2>Two houses.</h2>
+  <article>
+    <h3>Banjara Hills</h3>
+    <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Hyderabad 500034<br>7 am to 3 am</p>
+    <a href="tel:+917032516999">+91 70325 16999</a>
+  </article>
+  <article>
+    <h3>Hitech City</h3>
+    <p>Ground Floor, Meera One, Image Gardens Road, Madhapur 500081<br>10:30 am to 11 pm</p>
+    <a href="tel:+917995559764">+91 79955 59764</a>
+  </article>
+</section>
+
+<script>
+(() => {
+  const hero = document.getElementById('hero'), till = document.getElementById('till');
+  // the letters are stretched to fill the screen; the photographs inside are sized so they stay undistorted
+  const row = document.querySelector('.row');
+  function fit() {
+    till.style.setProperty('--k', 1);
+    const t = till.getBoundingClientRect(), stacked = getComputedStyle(till).flexDirection === 'column';
+    const room = row.getBoundingClientRect().top - t.top - (stacked ? 20 : 44), k = stacked ? 1 : Math.max(1, Math.min(1.75, room / t.height));
+    till.style.setProperty('--k', k.toFixed(3));
+    till.querySelectorAll('span').forEach(el => { const w = el.offsetWidth, h = el.offsetHeight * k, S = Math.max(w * 1.16, h * .746 * 1.16) * (+el.dataset.z || 1);
+      el.style.setProperty('--bw', S + 'px'); el.style.setProperty('--bh', S / .746 / k + 'px'); });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); addEventListener('resize', fit);
+  // the photographs shift inside the letters as the pointer moves
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover:hover)').matches) {
+    let raf = 0, x = 0, y = 0;
+    hero.addEventListener('pointermove', e => { x = (e.clientX / innerWidth - .5) * 2; y = (e.clientY / innerHeight - .5) * 2; hero.classList.add('used');
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; till.style.setProperty('--px', x.toFixed(3)); till.style.setProperty('--py', y.toFixed(3)); }); });
+  }
+  // open or closed right now, on Hyderabad time (Banjara Hills: 7 am to 3 am)
+  const lt = document.getElementById('lt'), ls = document.getElementById('ls'), live = document.getElementById('live');
+  function tick() {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    const m = (+p.find(v => v.type === 'hour').value % 24) * 60 + +p.find(v => v.type === 'minute').value;
+    const open = m >= 420 || m < 180, left = open ? (m < 180 ? 180 - m : 1440 - m + 180) : 420 - m;
+    const h = Math.floor(left / 60), mm = left % 60, span = (h ? h + ' h ' : '') + mm + ' min';
+    live.classList.toggle('shut', !open); lt.textContent = open ? 'Open now' : 'Back at 7 am';
+    ls.textContent = open ? 'Banjara Hills, ' + span + ' to last pour' : 'Banjara Hills opens in ' + span;
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

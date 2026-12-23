@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>More is more. Coffee &amp; More, Hyderabad</title>
+<link rel="preload" href="../../fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../media/g16/burst.webp" as="image">
+<style>
+@font-face{font-family:"Bagel";src:url(../../fonts/bagel-fat-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage";src:url(../../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Caveat";src:url(../../fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--orange:#e65519;--cream:#fff1dc;--brown:#2b1408;--sun:#ffc93c;--r:28px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--orange)}
+body{font-family:"Bricolage",system-ui,sans-serif;color:var(--brown);background:var(--orange);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--brown);outline-offset:3px;border-radius:999px}
+
+/* nav */
+.nav{position:absolute;inset:0 0 auto 0;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,44px);z-index:5}
+.nav img{width:54px;height:54px;border-radius:50%}
+.nav ul{display:flex;gap:6px;list-style:none;padding:6px;background:var(--cream);border-radius:999px}
+.nav li a{display:block;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.nav li a:hover{background:var(--brown);color:var(--cream)}
+.nav li a.go{background:var(--brown);color:var(--cream)}
+.nav li a.go:hover{background:var(--orange);color:var(--brown)}
+
+/* hero */
+.hero{position:relative;min-height:100dvh;overflow:hidden;isolation:isolate}
+.words{position:absolute;z-index:1;left:clamp(14px,2.4vw,40px);top:max(84px,9.5vh);font-family:"Bagel";line-height:.79;letter-spacing:-.01em;font-size:min(17vw,26vh);white-space:nowrap;user-select:none;color:var(--cream)}
+.words span{display:block}
+.words .w2{color:var(--brown)}
+.cup{position:absolute;z-index:2;right:-2vw;top:50%;height:min(104vh,72vw);aspect-ratio:1;translate:0 -47%;pointer-events:none;will-change:transform}
+.cup img{width:100%;height:100%;display:block}
+.copy{position:absolute;z-index:4;left:clamp(18px,3vw,44px);bottom:clamp(40px,6.5vh,64px);max-width:430px}
+.copy p{font-size:clamp(16px,1.25vw,19px);line-height:1.45;font-weight:500;color:var(--brown)}
+.cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--brown);color:var(--cream)}
+.btn.p:hover{background:var(--cream);color:var(--brown)}
+.btn.s{background:var(--cream);color:var(--brown)}
+.btn.s:hover{background:var(--sun)}
+
+/* stickers in the hero */
+.tag{position:absolute;z-index:3;display:grid;place-items:center;text-align:center;font-family:"Bagel";line-height:.95;border-radius:50%;background:var(--sun);color:var(--brown);box-shadow:0 10px 0 rgba(43,20,8,.18)}
+.tag.t1{width:150px;height:150px;font-size:25px;left:min(25.5vw,39vh);top:calc(max(84px,9.5vh) + min(14.6vw,22.3vh));rotate:-12deg}
+.tag.t2{width:128px;height:128px;font-size:21px;right:3.5vw;bottom:9vh;rotate:9deg;background:var(--cream)}
+.more{position:absolute;z-index:4;right:clamp(18px,3vw,44px);top:104px;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:var(--brown);color:var(--cream);font-weight:700;font-size:15px;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.more:hover{transform:scale(1.05) rotate(-2deg)}
+.more:active{transform:scale(.96)}
+.more i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--brown);font:400 26px/1 "Bagel";font-style:normal;padding-bottom:3px}
+.more span em{font-style:normal;color:var(--sun)}
+.fly{position:absolute;z-index:3;width:clamp(120px,13vw,200px);aspect-ratio:1;pointer-events:none;will-change:transform}
+.fly img{width:100%;height:100%}
+
+/* scalloped edge between sections */
+.scallop{position:relative;height:44px;margin-top:-43px;z-index:6;background:radial-gradient(circle at 30px 44px,var(--sun) 29px,transparent 30px) 0 0/60px 44px repeat-x}
+
+/* wall */
+.wall{position:relative;background:var(--sun);padding:clamp(56px,9vh,110px) clamp(18px,3vw,44px) 0;overflow:hidden}
+.wall h2{font-family:"Bagel";font-weight:400;font-size:clamp(54px,8.6vw,132px);line-height:.86;color:var(--orange);max-width:9ch}
+.wall h2 span{color:var(--brown)}
+.wall .lede{margin-top:22px;max-width:36ch;font-size:clamp(16px,1.3vw,20px);line-height:1.45;font-weight:500}
+.cue{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 18px;border-radius:999px;background:var(--brown);color:var(--cream);font-weight:700;font-size:14px}
+.cue svg{width:18px;height:18px}
+.board{position:relative;height:clamp(560px,78vh,760px);margin-top:-200px;touch-action:none}
+.st{position:absolute;width:clamp(128px,15.5vw,236px);aspect-ratio:1;cursor:grab;touch-action:none;will-change:transform;filter:drop-shadow(0 9px 0 rgba(43,20,8,.13));transition:filter .2s}
+.st:active{cursor:grabbing;filter:drop-shadow(0 22px 6px rgba(43,20,8,.16))}
+.st img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.st figcaption{position:absolute;left:50%;bottom:-6px;translate:-50% 0;white-space:nowrap;font:700 clamp(20px,1.9vw,28px)/1 "Caveat";color:var(--brown);background:var(--cream);padding:5px 14px 7px;border-radius:999px;rotate:-4deg;pointer-events:none}
+
+/* hours band */
+.hours{background:var(--brown);color:var(--cream);padding:clamp(48px,8vh,96px) clamp(18px,3vw,44px);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(20px,3vw,48px);align-items:end}
+.hours h2{font-family:"Bagel";font-weight:400;font-size:clamp(44px,6vw,92px);line-height:.88;color:var(--sun)}
+.house{border-radius:var(--r);background:#3b1d0d;padding:26px 28px 28px}
+.house h3{font-family:"Bagel";font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1}
+.house .t{margin-top:14px;font-family:"Bagel";font-size:clamp(26px,2.5vw,38px);line-height:1;color:var(--orange);white-space:nowrap}
+.house p{margin-top:14px;font-size:15px;line-height:1.5;opacity:.82}
+.house a{display:inline-block;margin-top:14px;font-weight:700;border-bottom:2px solid var(--sun);padding-bottom:2px}
+
+@media (max-width:820px){
+  .nav ul li:not(:last-child){display:none}
+  .words{font-size:25vw;left:16px;top:92px}
+  .cup{height:auto;width:122vw;right:-16vw;top:auto;bottom:150px;translate:0 0}
+  .tag.t1{width:96px;height:96px;font-size:16px;left:44vw;top:calc(92px + 19vw)}
+  .tag.t2{display:none}
+  .more{top:auto;bottom:196px;right:16px}
+  .copy{left:16px;right:16px;bottom:20px;max-width:none}.copy p{font-size:15px}.cta{margin-top:12px}.btn{height:48px;padding:0 20px;font-size:15px}
+  .board{margin-top:20px;height:760px}
+  .hours{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .words span{animation:rise .9s cubic-bezier(.2,1.2,.3,1) both}.words .w2{animation-delay:.07s}.words .w3{animation-delay:.14s}
+  .cup{animation:pop 1s cubic-bezier(.2,1.3,.3,1) .15s both}
+  .tag{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .7s both}.tag.t2{animation-delay:.82s}
+  @keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+  @keyframes pop{from{transform:translateY(12%) scale(.86) rotate(-5deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes stamp{from{transform:scale(1.7);opacity:0}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" aria-label="Coffee &amp; More, home"><img src="../../media/seal.png" alt="Coffee &amp; More"></a>
+    <ul>
+      <li><a href="#more">Menu</a></li>
+      <li><a href="#houses">Two houses</a></li>
+      <li><a href="#houses">Our story</a></li>
+      <li><a class="go" href="#houses">Find us</a></li>
+    </ul>
+  </nav>
+  <div class="words" aria-hidden="true"><span class="w1">MORE</span><span class="w2">IS</span><span class="w3">MORE.</span></div>
+  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">More is more.</h1>
+  <div class="cup" id="cup"><img src="../../media/g16/burst.webp" width="1300" height="1300" alt="A Coffee &amp; More cup bursting with coffee, a croissant, a doughnut, a waffle and fries"></div>
+  <div class="tag t1">Open<br>till<br>3 am</div>
+  <div class="tag t2">15<br>milk<br>shakes</div>
+  <button class="more" id="more" type="button"><i>+</i><span>Add <em id="next">waffles</em></span></button>
+  <div class="copy">
+    <p>Espresso, waffles, momos, pasta and fifteen milkshakes. Two houses in Hyderabad, pouring from 7 am to 3 am.</p>
+    <div class="cta"><a class="btn p" href="#more">See the menu</a><a class="btn s" href="#houses">Find a house</a></div>
+  </div>
+</header>
+<div class="scallop" aria-hidden="true"></div>
+
+<section class="wall" id="more">
+  <h2>Pick <span>your</span> more.</h2>
+  <p class="lede">Nobody comes in for only a coffee. Move things around until the table looks like yours.</p>
+  <div class="cue"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M188 84a28 28 0 0 0-12 2.7V76a28 28 0 0 0-41.4-24.6A28 28 0 0 0 80 60v62.1l-7.6-12.3a28 28 0 0 0-48.5 28l33.7 58.4A84 84 0 0 0 216 168v-56a28 28 0 0 0-28-28Z"/></svg>Drag the stickers</div>
+  <div class="board" id="board"></div>
+</section>
+
+<section class="hours" id="houses">
+  <h2>Two houses. One open till 3 am.</h2>
+  <article class="house">
+    <h3>Banjara Hills</h3>
+    <div class="t">7 am to 3 am</div>
+    <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+    <a href="tel:+917032516999">+91 70325 16999</a>
+  </article>
+  <article class="house">
+    <h3>Hitech City</h3>
+    <div class="t">10:30 am to 11 pm</div>
+    <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+    <a href="tel:+917995559764">+91 79955 59764</a>
+  </article>
+</section>
+
+<script>
+(() => {
+  const M = '../../media/g16/st-', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // hero: every press throws one more dish out of the cup
+  const items = [['waffle','waffles'],['momos','momos'],['pizza','pizza'],['doughnuts','doughnuts'],['fries','fries'],['churros','churros'],['burger','burgers'],['cheesecake','cheesecake']];
+  let n = 0; const hero = document.querySelector('.hero'), cup = document.getElementById('cup'), next = document.getElementById('next');
+  document.getElementById('more').addEventListener('click', () => {
+    const [file] = items[n % items.length]; n++; next.textContent = items[n % items.length][1];
+    const r = cup.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    const el = document.createElement('div'); el.className = 'fly'; el.innerHTML = `<img src="${M}${file}.webp" alt="">`;
+    const x0 = r.left - h.left + r.width * .5, y0 = r.top - h.top + r.height * .34;
+    const ang = (-150 + Math.random() * 120) * Math.PI / 180, d = Math.min(innerWidth, innerHeight) * (.26 + Math.random() * .2);
+    const x1 = Math.max(h.width * .44, Math.min(h.width - 90, x0 + Math.cos(ang) * d * 1.5)), y1 = Math.max(190, Math.min(h.height - 150, y0 + Math.sin(ang) * d));
+    el.style.left = x0 + 'px'; el.style.top = y0 + 'px'; hero.appendChild(el);
+    const rot = -24 + Math.random() * 48;
+    if (calm) { el.style.transform = `translate(${x1 - x0}px,${y1 - y0}px) translate(-50%,-50%) rotate(${rot}deg)`; }
+    else el.animate([{ transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)' }, { transform: `translate(${x1 - x0}px,${y1 - y0 - 60}px) translate(-50%,-50%) scale(1.08) rotate(${rot * 1.4}deg)`, offset: .7 }, { transform: `translate(${x1 - x0}px,${y1 - y0}px) translate(-50%,-50%) scale(1) rotate(${rot}deg)` }], { duration: 720, easing: 'cubic-bezier(.2,1.1,.3,1)', fill: 'forwards' });
+    cup.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.035) rotate(-1.2deg)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+    const all = hero.querySelectorAll('.fly'); if (all.length > 7) all[0].remove();
+  });
+  // hero: the cup leans toward the pointer
+  if (!calm && matchMedia('(hover:hover)').matches) hero.addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    cup.style.transform = `translate(${x * -22}px,${y * -16}px) rotate(${x * 2.2}deg)`;
+  });
+  // wall: draggable die-cut stickers
+  const set = [['waffle','Waffle',52,8,-8],['pizza','Pizza',72,20,7],['momos','Momos',38,44,5],['burger','Burger',60,54,-6],['churros','Churros',82,58,10],['doughnuts','Doughnuts',14,62,-10],['cappuccino','Cappuccino',88,2,-4],['fries','Fries',30,2,9],['cheesecake','Cheesecake',47,66,4],['frenchtoast','French toast',2,34,-5]];
+  const board = document.getElementById('board'); let z = 1;
+  set.forEach(([f, label, x, y, r]) => {
+    const el = document.createElement('figure'); el.className = 'st'; el.style.left = x + '%'; el.style.top = y + '%'; el.style.rotate = r + 'deg';
+    el.innerHTML = `<img src="${M}${f}.webp" alt="${label}" loading="lazy"><figcaption>${label}</figcaption>`; board.appendChild(el);
+    let sx, sy, ox = 0, oy = 0, on = false;
+    el.addEventListener('pointerdown', e => { on = true; sx = e.clientX - ox; sy = e.clientY - oy; el.style.zIndex = ++z; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => { if (!on) return; ox = e.clientX - sx; oy = e.clientY - sy; el.style.transform = `translate(${ox}px,${oy}px) scale(1.06)`; });
+    const up = () => { on = false; el.style.transform = `translate(${ox}px,${oy}px)`; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+})();
+</script>
+</body>
+</html>

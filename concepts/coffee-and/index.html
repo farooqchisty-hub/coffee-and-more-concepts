@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coffee &amp; ___. Coffee &amp; More, Hyderabad</title>
+<link rel="preload" href="../../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../media/g16/drink-capp.webp" as="image">
+<style>
+@font-face{font-family:"Unbounded";src:url(../../fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Figtree";src:url(../../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#e7c390;--ink:#2a1207;--deep:#c99a5c;--paper:#fff6e6;--r:36px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background-color .7s cubic-bezier(.6,0,.2,1)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:999px}
+
+.nav{position:absolute;inset:0 0 auto 0;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,44px);z-index:6}
+.nav img{width:52px;height:52px;border-radius:50%}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,36px);list-style:none;padding:0;align-items:center;font-weight:600;font-size:15px}
+.nav li a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .25s}
+.nav li a:hover{border-color:var(--ink)}
+.nav li a.go{padding:12px 22px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);transition:transform .25s}
+.nav li a.go:hover{transform:scale(1.05)}
+
+.stage{position:relative;min-height:100dvh;overflow:hidden;isolation:isolate;touch-action:pan-y}
+.wipe{position:absolute;inset:0;z-index:0;clip-path:circle(0 at 50% 56%);will-change:clip-path}
+.lead{position:absolute;z-index:1;left:clamp(18px,3vw,44px);top:max(96px,13vh);font:300 clamp(30px,4.6vw,72px)/1 "Unbounded";letter-spacing:-.03em}
+.big{position:absolute;z-index:1;left:0;right:0;top:calc(max(96px,13vh) + clamp(38px,5.4vw,84px));height:min(34vw,46vh);display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.big span{display:block;font:900 100px/1 "Unbounded";letter-spacing:-.045em;white-space:nowrap;color:var(--ink);transform-origin:50% 50%;will-change:transform}
+.drink{position:absolute;z-index:2;left:50%;bottom:-3vh;height:min(88vh,64vw);aspect-ratio:1000/1339;translate:-50% 0;pointer-events:none;will-change:transform}
+.drink img{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.info{position:absolute;z-index:3;left:clamp(18px,3vw,44px);bottom:clamp(28px,5vh,52px);max-width:330px}
+.info p{font-size:clamp(16px,1.25vw,19px);line-height:1.45;font-weight:500;min-height:4.4em}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 28px;margin-top:16px;border-radius:999px;font-weight:700;font-size:16px;background:var(--ink);color:var(--paper);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover{transform:scale(1.05)}.btn:active{transform:scale(.97)}
+.pick{position:absolute;z-index:3;right:clamp(18px,3vw,44px);bottom:clamp(28px,5vh,52px);display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.pick .row{display:flex;gap:10px}
+.chip{width:74px;height:74px;border-radius:50%;overflow:hidden;border:3px solid transparent;background:var(--c);transition:transform .3s cubic-bezier(.2,1.4,.4,1),border-color .3s;padding:0}
+.chip img{width:118%;height:auto;margin:-2% 0 0 -9%;display:block;pointer-events:none}
+.chip:hover{transform:translateY(-5px)}
+.chip[aria-pressed=true]{border-color:var(--ink);transform:translateY(-5px)}
+.cue{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px}
+.cue svg{width:18px;height:18px}
+.arrow{position:absolute;z-index:3;top:74%;width:64px;height:64px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.arrow svg{width:26px;height:26px}
+.arrow:hover{transform:scale(1.1)}.arrow:active{transform:scale(.94)}
+.arrow.l{left:calc(50% - min(19vw,27vh) - 64px)}.arrow.r{right:calc(50% - min(19vw,27vh) - 64px)}
+
+/* numbers */
+.nums{position:relative;background:#fff6e6;color:#2a1207;border-radius:var(--r) var(--r) 0 0;margin-top:-36px;z-index:5;padding:clamp(48px,8vh,96px) clamp(18px,3vw,44px) clamp(48px,8vh,96px)}
+.nums h2{font:900 clamp(34px,5.2vw,82px)/.98 "Unbounded";letter-spacing:-.045em;max-width:14ch}
+.nums h2 i{font-style:normal;font-weight:300}
+.grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:clamp(28px,5vh,56px)}
+.cell{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;padding:28px 30px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c)}
+.cell b{font:900 clamp(74px,10.5vw,168px)/.8 "Unbounded";letter-spacing:-.06em}
+.cell span{margin-top:12px;font-weight:700;font-size:clamp(17px,1.5vw,22px);line-height:1.2;max-width:14ch}
+.cell img{position:absolute;right:-6%;top:-4%;height:108%;width:auto;pointer-events:none;transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.cell:hover img{transform:translateY(-3%) rotate(3deg) scale(1.04)}
+.cell.a{grid-row:span 2;min-height:616px}
+.cell.a img{height:86%;top:auto;bottom:4%;right:-4%}
+.cell.d{color:#fff6e6;background:#2a1207;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:28px}
+.cell.d>div{display:flex;flex-direction:column}
+.cell.d address{font-style:normal;font-size:15px;line-height:1.6;max-width:24ch;opacity:.92}
+.cell.d address strong{display:block;font:900 20px/1.2 "Unbounded";letter-spacing:-.03em;margin-bottom:8px;color:#fdc83c}
+.cell.d address a{border-bottom:2px solid #fdc83c}
+
+@media (max-width:820px){
+  .nav ul li:not(:last-child){display:none}
+  .lead{top:96px}.big{top:136px;height:27vw}
+  .drink{height:auto;width:100vw;bottom:176px}
+  .arrow{top:auto;bottom:236px;width:52px;height:52px}.arrow.l{left:16px}.arrow.r{right:16px}
+  .info{left:16px;right:16px;bottom:48px;max-width:none}.info p{font-size:15px;min-height:3em}.btn{display:none}
+  .pick{right:16px;left:16px;bottom:138px;align-items:center}.chip{width:56px;height:56px}.cue{display:none}
+  .grid{grid-template-columns:1fr}.cell.a{min-height:420px}.cell.d{grid-column:auto!important;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header class="stage" id="stage">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" aria-label="Coffee &amp; More, home"><img src="../../media/seal.png" alt="Coffee &amp; More"></a>
+    <ul>
+      <li><a href="#nums">Menu</a></li>
+      <li><a href="#nums">Two houses</a></li>
+      <li><a href="#nums">Our story</a></li>
+      <li><a class="go" href="#nums">Find us</a></li>
+    </ul>
+  </nav>
+  <div class="wipe" id="wipe"></div>
+  <h1 class="lead">Coffee &amp;</h1>
+  <div class="big" aria-live="polite"><span id="word">MORE</span></div>
+  <div class="drink" id="drink"><img src="../../media/g16/drink-capp.webp" width="1000" height="1339" alt="A Coffee &amp; More cappuccino with a rosetta"></div>
+  <button class="arrow l" id="prev" type="button" aria-label="Previous drink"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M216 128H40M112 56 40 128l72 72"/></svg></button>
+  <button class="arrow r" id="nextb" type="button" aria-label="Next drink"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M40 128h176M144 56l72 72-72 72"/></svg></button>
+  <div class="info">
+    <p id="line">The name leaves a blank on purpose. Start with the cappuccino, then fill it in yourself.</p>
+    <a class="btn" href="#nums">See the menu</a>
+  </div>
+  <div class="pick">
+    <div class="cue"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M96 40 48 88l48 48M48 88h160M160 216l48-48-48-48"/></svg>Swipe, or pick a drink</div>
+    <div class="row" id="chips"></div>
+  </div>
+</header>
+
+<section class="nums" id="nums">
+  <h2>The <i>&amp; more</i> part, counted.</h2>
+  <div class="grid">
+    <div class="cell a" style="--c:#f7abb8"><img src="../../media/g16/drink-shake.webp" alt="" loading="lazy"><b>15</b><span>milkshakes on the board</span></div>
+    <div class="cell" style="--c:#b43d24;color:#fff6e6"><img src="../../media/g16/drink-choc.webp" alt="" loading="lazy"><b>4</b><span>hot chocolates: classic, orange, Nutella, Snickers</span></div>
+    <div class="cell" style="--c:#fdc83c"><img src="../../media/g16/drink-lagoon.webp" alt="" loading="lazy"><b>20</b><span>hours a day at Banjara Hills, 7 am to 3 am</span></div>
+    <div class="cell d" style="grid-column:span 2"><div><b>2</b><span>houses in Hyderabad</span></div>
+      <address><strong>Banjara Hills</strong>B4 &amp; B5, Bhasker Plaza, Road No. 1<br>7 am to 3 am<br><a href="tel:+917032516999">+91 70325 16999</a></address>
+      <address><strong>Hitech City</strong>Meera One, Image Gardens Road, Madhapur<br>10:30 am to 11 pm<br><a href="tel:+917995559764">+91 79955 59764</a></address></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const M = '../../media/g16/drink-', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = [
+    { k: 'capp', w: 'MORE', bg: '#e7c390', ink: '#2a1207', alt: 'A Coffee & More cappuccino with a rosetta', t: 'The name leaves a blank on purpose. Start with the cappuccino, then fill it in yourself.' },
+    { k: 'choc', w: 'CHOCOLATE', bg: '#b43d24', ink: '#fff6e6', alt: 'Hot chocolate with whipped cream in a Coffee & More cup', t: 'Four hot chocolates: classic, orange, Nutella and Snickers. The slow way to end a long day.' },
+    { k: 'shake', w: 'SHAKES', bg: '#f7abb8', ink: '#3a0f1c', alt: 'A chocolate milkshake with whipped cream and a biscuit', t: 'Fifteen milkshakes on the board. Pick by colour, by mood, or by whatever the next table ordered.' },
+    { k: 'lagoon', w: 'COOLERS', bg: '#fdc83c', ink: '#10243f', alt: 'A blue lagoon cooler with lemon and mint', t: 'Coolers and boba for the afternoons when Hyderabad is too hot for anything served warm.' }
+  ];
+  const root = document.documentElement.style, body = document.body, stage = document.getElementById('stage'), wipe = document.getElementById('wipe');
+  const word = document.getElementById('word'), drink = document.getElementById('drink'), line = document.getElementById('line'), chips = document.getElementById('chips');
+  let i = 0, busy = false;
+  const fit = () => { word.style.transform = 'none'; const box = word.parentElement.getBoundingClientRect(), w = word.getBoundingClientRect(); const s = Math.min(box.width * .965 / w.width, box.height / (w.height * .74)); word.style.transform = `scale(${s})`; };
+  S.forEach((s, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.setProperty('--c', s.bg); b.setAttribute('aria-label', 'Coffee and ' + s.w.toLowerCase()); b.setAttribute('aria-pressed', n === 0); b.innerHTML = `<img src="${M}${s.k}.webp" alt="">`; b.addEventListener('click', () => go(n, n > i ? 1 : -1)); chips.appendChild(b); new Image().src = M + s.k + '.webp'; });
+  function paint(s) { root.setProperty('--bg', s.bg); root.setProperty('--ink', s.ink); root.setProperty('--paper', s.ink === '#fff6e6' ? '#2a1207' : '#fff6e6'); word.textContent = s.w; line.textContent = s.t; fit(); [...chips.children].forEach((c, n) => c.setAttribute('aria-pressed', S[n] === s)); }
+  function go(n, dir) {
+    n = (n + S.length) % S.length; if (n === i || busy) return; const s = S[n]; i = n;
+    const old = drink.querySelector('img'), img = new Image(); img.src = M + s.k + '.webp'; img.alt = s.alt; img.width = 1000; img.height = 1339;
+    if (calm) { old.remove(); drink.appendChild(img); paint(s); return; }
+    busy = true; wipe.style.background = s.bg; drink.appendChild(img);
+    const ease = 'cubic-bezier(.6,0,.2,1)';
+    wipe.animate([{ clipPath: 'circle(0 at 50% 56%)' }, { clipPath: 'circle(150vmax at 50% 56%)' }], { duration: 760, easing: ease });
+    old.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 46}%) rotate(${-dir * 16}deg) scale(.86)`, opacity: 0 }], { duration: 520, easing: ease, fill: 'forwards' });
+    img.animate([{ transform: `translateX(${dir * 60}%) rotate(${dir * 18}deg) scale(.86)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: 'cubic-bezier(.2,1.1,.3,1)', delay: 120, fill: 'backwards' });
+    word.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${-dir * 8}% 0` }], { duration: 300, easing: ease, fill: 'forwards' });
+    setTimeout(() => { paint(s); word.getAnimations().forEach(a => a.cancel()); word.animate([{ opacity: 0, translate: `${dir * 8}% 0` }, { opacity: 1, translate: '0 0' }], { duration: 460, easing: 'cubic-bezier(.2,1,.3,1)' }); }, 330);
+    setTimeout(() => { old.remove(); body.style.backgroundColor = s.bg; busy = false; }, 800);
+  }
+  document.getElementById('prev').addEventListener('click', () => go(i - 1, -1));
+  document.getElementById('nextb').addEventListener('click', () => go(i + 1, 1));
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(i + 1, 1); if (e.key === 'ArrowLeft') go(i - 1, -1); });
+  let sx = null; stage.addEventListener('pointerdown', e => { if (!e.target.closest('button,a')) sx = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) go(i + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); addEventListener('resize', fit);
+  window.__go = go;
+})();
+</script>
+</body>
+</html>
