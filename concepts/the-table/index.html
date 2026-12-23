@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - The Table</title>
+<meta name="description" content="Concept: six Coffee & More drinks on a table you can slide around.">
+<link rel="preload" as="image" href="../../media/g18/t-cappuccino.webp" fetchpriority="high">
+<link rel="stylesheet" href="../feel.css">
+<style>
+:root{--table:#17695b;--bg:var(--table);--ink:#fff4e2;--on-ink:var(--table);--tile:#ffffff1f;--display:Outfit,Figtree,sans-serif;--body:Figtree,system-ui,sans-serif;--hw:800;--tw:200;--bw:700;--dtrack:-.035em}
+body{transition:background-color .5s ease}
+.stage{touch-action:pan-y}
+/* the table: one quiet brushed surface and one soft light */
+.stage::before{content:"";position:absolute;inset:0;background:url(../../media/g18/surface.jpg) center/cover;mix-blend-mode:multiply;opacity:.62;pointer-events:none}
+.light{position:absolute;left:0;top:0;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;border-radius:50%;background:radial-gradient(closest-side,#ffffff38,#ffffff00);pointer-events:none;will-change:transform}
+h1{font-size:clamp(36px,5vw,78px);line-height:.98}
+.play{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
+.dock{position:absolute;pointer-events:none}
+.dock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 46s linear infinite}
+.dock text{font-family:var(--display);font-weight:600;font-size:25px;letter-spacing:.2em;fill:var(--ink);text-transform:uppercase}
+.dock .land{position:absolute;inset:11.5%;border-radius:50%;border:2px dashed #fff4e299;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),border-color .3s ease}
+.dock.near .land{transform:scale(1.06);border-color:#fff4e2}
+.dock.full .land{border-style:solid;border-color:#fff4e23d}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cup{position:absolute;left:0;top:0;border-radius:50%;cursor:grab;touch-action:none;will-change:transform;-webkit-tap-highlight-color:transparent}
+.cup:active{cursor:grabbing}
+.cup::before{content:"";position:absolute;inset:5%;border-radius:50%;background:#0a0a0a8f;filter:blur(20px);transform:translate(4%,7%)}
+.cup img{position:relative;width:100%;height:100%;pointer-events:none;will-change:transform}
+.pick button{width:50px;height:50px;border-radius:50%;padding:3px;border:2.5px solid transparent;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),border-color .2s ease}
+.pick button img{width:100%;height:100%}
+.pick button:hover{transform:translateY(-3px)}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+.cue{background:var(--ink);color:var(--table)}
+@media (min-width:861px){.cue{left:70%;bottom:calc(var(--sh)*.035);translate:-50% 0}}
+@media (max-width:860px){
+ .stage{min-height:0}
+ .play{position:relative;inset:auto;height:122vw;margin-top:8px}
+ h1{font-size:clamp(38px,12vw,56px)}
+ .dock text{font-size:27px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="../../media/g18/seal.webp" alt="" width="44" height="44"><span>Coffee &amp; More</span></a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#houses">Houses</a></li></ul>
+</header>
+
+<main class="stage" id="top">
+  <div class="light" id="light"></div>
+  <div class="copy">
+    <h1>Slide one <span class="thin">over.</span></h1>
+    <p class="sub">Six drinks on the table. Push one into the ring and it tells you what it is.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#houses">Find a house</a></div>
+  </div>
+
+  <div class="play" id="play">
+    <div class="dock" id="dock" aria-hidden="true">
+      <svg viewBox="0 0 600 600"><defs><path id="rp" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/></defs><text><textPath href="#rp" id="rt" textLength="1750" lengthAdjust="spacing"></textPath></text></svg>
+      <div class="land"></div>
+    </div>
+  </div>
+
+  <div class="cue" id="cue"><i></i>Drag a cup into the ring</div>
+  <div class="plate">
+    <small>In the ring</small>
+    <div class="swap" id="swap"><strong id="pname">Nothing yet</strong><p id="pline" aria-live="polite">Slide a cup over and it will introduce itself.</p></div>
+    <div class="pick" id="pick"></div>
+  </div>
+</main>
+
+<section class="sec" id="menu">
+  <h2>The table is bigger than this.</h2>
+  <p class="also"><b>Fifteen milkshakes</b>, <b>four hot chocolates</b>, coolers and boba, plus waffles, momos, pasta and burgers. Pull up a chair.</p>
+</section>
+
+<section class="sec" id="houses">
+  <h2>Two houses in Hyderabad.</h2>
+  <div class="houses">
+    <div class="house late">
+      <h3>Banjara Hills</h3>
+      <div class="hrs">7 am to 3 am</div>
+      <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+      <a href="tel:+917032516999">+91 70325 16999</a>
+    </div>
+    <div class="house">
+      <h3>Hitech City</h3>
+      <div class="hrs">10:30 am to 11 pm</div>
+      <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+      <a href="tel:+917995559764">+91 79955 59764</a>
+    </div>
+  </div>
+</section>
+<footer>Concept preview for Coffee &amp; More. Pictures are generated for this preview.</footer>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = [
+    { k: 'cappuccino', name: 'Cappuccino', line: 'Foam first, coffee right behind it. Poured from 7 in the morning.', table: '#17695b', home: [.11, .22] },
+    { k: 'espresso', name: 'Double espresso', line: 'Small cup, long night. Poured until 3 am at Banjara Hills.', table: '#c43a22', home: [.9, .26] },
+    { k: 'hotchoc', name: 'Hot chocolate', line: 'Comes four ways: classic, orange, Nutella or Snickers.', table: '#7b2440', home: [.1, .78] },
+    { k: 'icedcoffee', name: 'Iced coffee', line: 'Caught mid-swirl, with the cream still going in.', table: '#96501b', home: [.9, .76] },
+    { k: 'lagoon', name: 'Blue lagoon', line: 'Lemon, mint and far more ice than seems sensible.', table: '#1c44d8', home: [.1, .5] },
+    { k: 'shake', name: 'Chocolate shake', line: 'One of fifteen milkshakes. The cherry stays.', table: '#3f2418', home: [.93, .52] }
+  ];
+  const root = document.documentElement, play = document.getElementById('play'), dock = document.getElementById('dock'), rt = document.getElementById('rt'), cue = document.getElementById('cue'), light = document.getElementById('light');
+  const swap = document.getElementById('swap'), pname = document.getElementById('pname'), pline = document.getElementById('pline'), pick = document.getElementById('pick');
+  const B = D.map((d, i) => {
+    const el = document.createElement('div'); el.className = 'cup'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', d.name + '. Press Enter to slide it into the ring.');
+    el.innerHTML = `<img src="../../media/g18/t-${d.k}.webp" alt="" width="900" height="900" draggable="false">`;
+    play.appendChild(el);
+    return { i, el, img: el.firstChild, x: 0, y: 0, vx: 0, vy: 0, r: 0, rot: (i * 47) % 360 - 180, held: null };
+  });
+  const btns = D.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', d.name); b.innerHTML = `<img src="../../media/g18/t-${d.k}.webp" alt="" width="900" height="900">`; b.onclick = () => { touch(); setDock(i); }; pick.appendChild(b); return b; });
+
+  let G = null, dk = -1, raf = 0, last = 0, touched = false, intro = 0, lx = 0, ly = 0, ltx = 0, lty = 0, shownName = '';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function touch() { if (!touched) { touched = true; cue.classList.add('off'); } }
+  function measure(first) {
+    const r = play.getBoundingClientRect(), m = innerWidth <= 860, old = G;
+    G = m ? { L: 0, R: r.width, T: 0, Bt: r.height, dx: r.width * .5, dy: r.height * .5, rb: r.width * .29, rs: r.width * .125 }
+          : { L: r.width * .425, R: r.width, T: 74, Bt: r.height - 8, dx: r.width * .7, dy: r.height * .5 + 14, rb: Math.min(r.height * .225, r.width * .145), rs: 0 };
+    if (!m) G.rs = G.rb * .44;
+    G.m = m; G.w = r.width; G.h = r.height;
+    const dsz = G.rb * 2 * 1.3; dock.style.width = dock.style.height = dsz + 'px'; dock.style.left = (G.dx - dsz / 2) + 'px'; dock.style.top = (G.dy - dsz / 2) + 'px';
+    B.forEach(b => {
+      b.el.style.width = b.el.style.height = (G.rb * 2) + 'px';
+      const h = D[b.i].home, hx = G.L + (G.R - G.L) * (m ? [.17, .83, .17, .83, .5, .5][b.i] : h[0]), hy = G.T + (G.Bt - G.T) * (m ? [.12, .12, .88, .88, .06, .94][b.i] : h[1]);
+      b.hx = hx; b.hy = hy;
+      if (first) { b.r = G.rs; b.x = calm ? hx : hx + (hx > G.dx ? 1 : -1) * (m ? 240 : 520) * (hx > G.dx ? 1 : -.2) + (hx <= G.dx ? 700 : 0); b.y = calm ? hy : hy + (b.i % 2 ? 160 : -160); }
+      else if (old) { b.x = G.L + (b.x - old.L) / (old.R - old.L) * (G.R - G.L); b.y = G.T + (b.y - old.T) / (old.Bt - old.T) * (G.Bt - G.T); }
+    });
+    kick();
+  }
+  function ringText(name) { const unit = name + ' & more & '; let s = ''; while (s.length < 58) s += unit; rt.textContent = s; }
+  function label() {
+    const name = dk < 0 ? '' : D[dk].name; if (name === shownName) return; shownName = name;
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', j === dk)); dock.classList.toggle('full', dk >= 0);
+    const set = () => { if (dk >= 0) { pname.textContent = D[dk].name; pline.textContent = D[dk].line; ringText(D[dk].name); } else { pname.textContent = 'Nothing yet'; pline.textContent = 'Slide a cup over and it will introduce itself.'; ringText('Coffee'); } swap.classList.remove('out'); };
+    if (dk >= 0) root.style.setProperty('--table', D[dk].table);
+    if (calm) set(); else { swap.classList.add('out'); setTimeout(set, 190); }
+  }
+  function setDock(i, from) {
+    if (i === dk) return;
+    if (dk >= 0 && i >= 0) {   // push the old one out, away from the newcomer
+      const o = B[dk], n = B[i]; let ax = o.x - n.x, ay = o.y - n.y; const l = Math.hypot(ax, ay) || 1;
+      if (l < 4) { ax = o.hx - o.x; ay = o.hy - o.y; } const l2 = Math.hypot(ax, ay) || 1; o.vx = ax / l2 * 760; o.vy = ay / l2 * 760;
+    }
+    dk = i; label(); kick();
+  }
+  function frame(t) {
+    const dt = Math.min(.03, (t - last) / 1000 || .016); last = t; let moving = false;
+    if (intro > 0) intro -= dt;
+    for (const b of B) {
+      const docked = b.i === dk;
+      if (b.held) { const k = 620, c = 46; b.vx += (k * (b.held.tx - b.x) - c * b.vx) * dt; b.vy += (k * (b.held.ty - b.y) - c * b.vy) * dt; }
+      else if (docked) { const k = 130, c = 19; b.vx += (k * (G.dx - b.x) - c * b.vx) * dt; b.vy += (k * (G.dy - b.y) - c * b.vy) * dt; }
+      else if (intro > 0) { const k = 46, c = 11; b.vx += (k * (b.hx - b.x) - c * b.vx) * dt; b.vy += (k * (b.hy - b.y) - c * b.vy) * dt; }
+      else { const f = Math.exp(-2.4 * dt); b.vx *= f; b.vy *= f; }
+      if (calm && !b.held) { if (docked) { b.x = G.dx; b.y = G.dy; } b.vx = b.vy = 0; }
+      b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vx * dt * .13;
+      const rt2 = docked ? G.rb : G.rs; b.r += (rt2 - b.r) * (calm ? 1 : 1 - Math.exp(-9 * dt));
+      if (intro <= 0 || calm) {   // table edges
+        if (b.x < G.L + b.r) { b.x = G.L + b.r; b.vx = Math.abs(b.vx) * .42; } else if (b.x > G.R - b.r) { b.x = G.R - b.r; b.vx = -Math.abs(b.vx) * .42; }
+        if (b.y < G.T + b.r) { b.y = G.T + b.r; b.vy = Math.abs(b.vy) * .42; } else if (b.y > G.Bt - b.r) { b.y = G.Bt - b.r; b.vy = -Math.abs(b.vy) * .42; }
+      }
+    }
+    if (intro <= 0) for (let a = 0; a < B.length; a++) for (let c2 = a + 1; c2 < B.length; c2++) {   // cups nudge each other
+      const p = B[a], q = B[c2]; let dx = q.x - p.x, dy = q.y - p.y; const d = Math.hypot(dx, dy) || .01, min = p.r + q.r + 4;
+      if (d >= min) continue; dx /= d; dy /= d;
+      const mp = p.held ? 30 : p.i === dk ? 7 : 1, mq = q.held ? 30 : q.i === dk ? 7 : 1, ov = min - d, tp = mq / (mp + mq), tq = mp / (mp + mq);
+      p.x -= dx * ov * tp; p.y -= dy * ov * tp; q.x += dx * ov * tq; q.y += dy * ov * tq;
+      const rel = (q.vx - p.vx) * dx + (q.vy - p.vy) * dy; if (rel < 0) { const j = -(1.35) * rel / (1 / mp + 1 / mq); p.vx -= j / mp * dx; p.vy -= j / mp * dy; q.vx += j / mq * dx; q.vy += j / mq * dy; }
+    }
+    let near = false;
+    for (const b of B) {
+      const dd = Math.hypot(b.x - G.dx, b.y - G.dy), sp = Math.hypot(b.vx, b.vy);
+      if (b.i !== dk && !b.held && dk < 0 && intro <= 0 && dd < G.rb * .62 && sp < 900) setDock(b.i);
+      if (b.held && b.i !== dk && dd < G.rb * 1.05) near = true;
+      if (sp > 3 || Math.abs((b.i === dk ? G.rb : G.rs) - b.r) > .3 || b.held || (b.i === dk && dd > .4)) moving = true;
+      b.el.style.transform = `translate3d(${b.x - G.rb}px,${b.y - G.rb}px,0) scale(${b.r / G.rb})`;
+      b.img.style.transform = `rotate(${b.rot}deg)`; b.el.style.zIndex = b.held ? 5 : b.i === dk ? 3 : 2;
+    }
+    dock.classList.toggle('near', near);
+    const e = 1 - Math.pow(.002, dt); lx += (ltx - lx) * e; ly += (lty - ly) * e; light.style.transform = `translate3d(${lx}px,${ly}px,0)`;
+    if (Math.abs(ltx - lx) + Math.abs(lty - ly) > .5) moving = true;
+    if (moving || intro > 0) raf = requestAnimationFrame(frame); else raf = 0;
+  }
+  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  B.forEach(b => {
+    b.el.addEventListener('pointerdown', ev => {
+      if (ev.button) return; ev.preventDefault(); b.el.setPointerCapture(ev.pointerId); touch(); intro = 0;
+      const r = play.getBoundingClientRect(); b.held = { id: ev.pointerId, ox: ev.clientX - r.left - b.x, oy: ev.clientY - r.top - b.y, tx: b.x, ty: b.y, sx: ev.clientX, sy: ev.clientY, moved: false }; kick();
+    });
+    b.el.addEventListener('pointermove', ev => {
+      const h = b.held; if (!h || ev.pointerId !== h.id) return; const r = play.getBoundingClientRect();
+      h.tx = ev.clientX - r.left - h.ox; h.ty = ev.clientY - r.top - h.oy;
+      if (Math.hypot(ev.clientX - h.sx, ev.clientY - h.sy) > 7) h.moved = true;
+      if (b.i === dk && Math.hypot(b.x - G.dx, b.y - G.dy) > G.rb * .7) { dk = -1; label(); }   // pulled out of the ring
+      kick();
+    });
+    const up = ev => {
+      const h = b.held; if (!h || ev.pointerId !== h.id) return; b.held = null;
+      if (!h.moved && ev.type === 'pointerup') setDock(b.i);   // a plain click sends it to the ring
+      else { const px = b.x + b.vx * .16, py = b.y + b.vy * .16; if (Math.hypot(px - G.dx, py - G.dy) < G.rb * .95) setDock(b.i); }
+      kick();
+    };
+    b.el.addEventListener('pointerup', up); b.el.addEventListener('pointercancel', up);
+    b.el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); touch(); setDock(b.i); } });
+  });
+  play.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' || calm) return; const r = play.getBoundingClientRect(); ltx = ev.clientX - r.left; lty = ev.clientY - r.top; kick(); });
+  addEventListener('resize', () => measure(false));
+  ringText('Coffee'); measure(true);
+  lx = ltx = G.dx - 180; ly = lty = G.dy - 200;
+  if (calm) { setDock(0); } else { intro = 1.7; kick(); setTimeout(() => { if (!touched && dk < 0) setDock(0); }, 1500); }   // the first cup slides in by itself, to show how it works
+  window.__table = { setDock, get dk() { return dk; }, get table() { return root.style.getPropertyValue('--table'); }, pos: i => [Math.round(B[i].x), Math.round(B[i].y), Math.round(B[i].r)], get G() { return G; }, get moving() { return !!raf; } };
+})();
+</script>
+</body>
+</html>

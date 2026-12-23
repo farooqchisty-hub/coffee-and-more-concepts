@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - Small Worlds</title>
+<meta name="description" content="Concept: every drink at Coffee & More is a tiny world you can drag between.">
+<link rel="preload" as="image" href="../../media/g18/w-hotchoc.webp" fetchpriority="high">
+<link rel="stylesheet" href="../feel.css">
+<style>
+:root{--bg:#f5b1be;--ink:#2b1420;--on-ink:var(--bg);--tile:#ffffff6b;--display:Unbounded,Figtree,sans-serif;--body:Figtree,system-ui,sans-serif;--hw:800;--tw:300;--bw:700;--dtrack:-.025em}
+body{transition:none}
+@media (min-width:861px){.copy{width:min(43vw,610px)}}
+h1{font-size:clamp(30px,4.1vw,62px)}
+.worlds{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px}
+.worlds.grab{cursor:grabbing}
+.world{position:absolute;margin:0;will-change:transform,opacity;transform-origin:50% 56%}
+.orb{position:absolute;inset:0;border-radius:50%;overflow:hidden;-webkit-mask:radial-gradient(closest-side at 50% 52%,#000 70%,transparent 99%);mask:radial-gradient(closest-side at 50% 52%,#000 70%,transparent 99%)}
+.orb img{position:absolute;inset:-2%;width:104%;height:104%;max-width:none;pointer-events:none;animation:bob 7s ease-in-out infinite}
+.world:nth-child(even) .orb img{animation-delay:-3.2s}
+@keyframes bob{50%{translate:0 -1.6%}}
+.world:not(.on){cursor:pointer}
+.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s ease-out;z-index:3}
+.world.on .spot{opacity:1;pointer-events:auto}
+.spot::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff5c,0 6px 16px #2b142055;transition:transform .2s ease-out}
+.spot::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;animation:ring 2.4s ease-out infinite}
+.spot:nth-of-type(2)::after{animation-delay:-1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(3.1);opacity:0}}
+.spot:hover::before,.spot:focus-visible::before,.spot.open::before{transform:scale(1.3)}
+.spot span{position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 6px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:600;line-height:1.25;padding:9px 14px;border-radius:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease-out,translate .18s ease-out}
+.spot:hover span,.spot:focus-visible span,.spot.open span{opacity:1;translate:-50% 0}
+.pick button{width:50px;height:50px;border-radius:50%;padding:3px;border:2.5px solid transparent;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),border-color .2s ease}
+.pick button img{width:100%;height:100%;border-radius:50%}
+.pick button:hover{transform:translateY(-3px)}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+@media (min-width:861px){.cue{left:65.5%;bottom:calc(var(--sh)*.045);translate:-50% 0}}
+@media (max-width:860px){
+ .stage{min-height:0}
+ .worlds{position:relative;inset:auto;height:104vw;margin-top:6px}
+ h1{font-size:clamp(30px,8.4vw,44px)}
+ .spot span{white-space:normal;width:max-content;max-width:60vw}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="../../media/g18/seal.webp" alt="" width="44" height="44"><span>Coffee &amp; More</span></a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#houses">Houses</a></li></ul>
+</header>
+
+<main class="stage" id="top">
+  <div class="copy">
+    <h1><span class="thin">Every cup is a</span><br>small world.</h1>
+    <p class="sub">Five drinks, five tiny places to visit. Drag to travel from one to the next.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#houses">Find a house</a></div>
+  </div>
+
+  <div class="worlds" id="worlds" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Five drink worlds. Use the left and right arrow keys to travel."></div>
+
+  <div class="cue" id="cue"><i></i>Drag to travel</div>
+  <div class="plate" aria-live="polite">
+    <small>Now visiting</small>
+    <div class="swap" id="swap"><strong id="pname"></strong><p id="pline"></p></div>
+    <div class="pick" id="pick"></div>
+  </div>
+</main>
+
+<section class="sec" id="menu">
+  <h2>And more, as promised.</h2>
+  <p class="also">Beyond the five up there: <img src="../../media/g18/w-shake-s.webp" alt=""><b>fifteen milkshakes</b>, <img src="../../media/g18/w-hotchoc-s.webp" alt=""><b>four hot chocolates</b>, <img src="../../media/g18/w-lagoon-s.webp" alt="">coolers and boba, then waffles, momos, pasta and burgers for when a drink is not enough.</p>
+</section>
+
+<section class="sec" id="houses">
+  <h2>Two houses in Hyderabad.</h2>
+  <div class="houses">
+    <div class="house late">
+      <h3>Banjara Hills</h3>
+      <div class="hrs">7 am to 3 am</div>
+      <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+      <a href="tel:+917032516999">+91 70325 16999</a>
+    </div>
+    <div class="house">
+      <h3>Hitech City</h3>
+      <div class="hrs">10:30 am to 11 pm</div>
+      <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+      <a href="tel:+917995559764">+91 79955 59764</a>
+    </div>
+  </div>
+</section>
+<footer>Concept preview for Coffee &amp; More. The tiny worlds are generated pictures made for this preview.</footer>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = [
+    { k: 'hotchoc', name: 'Cocoa Alps', line: 'Hot chocolate, four ways: classic, orange, Nutella or Snickers.', c: '#f5b1be', alt: 'A hot chocolate in the brown Coffee & More cup, standing in a tiny snowy village with a cable car',
+      spots: [[30, 44, 'The cable car stops at the cream.'], [63, 67, 'That ski run is solid chocolate.']] },
+    { k: 'cappuccino', name: 'Foam Hills', line: 'Cappuccino, poured from 7 in the morning at Banjara Hills.', c: '#bde1c5', alt: 'A cappuccino in the brown Coffee & More cup, standing on a tiny green coffee farm',
+      spots: [[27, 66, 'Coffee bushes, cherries and all.'], [73, 33, 'Foam clouds. No rain forecast.']] },
+    { k: 'lagoon', name: 'Lagoon Bay', line: 'Blue lagoon cooler. Hyderabad heat, sorted.', c: '#fbcd5e', alt: 'A blue lagoon cooler in a tall glass, standing on a tiny tropical island',
+      spots: [[31, 64, 'Smooth sailing, zero waves.'], [41, 27, 'Lemon, mint and a lot of ice.']] },
+    { k: 'shake', name: 'Shake Fair', line: 'Chocolate shake, one of fifteen milkshakes on the menu.', c: '#a8d3fd', alt: 'A chocolate milkshake with a cherry on top, standing in a tiny fairground',
+      spots: [[35, 55, 'The big wheel is made of wafers.'], [50, 22, 'The cherry is not optional.']] },
+    { k: 'espresso', name: 'Mount Crema', line: 'Double espresso. Still erupting at 3 am.', c: '#ff8647', alt: 'A double espresso in a glass, sitting in the crater of a tiny volcano made of coffee beans',
+      spots: [[49, 56, 'Crema on top, lava underneath.'], [31, 50, 'Watching the night shift, like us.']] }
+  ];
+  const n = D.length, root = document.documentElement, box = document.getElementById('worlds'), cue = document.getElementById('cue');
+  D.forEach(d => d.rgb = [1, 3, 5].map(i => parseInt(d.c.slice(i, i + 2), 16)));
+  const els = D.map((d, i) => {
+    const f = document.createElement('figure'); f.className = 'world'; f.dataset.i = i;
+    f.innerHTML = `<div class="orb"><img src="../../media/g18/w-${d.k}.webp" alt="${d.alt}" width="1400" height="1400" ${i ? 'loading="lazy"' : ''} draggable="false"></div>` +
+      d.spots.map(s => `<button class="spot" type="button" style="left:${s[0]}%;top:${s[1]}%" aria-label="${s[2]}"><span>${s[2]}</span></button>`).join('');
+    box.appendChild(f); return f;
+  });
+  const imgs = els.map(e => e.querySelector('img'));
+  const pick = document.getElementById('pick');
+  const btns = D.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', d.name); b.innerHTML = `<img src="../../media/g18/w-${d.k}-s.webp" alt="" width="160" height="160">`; b.onclick = () => { touch(); go(i); }; pick.appendChild(b); return b; });
+  const swap = document.getElementById('swap'), pname = document.getElementById('pname'), pline = document.getElementById('pline');
+
+  let pos = 0, vel = 0, target = 0, drag = null, px = 0, py = 0, tx = 0, ty = 0, geo = null, lastBg = '', raf = 0, last = 0, touched = false, shown = -1;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function touch() { if (!touched) { touched = true; cue.classList.add('off'); } }
+  function go(i) { target = clamp(i, 0, n - 1); kick(); }
+  function measure() {
+    const r = box.getBoundingClientRect(), m = innerWidth <= 860;
+    geo = { S: m ? Math.min(r.width * 1.04, r.height) : Math.min(r.height * .9, r.width * .6), cx: m ? r.width * .5 : r.width * .655, cy: m ? r.height * .5 : r.height * .5 + 12 };
+    geo.step = geo.S * (m ? .74 : .66);
+    els.forEach(e => { e.style.width = e.style.height = geo.S + 'px'; e.style.left = (geo.cx - geo.S / 2) + 'px'; e.style.top = (geo.cy - geo.S / 2) + 'px'; });
+    render();
+  }
+  function label(i) {
+    if (i === shown) return; shown = i;
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    document.querySelectorAll('.spot.open').forEach(s => s.classList.remove('open'));
+    const set = () => { pname.textContent = D[i].name; pline.textContent = D[i].line; swap.classList.remove('out'); };
+    if (calm || !pname.textContent) set(); else { swap.classList.add('out'); setTimeout(set, 190); }
+  }
+  function render() {
+    const i0 = clamp(Math.floor(pos), 0, n - 1), i1 = Math.min(n - 1, i0 + 1), f = clamp(pos - i0, 0, 1), a = D[i0].rgb, b = D[i1].rgb;
+    const g = clamp((f - .22) / .56, 0, 1), m = g * g * (3 - 2 * g);   // hold each world's colour near its own end of the drag
+    const bg = m <= 0 ? D[i0].c : m >= 1 ? D[i1].c : `color-mix(in oklch, ${D[i0].c} ${((1 - m) * 100).toFixed(1)}%, ${D[i1].c})`;
+    if (bg !== lastBg) root.style.setProperty('--bg', lastBg = bg);
+    els.forEach((e, i) => {
+      const d = i - pos, ad = Math.abs(d);
+      if (ad > 2.3) { e.style.visibility = 'hidden'; return; }
+      e.style.visibility = '';
+      const s = 1 - .44 * Math.min(1, ad) - .1 * Math.max(0, ad - 1), k = Math.max(0, 1 - ad);
+      const o = d < 0 ? Math.max(0, 1 + d * 1.5) : Math.max(0, 1 - Math.max(0, ad - 1) * 1.1);
+      e.style.transform = `translate3d(${d * geo.step + px * 12 * k}px,${Math.pow(ad, 1.5) * geo.S * .09 + py * 9 * k}px,0) rotate(${d * 5}deg) scale(${s})`;
+      e.style.opacity = o; e.style.zIndex = ad < .5 ? 2 : 1;
+      e.classList.toggle('on', ad < .2);
+      imgs[i].style.transform = `translate3d(${-px * 16 * k}px,${-py * 12 * k}px,0)`;
+    });
+    label(clamp(Math.round(pos), 0, n - 1));
+  }
+  function frame(t) {
+    const dt = Math.min(.034, (t - last) / 1000 || .016); last = t;
+    if (!drag) {
+      if (calm) { pos = target; vel = 0; }
+      else { const acc = -95 * (pos - target) - 17 * vel; vel += acc * dt; pos += vel * dt; }
+    }
+    const e = 1 - Math.pow(.0009, dt); px += (tx - px) * e; py += (ty - py) * e;
+    render();
+    const still = !drag && Math.abs(pos - target) < .0006 && Math.abs(vel) < .002 && Math.abs(tx - px) + Math.abs(ty - py) < .002;
+    if (still) { pos = target; vel = 0; render(); raf = 0; } else raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  box.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.spot')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, on: false, lx: e.clientX, lt: e.timeStamp, v: 0, el: e.target.closest('.world') };
+  });
+  box.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && !calm) { const r = box.getBoundingClientRect(); tx = clamp((e.clientX - r.left - geo.cx) / (geo.S * .6), -1, 1); ty = clamp((e.clientY - r.top - geo.cy) / (geo.S * .6), -1, 1); kick(); }
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; drag.on = true; box.setPointerCapture(e.pointerId); box.classList.add('grab'); touch(); }
+    let p = drag.p - dx / geo.step;
+    if (p < 0) p *= .35; else if (p > n - 1) p = n - 1 + (p - (n - 1)) * .35;
+    const dtm = Math.max(1, e.timeStamp - drag.lt); drag.v = drag.v * .6 + (-(e.clientX - drag.lx) / geo.step / dtm * 1000) * .4; drag.lx = e.clientX; drag.lt = e.timeStamp;
+    pos = p; kick();
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; box.classList.remove('grab');
+    if (d.on) { vel = calm ? 0 : clamp(d.v, -9, 9); target = clamp(Math.round(pos + vel * .2), 0, n - 1); }
+    else if (d.el && e.type === 'pointerup') { const i = +d.el.dataset.i; if (i !== Math.round(pos)) { touch(); target = i; } }
+    kick();
+  };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  box.addEventListener('pointerleave', () => { tx = ty = 0; kick(); });
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); touch(); go(Math.round(target) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  box.addEventListener('click', e => { const s = e.target.closest('.spot'); document.querySelectorAll('.spot.open').forEach(o => o !== s && o.classList.remove('open')); if (s) s.classList.toggle('open'); });
+  addEventListener('resize', measure);
+  measure();
+  // one small nudge so the next world visibly moves: it shows the row can be dragged
+  if (!calm) setTimeout(() => { if (touched) return; target = .2; kick(); setTimeout(() => { if (!touched) { target = 0; kick(); } }, 520); }, 1300);
+  window.__worlds = { go, get pos() { return pos; }, get target() { return target; }, get bg() { return root.style.getPropertyValue('--bg'); } };
+})();
+</script>
+</body>
+</html>

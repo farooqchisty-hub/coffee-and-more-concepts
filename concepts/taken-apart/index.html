@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More - Taken Apart</title>
+<meta name="description" content="Concept: pull a Coffee & More drink apart and see every layer that goes into it.">
+<link rel="preload" as="image" href="../../media/g18/a-hotchoc.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="../../media/g18/x-hotchoc.jpg">
+<link rel="stylesheet" href="../feel.css">
+<style>
+@font-face{font-family:"Space Grotesk";src:url(../../fonts/space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{--bg:#121318;--ink:#f4f2ea;--on-ink:#0b0c10;--accent:#d7ff3f;--focus:#d7ff3f;--tile:#17181e;--display:Syne,"Space Grotesk",sans-serif;--body:"Space Grotesk",system-ui,sans-serif;--hw:800;--tw:400;--bw:700;--dtrack:-.03em}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#0b0c10}
+.cue{background:var(--accent);color:#0b0c10}
+.house.late{background:var(--accent);color:#0b0c10}
+.stage{background:radial-gradient(60% 62% at 61% 46%,#2a2725 0,#1a1a1f 46%,#121318 82%)}
+h1{font-size:clamp(38px,5.3vw,84px);line-height:.98}
+.ghost{position:absolute;left:38vw;right:0;top:50%;translate:0 -50%;text-align:center;font-family:var(--display);font-weight:800;font-size:9.2vw;line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #30313a;white-space:pre-line;pointer-events:none;user-select:none;transition:opacity .3s ease-out}
+.ghost.out{opacity:0}
+.zone{position:absolute;top:0;bottom:0;left:38vw;right:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.zone.grab{cursor:grabbing}
+/* the rig has no transform or opacity of its own, so its parts blend straight onto the stage light */
+.rig{position:absolute;left:23vw;top:calc(var(--sh)*.045);height:calc(var(--sh)*.93);aspect-ratio:1100/1971;margin-left:calc(var(--sh)*.93*1100/1971/-2);pointer-events:none}
+.whole,.band{position:absolute;left:0;width:100%;mix-blend-mode:lighten;will-change:transform,opacity}
+.whole{top:0;height:100%;max-width:none}
+.band{background-repeat:no-repeat}
+.tag{position:absolute;left:73%;display:flex;align-items:center;gap:12px;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.tag i{width:52px;height:2px;background:var(--accent);flex:none}
+.tag b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(15px,1.25vw,19px);line-height:1.15}
+.tag span{display:block;font-family:"Geist Mono",monospace;font-size:12.5px;opacity:.72;margin-top:3px}
+.pick button{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #f4f2ea55;font-size:14.5px;font-weight:600;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),background .2s ease,color .2s ease}
+.pick button:hover{transform:translateY(-2px)}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.pick .tog{border-color:var(--accent);color:var(--accent)}
+@media (min-width:861px){.cue{left:61vw;bottom:calc(var(--sh)*.03);translate:-50% 0}}
+.cue i{animation-name:nudgey}
+@keyframes nudgey{0%,100%{transform:translate(0,-4px)}50%{transform:translate(0,5px)}}
+@media (max-width:860px){
+ .stage{min-height:0;background:radial-gradient(90% 40% at 42% 58%,#2a2725 0,#1a1a1f 50%,#121318 90%)}
+ .zone{position:relative;left:auto;height:138vw;margin-top:10px}
+ .rig{left:38vw;top:3vw;height:132vw;margin-left:calc(132vw*1100/1971/-2)}
+ .ghost{display:none}.tag span{display:none}.tag i{width:22px}.tag{gap:8px}.tag b{font-size:13.5px}
+ h1{font-size:clamp(38px,12vw,56px)}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="../../media/g18/seal.webp" alt="" width="44" height="44"><span>Coffee &amp; More</span></a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#houses">Houses</a></li></ul>
+</header>
+
+<main class="stage" id="top">
+  <div class="ghost" id="ghost" aria-hidden="true"></div>
+  <div class="copy">
+    <h1><span class="thin">Take one</span> apart.</h1>
+    <p class="sub">Nothing hidden in the cup. Pull a drink open and see every layer that goes in.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#houses">Find a house</a></div>
+  </div>
+
+  <div class="zone" id="zone"><div class="rig" id="rig"></div></div>
+  <div class="cue off" id="cue"><i></i><span id="cuet">Drag up to close it</span></div>
+
+  <div class="plate">
+    <small>You are looking at</small>
+    <div class="swap" id="swap"><strong id="pname"></strong><p id="pline" aria-live="polite"></p></div>
+    <div class="pick" id="pick"></div>
+  </div>
+</main>
+
+<section class="sec" id="menu">
+  <h2>The rest comes in one piece.</h2>
+  <p class="also"><b>Fifteen milkshakes</b>, <b>four hot chocolates</b>, coolers and boba. Then waffles, momos, pasta and burgers, none of which we recommend taking apart.</p>
+</section>
+
+<section class="sec" id="houses">
+  <h2>Two houses in Hyderabad.</h2>
+  <div class="houses">
+    <div class="house late">
+      <h3>Banjara Hills</h3>
+      <div class="hrs">7 am to 3 am</div>
+      <p>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</p>
+      <a href="tel:+917032516999">+91 70325 16999</a>
+    </div>
+    <div class="house">
+      <h3>Hitech City</h3>
+      <div class="hrs">10:30 am to 11 pm</div>
+      <p>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</p>
+      <a href="tel:+917995559764">+91 79955 59764</a>
+    </div>
+  </div>
+</section>
+<footer>Concept preview for Coffee &amp; More. Pictures are generated for this preview, and the layers shown are an illustration, not the shop's recipe card.</footer>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // y: where each floating part sits in the taken-apart picture (fractions of its height). w: the finished drink's centre and size match.
+  const D = [
+    { k: 'hotchoc', name: 'Hot chocolate', ghost: 'HOT\nCHOCOLATE', line: 'Five parts. The chocolate comes classic, orange, Nutella or Snickers.', cy: .59, sc: .96,
+      parts: [[.04, .197, 'Chocolate shavings', 'the last touch'], [.197, .39, 'Whipped cream', 'a tall swirl of it'], [.39, .50, 'Melted chocolate', 'four kinds to pick from'], [.50, .623, 'Steamed milk', 'with fine foam'], [.623, .96, 'The brown cup', 'ours, with the gold seal']] },
+    { k: 'icedcoffee', name: 'Cold coffee', ghost: 'COLD\nCOFFEE', line: 'Five parts, and most of them are cold. Good news for Hyderabad.', cy: .566, sc: 1.06,
+      parts: [[.04, .267, 'Cold cream', 'the swirl on top'], [.267, .38, 'Double espresso', 'the reason you came'], [.38, .522, 'Ice', 'lots of it'], [.522, .643, 'Cold milk', 'and plenty'], [.643, .965, 'A tall glass', 'holds it together']] },
+    { k: 'shake', name: 'Chocolate shake', ghost: 'CHOCOLATE\nSHAKE', line: 'Five parts. One of fifteen milkshakes on the menu.', cy: .495, sc: .9,
+      parts: [[.04, .173, 'A cherry', 'not optional'], [.173, .314, 'Whipped cream', 'with chocolate drizzle'], [.314, .442, 'Chocolate ice cream', 'two scoops'], [.442, .618, 'Milk and chocolate sauce', 'blended thick'], [.618, .96, 'A footed glass', 'tall for a reason']] }
+  ];
+  const rig = document.getElementById('rig'), zone = document.getElementById('zone'), cue = document.getElementById('cue'), cuet = document.getElementById('cuet'), ghost = document.getElementById('ghost');
+  const swap = document.getElementById('swap'), pname = document.getElementById('pname'), pline = document.getElementById('pline'), pick = document.getElementById('pick');
+  const whole = new Image(); whole.className = 'whole'; whole.alt = ''; whole.draggable = false; rig.appendChild(whole);
+  const bands = [], tags = [];
+  for (let i = 0; i < 5; i++) {
+    const b = document.createElement('div'); b.className = 'band'; rig.appendChild(b); bands.push(b);
+    const t = document.createElement('div'); t.className = 'tag'; t.innerHTML = '<i></i><div><b></b><span></span></div>'; rig.appendChild(t); tags.push(t);
+  }
+  const btns = D.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = d.name; b.onclick = () => choose(i); pick.appendChild(b); return b; });
+  const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'tog'; tog.onclick = () => { touch(); setOpen(!open); }; pick.appendChild(tog);
+
+  let cur = -1, H = 0, open = false, goal = 0, drag = null, touched = false, raf = 0, last = 0, clock = 0, px = 0, tx = 0, seen = true, busy = false;
+  const e = [0, 0, 0, 0, 0], v = [0, 0, 0, 0, 0];
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  function touch() { touched = true; }
+  function say() {
+    tog.textContent = open ? 'Put it back together' : 'Take it apart';
+    cuet.textContent = coarse ? (open ? 'Tap to close it' : 'Tap to take it apart') : (open ? 'Drag up to close it' : 'Drag down to take it apart');
+  }
+  function setOpen(o) { open = o; goal = o ? 1 : 0; say(); rig.setAttribute('aria-label', D[cur].name + (o ? ', taken apart: ' + D[cur].parts.map(p => p[2]).join(', ') : ', in one piece')); kick(); }
+  function layout() {
+    H = rig.getBoundingClientRect().height; const d = D[cur];
+    d.parts.forEach((p, i) => {
+      bands[i].style.top = (p[0] * H) + 'px'; bands[i].style.height = ((p[1] - p[0]) * H + 1) + 'px';
+      bands[i].style.backgroundSize = `100% ${H}px`; bands[i].style.backgroundPosition = `0 ${-p[0] * H}px`;
+      tags[i].style.top = ((p[0] + p[1]) / 2 * H - 20) + 'px';
+    });
+    whole.style.transformOrigin = `50% ${d.cy * 100}%`;
+    render();
+  }
+  function show(i) {
+    cur = i; const d = D[i];
+    whole.src = `../../media/g18/a-${d.k}.jpg`;
+    bands.forEach((b, j) => { b.style.backgroundImage = `url(../../media/g18/x-${d.k}.jpg)`; tags[j].querySelector('b').textContent = d.parts[j][2]; tags[j].querySelector('span').textContent = d.parts[j][3]; });
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    pname.textContent = d.name; pline.textContent = d.line; ghost.textContent = d.ghost;
+    layout();
+  }
+  function choose(i) {
+    if (i === cur || busy) return; touch();
+    if (calm) { show(i); setOpen(true); for (let j = 0; j < 5; j++) e[j] = 1; render(); return; }
+    busy = true; setOpen(false); swap.classList.add('out'); ghost.classList.add('out');
+    const pre = new Image(); pre.src = `../../media/g18/x-${D[i].k}.jpg`;
+    setTimeout(() => { whole.style.transition = 'opacity .22s ease-out'; whole.style.opacity = 0; }, 420);
+    setTimeout(() => { show(i); swap.classList.remove('out'); ghost.classList.remove('out'); whole.style.transition = ''; busy = false; setOpen(true); }, 660);
+  }
+  function render() {
+    const d = D[cur]; let avg = 0;
+    for (let i = 0; i < 5; i++) {
+      const p = d.parts[i], c = (p[0] + p[1]) / 2, x = e[i]; avg += x / 5;
+      const bob = calm ? 0 : Math.sin(clock * .9 + i * 1.7) * 5 * clamp(x, 0, 1), sway = px * (i % 2 ? 9 : -9) * clamp(x, 0, 1);
+      const y = (d.cy - c) * H * (1 - x) + bob, s = 1.22 - .22 * Math.min(x, 1.04);
+      bands[i].style.transform = `translate3d(${sway}px,${y}px,0) scale(${s})`;
+      bands[i].style.opacity = ss(.06, .42, x);
+      const o = ss(.72, .97, x); tags[i].style.opacity = o; tags[i].style.transform = `translate3d(${sway + (1 - o) * -14}px,${y}px,0)`;
+    }
+    if (!busy || whole.style.transition === '') whole.style.opacity = 1 - ss(.04, .34, avg);
+    whole.style.transform = `scale(${d.sc * (1 + .05 * clamp(avg, 0, 1))})`;
+  }
+  function frame(t) {
+    const dt = Math.min(.034, (t - last) / 1000 || .016); last = t; clock += dt;
+    let moving = false; const g = drag && drag.on ? drag.t : goal;
+    for (let i = 0; i < 5; i++) {
+      if (calm) { e[i] = g; v[i] = 0; continue; }
+      const k = (drag && drag.on ? 420 : 150) - i * 13, zeta = drag && drag.on ? 1 : .62, c = 2 * zeta * Math.sqrt(k);
+      v[i] += (-k * (e[i] - g) - c * v[i]) * dt; e[i] += v[i] * dt;
+      if (Math.abs(e[i] - g) > .0008 || Math.abs(v[i]) > .004) moving = true;
+    }
+    px += (tx - px) * (1 - Math.pow(.001, dt)); if (Math.abs(tx - px) > .002) moving = true;
+    render();
+    // keep the idle float going only while it is open and on screen
+    if (moving || (drag && drag.on) || (!calm && open && seen)) raf = requestAnimationFrame(frame); else raf = 0;
+  }
+  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  zone.addEventListener('pointerdown', ev => { if (ev.button || busy) return; drag = { id: ev.pointerId, y: ev.clientY, x: ev.clientX, t0: open ? 1 : 0, t: open ? 1 : 0, on: false, touch: ev.pointerType !== 'mouse', ly: ev.clientY, lt: ev.timeStamp, vy: 0 }; });
+  zone.addEventListener('pointermove', ev => {
+    if (ev.pointerType === 'mouse' && !calm) { const r = rig.getBoundingClientRect(); tx = clamp((ev.clientX - r.left - r.width / 2) / 320, -1, 1); if (open) kick(); }
+    if (!drag || ev.pointerId !== drag.id || drag.touch) return;
+    const dy = ev.clientY - drag.y;
+    if (!drag.on) { if (Math.abs(dy) < 6) return; drag.on = true; zone.setPointerCapture(ev.pointerId); zone.classList.add('grab'); touch(); cue.classList.add('off'); }
+    let t = drag.t0 + dy / (H * .36);
+    if (t < 0) t *= .25; else if (t > 1) t = 1 + (t - 1) * .25;   // rubber band past either end
+    const dtm = Math.max(1, ev.timeStamp - drag.lt); drag.vy = drag.vy * .6 + ((ev.clientY - drag.ly) / dtm * 1000 / (H * .36)) * .4; drag.ly = ev.clientY; drag.lt = ev.timeStamp;
+    drag.t = t; kick();
+  });
+  const end = ev => {
+    if (!drag || ev.pointerId !== drag.id) return; const d = drag; drag = null; zone.classList.remove('grab');
+    if (d.on) setOpen(d.t + d.vy * .18 > .5);
+    else if (ev.type === 'pointerup' && Math.abs(ev.clientY - d.y) < 10 && Math.abs(ev.clientX - d.x) < 10) { touch(); cue.classList.add('off'); setOpen(!open); }
+  };
+  zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+  zone.addEventListener('pointerleave', () => { tx = 0; });
+  addEventListener('resize', layout);
+  new IntersectionObserver(en => { seen = en[0].isIntersecting; if (seen) kick(); }).observe(rig);
+  rig.setAttribute('role', 'img');
+  show(0); say();
+  if (calm) { for (let i = 0; i < 5; i++) e[i] = 1; setOpen(true); render(); cue.classList.remove('off'); }
+  else setTimeout(() => { setOpen(true); setTimeout(() => { if (!touched) cue.classList.remove('off'); }, 900); }, 650);   // opens itself once: the first demonstration
+  window.__apart = { setOpen, choose, get open() { return open; }, get e() { return e.map(x => +x.toFixed(3)); }, get cur() { return cur; }, get busy() { return busy; } };
+})();
+</script>
+</body>
+</html>
