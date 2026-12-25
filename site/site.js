@@ -1,161 +1,165 @@
 /* Coffee & More, the full site. No libraries. No scroll listeners: sections report themselves with IntersectionObserver,
-   and every animation loop stops when it has settled or its section is off screen. */
+   one shared frame loop plays the scroll-driven parts (and only runs while one of them is on screen),
+   and every other animation loop stops when it has settled or its section is off screen. */
 (() => {
   'use strict';
-  const root = document.documentElement, $ = id => document.getElementById(id), M = '../media/';
+  const $ = id => document.getElementById(id), M = '../media/';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 860px)'), coarse = matchMedia('(pointer: coarse)').matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const hooks = {}, api = {};
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const hooks = {}, liveFns = {}, nearFns = {}, api = {};
 
-  /* ---------- the page colour follows the section in the middle of the screen ---------- */
-  const theme = {
-    top: ['#ffc57c', '#2b160d'], hello: ['#ffce88', '#2b160d'], menu: ['#17695b', '#fff4e2'], inside: ['#2f1a11', '#fff1d8'],
-    pour: ['#fde3b8', '#2b160d'], night: ['#080d0e', '#fff1d8'], find: ['#3a2217', '#ffe7c0'], bye: ['#0c0b07', '#fff1d8']
-  };
-  let active = 'top', easeT = 0;
-  function paint(animate) {
-    const t = theme[active];
-    clearTimeout(easeT);
-    if (animate && !calm) { root.classList.add('ease'); easeT = setTimeout(() => root.classList.remove('ease'), 950); } else root.classList.remove('ease');
-    root.style.setProperty('--page', t[0]); root.style.setProperty('--pink', t[1]);
+  /* ---------- the stage: one backdrop behind everything, dissolving from scene to scene ---------- */
+  const secs = [...document.querySelectorAll('[data-stage]')], layers = {};
+  document.querySelectorAll('.st').forEach(l => { layers[l.dataset.st] = l; });
+  const links = [...document.querySelectorAll('.nav li a')], clock = $('clock'), video = $('st-video');
+  let active = '', stageNow = '', zTop = 1, offT = 0, clockT = 0;
+  function loadLayer(name) { const l = layers[name]; if (l && l.dataset.bg) { l.style.backgroundImage = `url(${l.dataset.bg})`; delete l.dataset.bg; } }
+  function reel() {   // the street clip only runs while the night is on stage
+    if (!video) return;
+    if (stageNow === 'night' && !calm && video.getAttribute('src')) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } else video.pause();
   }
-  function setRoom(id, bg, animate) { theme[id][0] = bg; if (active === id) paint(animate); }
-  const links = [...document.querySelectorAll('.nav li a')];
-  const mid = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting || !theme[e.target.id] || active === e.target.id) return;
-    active = e.target.id; paint(true);
+  function setStage(name) {
+    if (name === stageNow || !layers[name]) return;
+    stageNow = name; loadLayer(name);
+    const l = layers[name]; l.style.zIndex = ++zTop; l.classList.add('on');   // the new scene fades in on top; the old one stays lit underneath until it is covered
+    clearTimeout(offT); offT = setTimeout(() => { for (const k in layers) if (k !== stageNow) layers[k].classList.remove('on'); }, calm ? 0 : 1450);
+    reel();
+  }
+  function setClock(t) {
+    if (!clock || !t || clock.textContent === t) return;
+    clearTimeout(clockT);
+    if (calm) { clock.textContent = t; return; }
+    clock.classList.add('out'); clockT = setTimeout(() => { clock.textContent = t; clock.classList.remove('out'); }, 240);
+  }
+  function setLive(el) {
+    if (active === el.id) return;
+    const was = active; active = el.id;
+    secs.forEach(s => s.classList.toggle('live', s === el));
+    setStage(el.dataset.stage); setClock(el.dataset.hour);
     links.forEach(a => a.getAttribute('href') === '#' + active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  }), { rootMargin: '-50% 0px -50% 0px' });
+    if (liveFns[was]) liveFns[was](false); if (liveFns[active]) liveFns[active](true);
+  }
+  const line = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setLive(e.target); }), { rootMargin: '-50% 0px -50% 0px' });
   const seen = new IntersectionObserver(es => es.forEach(e => {
     e.target.classList.toggle('away', !e.isIntersecting);
     const f = hooks[e.target.id]; if (f) f(e.isIntersecting);
-  }), { threshold: .15 });
+  }), { threshold: .12 });
   // a section gets ready (loads its pictures) one screen before it arrives
-  const nearFns = {};
-  const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); const f = nearFns[e.target.id]; if (f) f(); }), { rootMargin: '100% 0px 100% 0px' });
+  const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); loadLayer(e.target.dataset.stage); const f = nearFns[e.target.id]; if (f) f(); }), { rootMargin: '100% 0px 100% 0px' });
+  if (video) {
+    video.addEventListener('playing', () => video.classList.add('playing'));
+    addEventListener('load', () => { if (calm) return; video.src = video.dataset.src; reel(); });
+  }
 
-  /* ---------- 1. worlds ---------- */
+  /* ---------- scroll-played motion: one frame loop, alive only while a scrubbed section is on screen ---------- */
+  const scrubs = new Map(), onScreen = new Set();
+  let ticking = 0, lastY = -1, lastH = 0;
+  function tick() {
+    const y = scrollY, h = innerHeight;
+    if (y !== lastY || h !== lastH) { lastY = y; lastH = h; onScreen.forEach(el => scrubs.get(el)(el.getBoundingClientRect(), h)); }
+    ticking = onScreen.size ? requestAnimationFrame(tick) : 0;
+  }
+  const scrubIO = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target));
+    lastY = -1;   // whatever just came on screen gets one update even if the page is not moving
+    if (onScreen.size && !ticking) ticking = requestAnimationFrame(tick);
+  });
+  const scrub = (el, fn) => { if (calm || !el) return; scrubs.set(el, fn); scrubIO.observe(el); };
+
+  /* ---------- 1. the hook: the headline lifts away and the camera leans in as you leave ---------- */
+  (function hero() {
+    const sec = $('top'), box = sec.querySelector('.hero-in'), kb = layers.night.querySelector('.kb');
+    scrub(sec, (r, h) => {
+      const p = clamp(-r.top / h, 0, 1);
+      box.style.transform = `translate3d(0,${(-p * 110).toFixed(1)}px,0)`; box.style.opacity = (1 - clamp(p * 1.7, 0, 1)).toFixed(3);
+      kb.style.transform = `scale(${(1.03 + p * .07).toFixed(4)})`;
+    });
+  })();
+
+  /* ---------- 2. the story: the sentence lights up word by word, the pictures drift at their own speeds ---------- */
+  (function story() {
+    const sec = $('hello'), say = $('say'), pics = sec.querySelector('.story-pics'), ws = [];
+    (function wrap(node) {   // every word gets its own span; bold words keep their weight
+      [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.append(' '); return; } const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; ws.push(sp); f.append(sp); });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) wrap(c);
+      });
+    })(say);
+    let lit = -1, lastP = '';
+    function light(n) { if (n === lit) return; lit = n; ws.forEach((w, i) => w.classList.toggle('lit', i < n)); }
+    if (calm) { light(ws.length); return; }
+    scrub(sec, (r, h) => {
+      const s = say.getBoundingClientRect(), p = (h * .84 - s.top) / (h * .42 + s.height);
+      light(Math.round(clamp(p, 0, 1) * (ws.length + 1)));
+      const q = pics.getBoundingClientRect(), v = clamp((q.top + q.height / 2 - h / 2) / h, -1, 1).toFixed(3);
+      if (v !== lastP) pics.style.setProperty('--p', lastP = v);
+    });
+    api.story = { get lit() { return lit; }, get words() { return ws.length; } };
+  })();
+
+  /* ---------- 5. worlds: five photographs take turns on the stage, by themselves ---------- */
   (function worlds() {
     const D = [
-      { src: 'site/w-home', name: 'Home', line: 'Your usual, in the brown cup. Two houses in Hyderabad, lights on till 3 am.', c: '#ffc57c', alt: 'A Coffee & More takeaway cup standing on a tiny evening street with an auto-rickshaw, scooters and fairy lights',
-        spots: [[27, 69, 'The auto will wait. Finish your coffee.'], [73, 41, 'These lights stay on till 3 am.']] },
-      { src: 'g18/w-hotchoc', name: 'Cocoa Alps', line: 'Hot chocolate, four ways: classic, orange, Nutella or Snickers. Yes, Snickers.', c: '#f5b1be', alt: 'A hot chocolate in the brown Coffee & More cup, standing in a tiny snowy village with a cable car',
-        spots: [[30, 44, 'The cable car stops at the cream.'], [63, 67, 'That ski run is solid chocolate.']] },
-      { src: 'g18/w-cappuccino', name: 'Foam Hills', line: 'Cappuccino. The foam is the best part and you know it.', c: '#bde1c5', alt: 'A cappuccino in the brown Coffee & More cup, standing on a tiny green coffee farm',
-        spots: [[27, 66, 'Coffee bushes, cherries and all.'], [73, 33, 'Foam clouds. No rain forecast.']] },
-      { src: 'g18/w-lagoon', name: 'Lagoon Bay', line: 'Blue lagoon cooler. For when Hyderabad turns the heat up.', c: '#fbcd5e', alt: 'A blue lagoon cooler in a tall glass, standing on a tiny tropical island',
-        spots: [[31, 64, 'Smooth sailing, zero waves.'], [41, 27, 'Lemon, mint and a lot of ice.']] },
-      { src: 'g18/w-shake', name: 'Shake Fair', line: 'Chocolate shake. One of fifteen on the menu, so pace yourself.', c: '#a8d3fd', alt: 'A chocolate milkshake with a cherry on top, standing in a tiny fairground',
-        spots: [[35, 55, 'The big wheel is made of wafers.'], [50, 22, 'The cherry is not optional.']] },
-      { src: 'g18/w-espresso', name: 'Mount Crema', line: 'Double espresso. For the 2 am deadline crowd.', c: '#ff8647', alt: 'A double espresso in a glass, sitting in the crater of a tiny volcano made of coffee beans',
-        spots: [[49, 56, 'Crema on top, lava underneath.'], [31, 50, 'Up all night, like us.']] }
+      { k: 'home', name: 'Home', line: 'Your usual, in the brown cup. Two houses in Hyderabad, lights on till 3 am.' },
+      { k: 'hotchoc', name: 'Cocoa Alps', line: 'Hot chocolate, four ways: classic, orange, Nutella or Snickers. Yes, Snickers.' },
+      { k: 'cappuccino', name: 'Foam Hills', line: 'Cappuccino. The foam is the best part and you know it.' },
+      { k: 'shake', name: 'Shake Fair', line: 'Chocolate shake. One of fifteen on the menu, so pace yourself.' },
+      { k: 'espresso', name: 'Mount Crema', line: 'Double espresso. For the 2 am deadline crowd.' }
     ];
-    const n = D.length, room = $('top'), box = $('w-box'), cue = $('w-cue'), pick = $('w-pick'), swap = $('w-swap'), pname = $('w-name'), pline = $('w-line');
-    const els = D.map((d, i) => {
-      const f = document.createElement('figure'); f.className = 'world'; f.dataset.i = i;
-      f.innerHTML = `<div class="orb"><img src="${M}${d.src}.webp" alt="${d.alt}" width="1400" height="1400" ${i > 1 ? 'loading="lazy"' : ''} draggable="false"></div>` +
-        d.spots.map(s => `<button class="spot" type="button" style="left:${s[0]}%;top:${s[1]}%" aria-label="${s[2]}"><span>${s[2]}</span></button>`).join('');
-      box.appendChild(f); return f;
-    });
-    const imgs = els.map(e => e.querySelector('img'));
-    const btns = D.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dot'; b.setAttribute('aria-label', d.name); b.innerHTML = `<img src="${M}${d.src}-s.webp" alt="" width="160" height="160">`; b.onclick = () => { touch(); go(i); }; pick.appendChild(b); return b; });
-    let pos = 0, vel = 0, target = 0, drag = null, px = 0, py = 0, tx = 0, ty = 0, geo = null, lastBg = '', raf = 0, last = 0, touched = false, shown = -1;
-    function touch() { if (!touched) { touched = true; cue.classList.add('off'); } }
-    function go(i) { target = clamp(i, 0, n - 1); kick(); }
-    function measure() {
-      const r = box.getBoundingClientRect(), m = small.matches;
-      geo = { S: m ? Math.min(r.width * 1.04, r.height) : Math.min(r.height * .9, r.width * .6), cx: m ? r.width * .5 : r.width * .655, cy: m ? r.height * .5 : r.height * .5 + 14 };
-      geo.step = geo.S * (m ? .74 : .66);
-      els.forEach(e => { e.style.width = e.style.height = geo.S + 'px'; e.style.left = (geo.cx - geo.S / 2) + 'px'; e.style.top = (geo.cy - geo.S / 2) + 'px'; });
-      render();
+    const n = D.length, DUR = 5600, sec = $('worlds'), layer = layers.world, pick = $('w-pick'), swap = $('w-swap'), pname = $('w-name'), pline = $('w-line');
+    const imgs = [];
+    const btns = D.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', d.name); b.innerHTML = '<i></i>'; b.onclick = () => show(i); pick.appendChild(b); return b; });
+    let cur = -1, zi = 1, timer = 0, offT2 = 0, on = false, down = null;
+    const load = i => { if (imgs[i]) return; const im = imgs[i] = new Image(); im.alt = ''; im.decoding = 'async'; im.src = `${M}site/wp-${D[i].k}.webp`; layer.appendChild(im); };
+    function run() {   // the bar under the current world fills, then the next one comes
+      clearTimeout(timer); btns.forEach((b, j) => { b.classList.remove('run'); b.classList.toggle('done', j < cur); b.setAttribute('aria-pressed', j === cur); });
+      if (!on || calm) { btns[cur].classList.add('done'); return; }
+      void btns[cur].offsetWidth; btns[cur].classList.add('run');
+      timer = setTimeout(() => show((cur + 1) % n), DUR);
     }
-    function label(i) {
-      if (i === shown) return; shown = i;
-      btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-      box.querySelectorAll('.spot.open').forEach(s => s.classList.remove('open'));
-      const set = () => { pname.textContent = D[i].name; pline.textContent = D[i].line; swap.classList.remove('out'); };
-      if (calm || !pname.textContent) set(); else { swap.classList.add('out'); setTimeout(set, 190); }
-    }
-    function render() {
-      const i0 = clamp(Math.floor(pos), 0, n - 1), i1 = Math.min(n - 1, i0 + 1), f = clamp(pos - i0, 0, 1);
-      const g = clamp((f - .22) / .56, 0, 1), m = g * g * (3 - 2 * g);   // hold each world's colour near its own end of the drag
-      const bg = m <= 0 ? D[i0].c : m >= 1 ? D[i1].c : `color-mix(in oklch, ${D[i0].c} ${((1 - m) * 100).toFixed(1)}%, ${D[i1].c})`;
-      if (bg !== lastBg) { room.style.setProperty('--world', lastBg = bg); setRoom('top', bg, false); }
-      els.forEach((e, i) => {
-        const d = i - pos, ad = Math.abs(d);
-        if (ad > 2.3) { e.style.visibility = 'hidden'; return; }
-        e.style.visibility = '';
-        const s = 1 - .44 * Math.min(1, ad) - .1 * Math.max(0, ad - 1), k = Math.max(0, 1 - ad);
-        const o = d < 0 ? Math.max(0, 1 + d * 1.5) : Math.max(0, 1 - Math.max(0, ad - 1) * 1.1);
-        e.style.transform = `translate3d(${d * geo.step + px * 12 * k}px,${Math.pow(ad, 1.5) * geo.S * .09 + py * 9 * k}px,0) rotate(${d * 5}deg) scale(${s})`;
-        e.style.opacity = o; e.style.zIndex = ad < .5 ? 2 : 1;
-        e.classList.toggle('on', ad < .2);
-        imgs[i].style.transform = `translate3d(${-px * 16 * k}px,${-py * 12 * k}px,0)`;
-      });
-      label(clamp(Math.round(pos), 0, n - 1));
-    }
-    function frame(t) {
-      const dt = Math.min(.034, (t - last) / 1000 || .016); last = t;
-      if (!drag) {
-        if (calm) { pos = target; vel = 0; }
-        else { const acc = -95 * (pos - target) - 17 * vel; vel += acc * dt; pos += vel * dt; }
+    function show(i) {
+      i = (i + n) % n; load(i); load((i + 1) % n);
+      if (i !== cur) {
+        cur = i; const im = imgs[i]; im.style.zIndex = ++zi; im.classList.add('on');
+        clearTimeout(offT2); offT2 = setTimeout(() => imgs.forEach((o, j) => o && j !== cur && o.classList.remove('on')), calm ? 0 : 1300);
+        const set = () => { pname.textContent = D[i].name; pline.textContent = D[i].line; swap.classList.remove('out'); };
+        if (calm || !pname.textContent) set(); else { swap.classList.add('out'); setTimeout(set, 200); }
       }
-      const e = 1 - Math.pow(.0009, dt); px += (tx - px) * e; py += (ty - py) * e;
-      render();
-      const still = !drag && Math.abs(pos - target) < .0006 && Math.abs(vel) < .002 && Math.abs(tx - px) + Math.abs(ty - py) < .002;
-      if (still) { pos = target; vel = 0; render(); raf = 0; } else raf = requestAnimationFrame(frame);
+      run();
     }
-    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    box.addEventListener('pointerdown', e => {
-      if (e.button || e.target.closest('.spot')) return;
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, on: false, lx: e.clientX, lt: e.timeStamp, v: 0, el: e.target.closest('.world') };
-    });
-    box.addEventListener('pointermove', e => {
-      if (e.pointerType === 'mouse' && !calm) { const r = box.getBoundingClientRect(); tx = clamp((e.clientX - r.left - geo.cx) / (geo.S * .6), -1, 1); ty = clamp((e.clientY - r.top - geo.cy) / (geo.S * .6), -1, 1); kick(); }
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; drag.on = true; box.setPointerCapture(e.pointerId); box.classList.add('grab'); touch(); }
-      let p = drag.p - dx / geo.step;
-      if (p < 0) p *= .35; else if (p > n - 1) p = n - 1 + (p - (n - 1)) * .35;
-      const dtm = Math.max(1, e.timeStamp - drag.lt); drag.v = drag.v * .6 + (-(e.clientX - drag.lx) / geo.step / dtm * 1000) * .4; drag.lx = e.clientX; drag.lt = e.timeStamp;
-      pos = p; kick();
-    });
-    const end = e => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const d = drag; drag = null; box.classList.remove('grab');
-      if (d.on) { vel = calm ? 0 : clamp(d.v, -9, 9); target = clamp(Math.round(pos + vel * .2), 0, n - 1); }
-      else if (d.el && e.type === 'pointerup') { const i = +d.el.dataset.i; if (i !== Math.round(pos)) { touch(); target = i; } }
-      kick();
-    };
-    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-    box.addEventListener('pointerleave', () => { tx = ty = 0; kick(); });
-    box.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); touch(); go(Math.round(target) + (e.key === 'ArrowRight' ? 1 : -1)); } });
-    box.addEventListener('click', e => { const s = e.target.closest('.spot'); box.querySelectorAll('.spot.open').forEach(o => o !== s && o.classList.remove('open')); if (s) s.classList.toggle('open'); });
-    addEventListener('resize', measure);
-    measure();
-    // one small nudge so the next world visibly moves: it shows the row can be dragged
-    if (!calm) setTimeout(() => { if (touched) return; target = .2; kick(); setTimeout(() => { if (!touched) { target = 0; kick(); } }, 520); }, 1300);
-    api.worlds = { go, get pos() { return pos; }, get target() { return target; }, get bg() { return lastBg; } };
+    pick.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const j = (cur + (e.key === 'ArrowRight' ? 1 : -1) + n) % n; show(j); btns[j].focus(); } });
+    // a sideways swipe or drag also changes the world
+    sec.addEventListener('pointerdown', e => { if (!e.button) down = { x: e.clientX, y: e.clientY }; });
+    sec.addEventListener('pointerup', e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) show(cur + (dx < 0 ? 1 : -1)); });
+    sec.addEventListener('pointercancel', () => { down = null; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (on) run(); });
+    nearFns.worlds = () => { load(0); load(1); if (cur < 0) show(0); };
+    liveFns.worlds = v => { on = v; if (cur < 0) show(0); else run(); };
+    api.worlds = { go: show, get cur() { return cur; }, get name() { return pname.textContent; }, get on() { return on; } };
   })();
 
   /* ---------- 3. the table ---------- */
   (function table() {
     const SETS = {
       drinks: [
-        { src: 'g18/t-cappuccino', name: 'Cappuccino', line: 'Foam first, coffee right behind it. Poured from 7 in the morning.', table: '#17695b' },
-        { src: 'g18/t-espresso', name: 'Double espresso', line: 'Small cup, long night. We pour these till 3 am.', table: '#c43a22' },
-        { src: 'g18/t-hotchoc', name: 'Hot chocolate', line: 'Comes four ways: classic, orange, Nutella or Snickers.', table: '#7b2440' },
-        { src: 'g18/t-icedcoffee', name: 'Cold coffee', line: 'Cold, creamy, and usually gone before the ice melts.', table: '#96501b' },
-        { src: 'g18/t-lagoon', name: 'Blue lagoon', line: 'Lemon, mint and way more ice than seems sensible.', table: '#1c44d8' },
-        { src: 'g18/t-shake', name: 'Chocolate shake', line: 'One of fifteen milkshakes. The cherry stays.', table: '#3f2418' }
+        { src: 'site/c-cappuccino', name: 'Cappuccino', line: 'Foam first, coffee right behind it. Poured from 7 in the morning.' },
+        { src: 'site/c-espresso', name: 'Double espresso', line: 'Small cup, long night. We pour these till 3 am.' },
+        { src: 'site/c-hotchoc', name: 'Hot chocolate', line: 'Comes four ways: classic, orange, Nutella or Snickers.' },
+        { src: 'site/c-icedcoffee', name: 'Cold coffee', line: 'Cold, creamy, and usually gone before the ice melts.' },
+        { src: 'site/c-boba', name: 'Brown sugar boba', line: 'Milk tea, brown sugar, and pearls you have to chase with the straw.' },
+        { src: 'site/c-shake', name: 'Chocolate shake', line: 'One of fifteen milkshakes. The cherry stays.' }
       ],
       food: [
-        { src: 'site/p-waffle', name: 'Waffle', line: 'Hot off the iron, ice cream already melting. Do not offer anyone "a bite".', table: '#0f5e6b' },
-        { src: 'site/p-momos', name: 'Momos', line: 'Steamed, with the red chutney. There is never an even number, sorry.', table: '#b8321f' },
-        { src: 'site/p-pasta', name: 'Pasta', line: 'Creamy, saucy, and somehow always the first plate to go.', table: '#4d6420' },
-        { src: 'site/p-burger', name: 'Burger', line: 'Crispy chicken, melted cheese, fries on the side. Needs both hands.', table: '#a35f0c' },
-        { src: 'site/p-fries', name: 'Loaded fries', line: 'Cheese on top, more cheese underneath. "For the table." Sure.', table: '#223a8f' },
-        { src: 'site/p-churros', name: 'Churros', line: 'Cinnamon sugar outside, chocolate for dipping. Double dipping allowed.', table: '#4a2416' }
+        { src: 'site/p-waffle', name: 'Waffle', line: 'Hot off the iron, ice cream already melting. Do not offer anyone "a bite".' },
+        { src: 'site/p-momos', name: 'Momos', line: 'Steamed, with the red chutney. There is never an even number, sorry.' },
+        { src: 'site/p-pasta', name: 'Pasta', line: 'Creamy, saucy, and somehow always the first plate to go.' },
+        { src: 'site/p-burger', name: 'Burger', line: 'Crispy chicken, melted cheese, fries on the side. Needs both hands.' },
+        { src: 'site/p-fries', name: 'Loaded fries', line: 'Cheese on top, more cheese underneath. "For the table." Sure.' },
+        { src: 'site/p-churros', name: 'Churros', line: 'Cinnamon sugar outside, chocolate for dipping. Double dipping allowed.' }
       ]
     };
     const HOME = [[.11, .22], [.9, .26], [.1, .78], [.9, .76], [.1, .5], [.93, .52]], MX = [.17, .83, .17, .83, .5, .5], MY = [.12, .12, .88, .88, .06, .94];
@@ -198,7 +202,6 @@
       btns.forEach((b, j) => b.setAttribute('aria-pressed', j === dk)); dock.classList.toggle('full', dk >= 0);
       const d = dk >= 0 ? D[dk] : null;
       const put = () => { if (d) { pname.textContent = d.name; pline.textContent = d.line; ringText(d.name); } else { pname.textContent = 'Nothing yet'; pline.textContent = 'Slide something over and it will introduce itself.'; ringText('Coffee'); } swap.classList.remove('out'); };
-      if (d) { room.style.setProperty('--table', d.table); setRoom('menu', d.table, true); }
       if (calm) put(); else { swap.classList.add('out'); setTimeout(put, 190); }
     }
     function setDock(i) {
@@ -290,10 +293,11 @@
     play.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' || calm) return; const r = play.getBoundingClientRect(); ltx = ev.clientX - r.left; lty = ev.clientY - r.top; kick(); });
     addEventListener('resize', () => measure(false));
     ringText('Coffee'); measure(true);
-    lx = ltx = G.dx - 180; ly = lty = G.dy - 200; light.style.transform = `translate3d(${lx}px,${ly}px,0)`;
-    nearFns.menu = dress;
-    hooks.menu = v => { vis = v; if (!v) return; if (!started) { started = true; measure(true); begin(); } else kick(); };
-    api.table = { setDock, useSet, get dk() { return dk; }, get set() { return set; }, get table() { return room.style.getPropertyValue('--table'); }, pos: i => [Math.round(B[i].x), Math.round(B[i].y), Math.round(B[i].r)], get G() { return G; }, get moving() { return !!raf; } };
+    lx = ltx = G.dx - 220; ly = lty = G.dy - 120; light.style.transform = `translate3d(${lx}px,${ly}px,0)`;
+    nearFns.menu = () => { dress(); room.classList.add('rdy'); };
+    hooks.menu = v => { vis = v; if (v) kick(); };
+    liveFns.menu = v => { if (v && !started) { started = true; vis = true; measure(true); begin(); } };   // the cups slide in when the table takes the stage
+    api.table = { setDock, useSet, get dk() { return dk; }, get set() { return set; }, pos: i => [Math.round(B[i].x), Math.round(B[i].y), Math.round(B[i].r)], get G() { return G; }, get moving() { return !!raf; } };
   })();
 
   /* ---------- 4. taken apart ---------- */
@@ -307,7 +311,7 @@
       { k: 'shake', name: 'Chocolate shake', ghost: 'CHOCOLATE\nSHAKE', line: 'Five parts. The cherry is the important one.', cy: .495, sc: .9,
         parts: [[.04, .173, 'A cherry', 'not optional'], [.173, .314, 'Whipped cream', 'with chocolate drizzle'], [.314, .442, 'Chocolate ice cream', 'two scoops'], [.442, .618, 'Milk and chocolate sauce', 'blended thick'], [.618, .96, 'A footed glass', 'tall for a reason']] }
     ];
-    const rig = $('a-rig'), zone = $('a-zone'), cue = $('a-cue'), cuet = $('a-cuet'), ghost = $('a-ghost'), swap = $('a-swap'), pname = $('a-name'), pline = $('a-line'), pick = $('a-pick');
+    const sec = $('inside'), rig = $('a-rig'), zone = $('a-zone'), ghost = $('a-ghost'), swap = $('a-swap'), pname = $('a-name'), pline = $('a-line'), pick = $('a-pick');
     const whole = new Image(); whole.className = 'whole'; whole.alt = ''; whole.draggable = false; rig.appendChild(whole);
     const bands = [], tags = [];
     for (let i = 0; i < 5; i++) {
@@ -315,16 +319,15 @@
       const t = document.createElement('div'); t.className = 'tag'; t.innerHTML = '<i></i><div><b></b><span></span></div>'; rig.appendChild(t); tags.push(t);
     }
     const btns = D.map((d, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.textContent = d.name; b.onclick = () => choose(i); pick.appendChild(b); return b; });
-    const tog = document.createElement('button'); tog.type = 'button'; tog.className = 'pill tog'; tog.onclick = () => { touch(); cue.classList.add('off'); setOpen(!open); }; pick.appendChild(tog);
-    let cur = -1, H = 0, open = false, goal = 0, drag = null, touched = false, raf = 0, last = 0, clock = 0, px = 0, tx = 0, vis = false, busy = false, ready = false, started = false;
+    let cur = -1, H = 0, open = false, goal = 0, want = calm ? 1 : 0, raf = 0, last = 0, clock = 0, px = 0, tx = 0, vis = false, busy = false, ready = false;
     const e = [0, 0, 0, 0, 0], v = [0, 0, 0, 0, 0];
     const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-    function touch() { touched = true; }
-    function say() {
-      tog.textContent = open ? 'Put it back together' : 'Take it apart';
-      cuet.textContent = coarse ? (open ? 'Tap to close it' : 'Tap to take it apart') : (open ? 'Drag up to close it' : 'Drag down to take it apart');
+    // "want" is how far open the scroll says the drink should be; while a new drink is being swapped in it closes first
+    function aim() {
+      const g = busy ? 0 : want; if (g === goal) return; goal = g;
+      const o = g > .5; if (o !== open) { open = o; rig.setAttribute('aria-label', D[cur].name + (o ? ', taken apart: ' + D[cur].parts.map(p => p[2]).join(', ') : ', in one piece')); }
+      kick();
     }
-    function setOpen(o) { open = o; goal = o ? 1 : 0; say(); rig.setAttribute('aria-label', D[cur].name + (o ? ', taken apart: ' + D[cur].parts.map(p => p[2]).join(', ') : ', in one piece')); kick(); }
     function layout() {
       if (cur < 0) return;
       H = rig.getBoundingClientRect().height; const d = D[cur];
@@ -345,12 +348,12 @@
       layout();
     }
     function choose(i) {
-      if (i === cur || busy) return; touch();
-      if (calm) { show(i); setOpen(true); for (let j = 0; j < 5; j++) e[j] = 1; render(); return; }
-      busy = true; setOpen(false); swap.classList.add('out'); ghost.classList.add('out');
+      if (i === cur || busy) return;
+      if (calm) { show(i); for (let j = 0; j < 5; j++) e[j] = 1; render(); return; }
+      busy = true; aim(); swap.classList.add('out'); ghost.classList.add('out');
       const pre = new Image(); pre.src = `${M}g18/x-${D[i].k}.jpg`;
       setTimeout(() => { whole.style.transition = 'opacity .22s ease-out'; whole.style.opacity = 0; }, 420);
-      setTimeout(() => { show(i); swap.classList.remove('out'); ghost.classList.remove('out'); whole.style.transition = ''; busy = false; setOpen(true); }, 660);
+      setTimeout(() => { show(i); swap.classList.remove('out'); ghost.classList.remove('out'); whole.style.transition = ''; busy = false; aim(); }, 660);
     }
     function render() {
       const d = D[cur]; let avg = 0;
@@ -367,50 +370,31 @@
     }
     function frame(t) {
       const dt = Math.min(.034, (t - last) / 1000 || .016); last = t; clock += dt;
-      let moving = false; const g = drag && drag.on ? drag.t : goal;
+      let moving = false; const g = goal;
       for (let i = 0; i < 5; i++) {
         if (calm) { e[i] = g; v[i] = 0; continue; }
-        const k = (drag && drag.on ? 420 : 150) - i * 13, zeta = drag && drag.on ? 1 : .62, c = 2 * zeta * Math.sqrt(k);
+        const k = 170 - i * 14, c = 2 * .7 * Math.sqrt(k);
         v[i] += (-k * (e[i] - g) - c * v[i]) * dt; e[i] += v[i] * dt;
         if (Math.abs(e[i] - g) > .0008 || Math.abs(v[i]) > .004) moving = true;
       }
       px += (tx - px) * (1 - Math.pow(.001, dt)); if (Math.abs(tx - px) > .002) moving = true;
       render();
       // keep the idle float going only while it is open and on screen
-      if (moving || (drag && drag.on) || (!calm && open && vis)) raf = requestAnimationFrame(frame); else raf = 0;
+      if (moving || (!calm && open && vis)) raf = requestAnimationFrame(frame); else raf = 0;
     }
     function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    zone.addEventListener('pointerdown', ev => { if (ev.button || busy) return; drag = { id: ev.pointerId, y: ev.clientY, x: ev.clientX, t0: open ? 1 : 0, t: open ? 1 : 0, on: false, touch: ev.pointerType !== 'mouse', ly: ev.clientY, lt: ev.timeStamp, vy: 0 }; });
-    zone.addEventListener('pointermove', ev => {
-      if (ev.pointerType === 'mouse' && !calm) { const r = rig.getBoundingClientRect(); tx = clamp((ev.clientX - r.left - r.width / 2) / 320, -1, 1); if (open) kick(); }
-      if (!drag || ev.pointerId !== drag.id || drag.touch) return;
-      const dy = ev.clientY - drag.y;
-      if (!drag.on) { if (Math.abs(dy) < 6) return; drag.on = true; zone.setPointerCapture(ev.pointerId); zone.classList.add('grab'); touch(); cue.classList.add('off'); }
-      let t = drag.t0 + dy / (H * .36);
-      if (t < 0) t *= .25; else if (t > 1) t = 1 + (t - 1) * .25;   // rubber band past either end
-      const dtm = Math.max(1, ev.timeStamp - drag.lt); drag.vy = drag.vy * .6 + ((ev.clientY - drag.ly) / dtm * 1000 / (H * .36)) * .4; drag.ly = ev.clientY; drag.lt = ev.timeStamp;
-      drag.t = t; kick();
-    });
-    const end = ev => {
-      if (!drag || ev.pointerId !== drag.id) return; const d = drag; drag = null; zone.classList.remove('grab');
-      if (d.on) setOpen(d.t + d.vy * .18 > .5);
-      else if (ev.type === 'pointerup' && Math.abs(ev.clientY - d.y) < 10 && Math.abs(ev.clientX - d.x) < 10) { touch(); cue.classList.add('off'); setOpen(!open); }
-    };
-    zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+    zone.style.pointerEvents = 'auto';
+    zone.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' || calm) return; const r = rig.getBoundingClientRect(); tx = clamp((ev.clientX - r.left - r.width / 2) / 320, -1, 1); if (open) kick(); });
     zone.addEventListener('pointerleave', () => { tx = 0; });
     addEventListener('resize', layout);
     rig.setAttribute('role', 'img');
-    show(0); say();
+    show(0);
+    if (calm) { for (let i = 0; i < 5; i++) e[i] = 1; goal = 1; open = true; render(); }
     nearFns.inside = () => { ready = true; show(cur); };
-    hooks.inside = vv => {
-      vis = vv; if (!vv) return;
-      if (!started) {   // it opens itself once, the first time you reach it
-        started = true;
-        if (calm) { for (let i = 0; i < 5; i++) e[i] = 1; setOpen(true); render(); cue.classList.remove('off'); }
-        else setTimeout(() => { if (touched) return; setOpen(true); setTimeout(() => { if (!touched) cue.classList.remove('off'); }, 900); }, 450);
-      } else kick();
-    };
-    api.apart = { setOpen, choose, get open() { return open; }, get e() { return e.map(x => +x.toFixed(3)); }, get cur() { return cur; }, get busy() { return busy; } };
+    hooks.inside = vv => { vis = vv; if (vv) kick(); };
+    // the drink comes apart as the section rises into view, and goes back together if you scroll back up
+    scrub(sec, (r, h) => { const t = small.matches ? zone.getBoundingClientRect().top : r.top; want = +smooth(.3, small.matches ? .82 : .94, (h * .86 - t) / (h * .86)).toFixed(3); aim(); });
+    api.apart = { choose, setWant: w => { want = w; aim(); }, get open() { return open; }, get want() { return want; }, get e() { return e.map(x => +x.toFixed(3)); }, get cur() { return cur; }, get busy() { return busy; } };
   })();
 
   /* ---------- 5. perfect pour ---------- */
@@ -420,7 +404,7 @@
       { name: 'Espresso', note: 'Short and fast. Let go early.', c: '#3b1c0b', f: '#c8894a', rate: .50, lag: .14, target: .34 },
       { name: 'Cappuccino', note: 'Steady pour, foam on top.', c: '#9a6a43', f: '#f4e6cf', rate: .56, lag: .22, target: .70 },
       { name: 'Hot chocolate', note: 'Thick. It keeps running after you let go.', c: '#4d2413', f: '#7a4a30', rate: .46, lag: .42, target: .80 },
-      { name: 'Blue lagoon', note: 'Thin and quick. Watch your timing.', c: '#1e9be6', f: '#8fd6ff', rate: .86, lag: .12, target: .58 },
+      { name: 'Cold coffee', note: 'Thin and quick. Watch your timing.', c: '#7a4a2b', f: '#e2c9a6', rate: .86, lag: .12, target: .58 },
       { name: 'Chocolate shake', note: 'Slowest of all, and it does not stop fast.', c: '#7b4b36', f: '#b98a70', rate: .40, lag: .62, target: .88 }
     ];
     const room = $('pour'), col = $('p-col'), fill = $('p-fill'), foam = $('p-foam'), mark = $('p-mark'), stream = $('p-stream'), mo = $('p-mo'), say = $('p-say'), hold = $('p-hold'), holdt = $('p-holdt'), spout = $('p-spout'), queue = $('p-queue'), snd = $('snd');
@@ -510,13 +494,13 @@
     $('p-again').addEventListener('click', restart);
     addEventListener('resize', measure);
     setup();
-    nearFns.pour = () => Object.values(MO).forEach(s => { const im = new Image(); im.src = s; });
+    nearFns.pour = () => { room.classList.add('rdy'); Object.values(MO).forEach(s => { const im = new Image(); im.src = s; }); };
     hooks.pour = v => {
       vis = v; if (!v) { up(); return; }
       measure();
-      if (!greeted) { greeted = true; setTimeout(() => { if (state === 'idle' && i === 0) talk('Hold the button. I\'ll watch.'); }, 500); }
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     };
+    liveFns.pour = v => { if (v && !greeted) { greeted = true; setTimeout(() => { if (state === 'idle' && i === 0) talk('Hold the button. I\'ll watch.'); }, 700); } };
     api.pour = { down, up, measure, get state() { return state; }, get lvl() { return lvl; }, get score() { return score; }, get i() { return i; }, target: () => D[i].target, get running() { return !!raf; } };
   })();
 
@@ -535,13 +519,12 @@
     const put = (el, open, yes, no) => { if (!el) return; el.hidden = false; el.classList.toggle('shut', !open); el.lastElementChild.textContent = open ? yes : no; };
     put($('s-b'), b, 'Open now, till 3 am', 'Closed right now. Back at 7 am');
     put($('s-h'), h, 'Open now, till 11 pm', 'Closed right now. Opens 10:30 am');
-    put($('now'), b, 'Open now', 'Opens 7 am');
   })();
 
   /* ---------- start watching ---------- */
-  Object.keys(theme).forEach(id => { const el = $(id); if (!el) return; mid.observe(el); seen.observe(el); near.observe(el); });
+  secs.forEach(el => { line.observe(el); seen.observe(el); near.observe(el); });
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .2 });
   document.querySelectorAll('.rv').forEach(el => rv.observe(el));
-  Object.defineProperties(api, { active: { get: () => active }, page: { get: () => root.style.getPropertyValue('--page') } });
+  Object.defineProperties(api, { active: { get: () => active }, stage: { get: () => stageNow }, ticking: { get: () => !!ticking } });
   window.__site = api;
 })();

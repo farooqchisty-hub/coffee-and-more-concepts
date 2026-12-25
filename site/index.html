@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#361e14">
 <link rel="icon" href="../media/g18/seal.webp">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/outfit.woff2" crossorigin>
-<link rel="preload" as="image" href="../media/site/w-home.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../media/site/ph-night.webp" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -21,41 +21,56 @@
   <nav aria-label="Sections">
     <ul>
       <li><a href="#menu">Menu</a></li>
-      <li class="wide"><a href="#inside">Inside a cup</a></li>
       <li class="wide"><a href="#pour">Pour one</a></li>
+      <li class="wide"><a href="#inside">Inside a cup</a></li>
       <li><a href="#find">Find us</a></li>
     </ul>
   </nav>
-  <span class="now" id="now" hidden><i></i><span></span></span>
+  <span class="clock" id="clock" aria-hidden="true">2:00 am</span>
 </header>
 
-<main>
-<!-- 1. The welcome: every drink is a tiny world you can drag between -->
-<section class="room r-worlds" id="top">
-  <div class="copy">
-    <h1><span class="thin">Every cup takes you</span> somewhere.</h1>
-    <p class="sub">Six little worlds, one in every cup. Drag to hop between them. We're open till 3 am, so no rush.</p>
-    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#find">Find us</a></div>
+<!-- The stage: one fixed, living backdrop behind the whole page. Sections have no background of their own;
+     they name a scene and the stage cross-fades to it, so nothing ever has an edge. -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="sts">
+    <div class="st st-night on" data-st="night">
+      <div class="kb"><img src="../media/site/ph-night.webp" alt="" width="1920" height="1072" fetchpriority="high"><video id="st-video" muted loop playsinline preload="none" data-src="../media/site/night.mp4"></video></div>
+    </div>
+    <div class="st st-morning" data-st="morning" data-bg="../media/site/bg-morning.webp"><i class="rays"></i></div>
+    <div class="st st-table" data-st="table" data-bg="../media/site/bg-table-soft.webp"></div>
+    <div class="st st-bar" data-st="bar" data-bg="../media/site/bg-bar-soft.webp"></div>
+    <div class="st st-world" data-st="world"></div>
+    <div class="st st-dusk" data-st="dusk" data-bg="../media/site/bg-dusk.webp"></div>
   </div>
-  <div class="worlds" id="w-box" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Six drink worlds. Use the left and right arrow keys to travel."></div>
-  <div class="cue" id="w-cue"><i></i>Drag to travel</div>
-  <div class="plate" aria-live="polite">
-    <small>You're in</small>
-    <div class="swap" id="w-swap"><strong id="w-name"></strong><p id="w-line"></p></div>
-    <div class="pick" id="w-pick"></div>
+  <div class="motes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <i class="speck"></i>
+</div>
+
+<main>
+<!-- 1. The hook: 2 am outside the Banjara Hills door -->
+<section class="sec hero on-dark live" id="top" data-hour="2:00 am" data-stage="night" data-scrub>
+  <div class="hero-in">
+    <h1><span class="ln"><span>The city sleeps.</span></span> <span class="ln"><span class="gold">We don't.</span></span></h1>
+    <div class="hero-side">
+      <p class="sub">Okay, we nap from 3 to 7. The other twenty hours, the coffee's on.</p>
+      <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#find">Find us</a></div>
+    </div>
   </div>
 </section>
 
-<!-- 2. Why it is called that -->
-<section class="free hello" id="hello">
-  <div>
-    <p class="say rv">We called it <b>Coffee &amp; More</b> because nobody ever orders just a coffee. Somebody wants a <img src="../media/g18/t-shake.webp" alt="" width="80" height="80" loading="lazy"><b>shake</b>. Somebody wants <img src="../media/site/p-momos.webp" alt="" width="80" height="80" loading="lazy"><b>momos</b>. And somebody says they're not hungry, then eats half your <img src="../media/site/p-waffle.webp" alt="" width="80" height="80" loading="lazy"><b>waffle</b>.</p>
-    <p class="rv">So we made room for all of it. Have a look around.</p>
+<!-- 2. 7 am: why it is called that. The sentence lights up as you scroll. -->
+<section class="sec story on-light" id="hello" data-hour="7:00 am" data-stage="morning" data-scrub>
+  <div class="story-text">
+    <p class="say" id="say">We called it <b>Coffee &amp; More</b> because nobody ever orders just a coffee. Somebody wants a <b>shake</b>. Somebody wants <b>momos</b>. And somebody says they're not hungry, then eats half your <b>waffle</b>.</p>
+    <p class="say-after rv">So every morning at 7, we make room for all of it.</p>
   </div>
-  <div class="hello-pics rv">
+  <div class="story-pics">
     <figure class="film arch" data-film>
-      <div class="pan"><img src="../media/site/ph-table.webp" alt="Friends sharing a cappuccino, cookies, a caramel doughnut and a chocolate sundae at a wooden cafe table" width="1200" height="1500" loading="lazy"></div>
-      <i class="glow"></i><i class="grain"></i>
+      <div class="pan"><img src="../media/site/ph-table.webp" alt="Friends sharing a cappuccino, cookies, a caramel doughnut and a chocolate sundae at a wooden cafe table" width="1200" height="1490" loading="lazy"></div>
+      <i class="glow"></i>
+    </figure>
+    <figure class="film pillpic">
+      <div class="pan"><img src="../media/site/ph-cup.webp" alt="Espresso running into a brown Coffee &amp; More cup, steam rising in warm light" width="900" height="900" loading="lazy"></div>
     </figure>
     <figure class="film coin">
       <div class="pan"><video data-reel muted loop playsinline preload="none" poster="../media/v/latte-art.jpg" src="../media/v/latte-art.mp4" aria-label="Steamed milk being poured into a cappuccino"></video></div>
@@ -64,11 +79,11 @@
 </section>
 
 <!-- 3. The menu: slide a cup or a plate into the ring -->
-<section class="room r-table" id="menu">
-  <div class="light" id="t-light"></div>
+<section class="sec r-table on-light" id="menu" data-hour="1:00 pm" data-stage="table">
+  <div class="bd"><div class="light" id="t-light"></div></div>
   <div class="copy">
     <h2>Pull up <span class="thin">a chair.</span></h2>
-    <p class="sub">This is the menu. Slide something into the ring and it'll tell you about itself.</p>
+    <p class="sub">This is the menu. Slide anything into the ring and it'll tell you about itself.</p>
     <div class="seg" role="group" aria-label="What is on the table">
       <button type="button" id="t-drinks" aria-pressed="true">Drinks</button>
       <button type="button" id="t-food" aria-pressed="false">Food</button>
@@ -88,24 +103,9 @@
   </div>
 </section>
 
-<!-- 4. What goes in: pull a drink apart -->
-<section class="room r-apart" id="inside">
-  <div class="ghost" id="a-ghost" aria-hidden="true"></div>
-  <div class="copy">
-    <h2>Nothing <span class="thin">to hide.</span></h2>
-    <p class="sub">Pull a drink open and see what really goes in. No secret powders, promise.</p>
-  </div>
-  <div class="zone" id="a-zone"><div class="rig" id="a-rig"></div></div>
-  <div class="cue off" id="a-cue"><i></i><span id="a-cuet">Drag up to close it</span></div>
-  <div class="plate">
-    <small>You're looking at</small>
-    <div class="swap" id="a-swap"><strong id="a-name"></strong><p id="a-line" aria-live="polite"></p></div>
-    <div class="pick" id="a-pick"></div>
-  </div>
-</section>
-
-<!-- 5. Your turn: hold to pour -->
-<section class="room r-pour" id="pour" aria-label="Pour one: a small pouring game">
+<!-- 4. 4 pm: your turn behind the counter -->
+<section class="sec r-pour on-light" id="pour" data-hour="4:00 pm" data-stage="bar" aria-label="Pour one: a small pouring game">
+  <div class="bd"></div>
   <div class="copy">
     <h2>Your turn <span class="thin">to pour.</span></h2>
     <p class="sub">Hold the button to pour. Let go on the line. Five drinks, and Mo keeps score.</p>
@@ -132,7 +132,7 @@
     <div><img src="../media/g17/shot.webp" alt="" loading="lazy"><b></b></div>
     <div><img src="../media/g17/cappuccino.webp" alt="" loading="lazy"><b></b></div>
     <div><img src="../media/g17/hotchoc.webp" alt="" loading="lazy"><b></b></div>
-    <div><img src="../media/g17/cooler.webp" alt="" loading="lazy"><b></b></div>
+    <div><img src="../media/site/q-cold.webp" alt="" loading="lazy"><b></b></div>
     <div><img src="../media/g17/shake.webp" alt="" loading="lazy"><b></b></div>
   </div>
   <button class="hold" id="p-hold" type="button"><i></i><span id="p-holdt">Hold to pour</span></button>
@@ -148,22 +148,33 @@
   </div>
 </section>
 
-<!-- 6. Night: a film still of the Banjara Hills door at 2 am -->
-<section class="room r-night film" id="night" data-film>
-  <div class="pan"><img src="../media/site/ph-night.webp" alt="The Coffee &amp; More entrance late at night, the round sign glowing above the door and the road wet from rain" width="1920" height="1080" loading="lazy"></div>
-  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <i class="scrim"></i><i class="grain"></i>
-  <figure class="film coin">
-    <div class="pan"><img src="../media/site/ph-cup.webp" alt="Espresso running into a brown Coffee &amp; More cup, steam rising in warm light" width="900" height="900" loading="lazy"></div>
-  </figure>
-  <div class="copy rv">
-    <h2>It's 2 am. <span class="thin">We're still up.</span></h2>
-    <p class="sub">Banjara Hills pours till 3. Come as you are, and bring whoever's still awake.</p>
+<!-- 5. 7 pm: every cup is a little world. Plays by itself; the dots let you pick. -->
+<section class="sec r-worlds on-dark" id="worlds" data-hour="7:00 pm" data-stage="world">
+  <div class="wcopy">
+    <h2 class="rv">Every cup takes you <span class="thin">somewhere.</span></h2>
+    <div class="swap" id="w-swap"><strong id="w-name"></strong><p id="w-line"></p></div>
+    <div class="ticks" id="w-pick" role="group" aria-label="Pick a cup"></div>
+  </div>
+</section>
+
+<!-- 6. 10 pm: what goes in. The drink comes apart by itself as it scrolls into view. -->
+<section class="sec r-apart on-dark" id="inside" data-hour="10:00 pm" data-stage="dusk" data-scrub>
+  <div class="bd"></div>
+  <div class="ghost" id="a-ghost" aria-hidden="true"></div>
+  <div class="copy">
+    <h2>Nothing <span class="thin">to hide.</span></h2>
+    <p class="sub">Keep scrolling and watch your drink come apart. No secret powders, promise.</p>
+  </div>
+  <div class="zone" id="a-zone"><div class="rig" id="a-rig"></div></div>
+  <div class="plate">
+    <small>You're looking at</small>
+    <div class="swap" id="a-swap"><strong id="a-name"></strong><p id="a-line" aria-live="polite"></p></div>
+    <div class="pick" id="a-pick"></div>
   </div>
 </section>
 
 <!-- 7. Where to find us -->
-<section class="free find" id="find">
+<section class="sec find on-dark" id="find" data-hour="1:30 am" data-stage="dusk">
   <h2 class="rv">Two houses. <span class="thin">One barely sleeps.</span></h2>
   <article class="house">
     <div class="hpic"><img src="../media/site/h-banjara.webp" alt="A tiny model of the Banjara Hills coffee shop at night, every window lit" width="1200" height="1200" loading="lazy"></div>
@@ -190,20 +201,16 @@
 </section>
 </main>
 
-<footer>
-  <div class="room r-bye film" id="bye" data-film>
-    <div class="pan"><img src="../media/site/ph-hall.webp" alt="Inside Coffee &amp; More at dusk: hanging filament bulbs under a curved wooden ceiling, people talking at the tables" width="1920" height="1080" loading="lazy"></div>
-    <i class="scrim"></i><i class="grain"></i>
-    <div class="byebox">
-      <div>
-        <p class="bye">See you <span class="thin">soon.</span></p>
-        <p>Or at 2:45 am. That works too.</p>
-        <p class="links"><a href="https://www.instagram.com/coffeeandmoreind/" target="_blank" rel="noopener">Instagram</a><a href="tel:+917032516999">Call Banjara Hills</a><a href="tel:+917995559764">Call Hitech City</a></p>
-      </div>
-      <img class="flymo" src="../media/g17/mo-saucer.webp" alt="Mo the robot barista flying past on a saucer, holding a cup" width="500" height="600" loading="lazy">
+<footer class="sec on-dark" id="bye" data-hour="2:45 am" data-stage="night">
+  <img class="flymo" src="../media/g17/mo-saucer.webp" alt="Mo the robot barista flying past on a saucer, holding a cup" width="601" height="817" loading="lazy">
+  <div class="byebox">
+    <div class="rv">
+      <p class="bye">See you <span class="thin">soon.</span></p>
+      <p>Or at 2:45 am. That works too.</p>
+      <p class="links"><a href="https://www.instagram.com/coffeeandmoreind/" target="_blank" rel="noopener">Instagram</a><a href="tel:+917032516999">Call Banjara Hills</a><a href="tel:+917995559764">Call Hitech City</a></p>
     </div>
   </div>
-  <p class="fine">A concept site for Coffee &amp; More, Hyderabad. The pictures here were made for this preview: the photographs are AI re-creations of the cafe's own Instagram pictures, the little worlds and cut-outs are generated, and the layers in "Nothing to hide" are an illustration, not the shop's recipe card. The short clip of milk being poured is from the cafe's Instagram.</p>
+  <p class="fine">A concept site for Coffee &amp; More, Hyderabad. The pictures here were made for this preview: the photographs and the moving street scene are AI re-creations of the cafe's own Instagram pictures, the little worlds and cut-outs are generated, and the layers in "Nothing to hide" are an illustration, not the shop's recipe card. The short clip of milk being poured is from the cafe's Instagram.</p>
 </footer>
 
 <script src="site.js" defer></script>
