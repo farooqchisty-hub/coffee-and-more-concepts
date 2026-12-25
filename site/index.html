@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee & More, Hyderabad</title>
+<meta name="description" content="Coffee & More, Hyderabad. Coffee, shakes, hot chocolate and a lot more, in Banjara Hills till 3 am and in Hitech City.">
+<meta name="theme-color" content="#361e14">
+<link rel="icon" href="../media/g18/seal.webp">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/outfit.woff2" crossorigin>
+<link rel="preload" as="image" href="../media/site/w-home.webp" fetchpriority="high">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Coffee &amp; More, back to the top"><img src="../media/g18/seal.webp" alt="" width="42" height="42"><span>Coffee &amp; More</span></a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li class="wide"><a href="#inside">Inside a cup</a></li>
+      <li class="wide"><a href="#pour">Pour one</a></li>
+      <li><a href="#find">Find us</a></li>
+    </ul>
+  </nav>
+  <span class="now" id="now" hidden><i></i><span></span></span>
+</header>
+
+<main>
+<!-- 1. The welcome: every drink is a tiny world you can drag between -->
+<section class="room r-worlds" id="top">
+  <div class="copy">
+    <h1><span class="thin">Every cup takes you</span> somewhere.</h1>
+    <p class="sub">Six little worlds, one in every cup. Drag to hop between them. We're open till 3 am, so no rush.</p>
+    <div class="ctas"><a class="btn pri" href="#menu">See the menu</a><a class="btn" href="#find">Find us</a></div>
+  </div>
+  <div class="worlds" id="w-box" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Six drink worlds. Use the left and right arrow keys to travel."></div>
+  <div class="cue" id="w-cue"><i></i>Drag to travel</div>
+  <div class="plate" aria-live="polite">
+    <small>You're in</small>
+    <div class="swap" id="w-swap"><strong id="w-name"></strong><p id="w-line"></p></div>
+    <div class="pick" id="w-pick"></div>
+  </div>
+</section>
+
+<!-- 2. Why it is called that -->
+<section class="free hello" id="hello">
+  <div>
+    <p class="say rv">We called it <b>Coffee &amp; More</b> because nobody ever orders just a coffee. Somebody wants a <img src="../media/g18/t-shake.webp" alt="" width="80" height="80" loading="lazy"><b>shake</b>. Somebody wants <img src="../media/site/p-momos.webp" alt="" width="80" height="80" loading="lazy"><b>momos</b>. And somebody says they're not hungry, then eats half your <img src="../media/site/p-waffle.webp" alt="" width="80" height="80" loading="lazy"><b>waffle</b>.</p>
+    <p class="rv">So we made room for all of it. Have a look around.</p>
+  </div>
+  <div class="hello-pics rv">
+    <figure class="film arch" data-film>
+      <div class="pan"><img src="../media/site/ph-table.webp" alt="Friends sharing a cappuccino, cookies, a caramel doughnut and a chocolate sundae at a wooden cafe table" width="1200" height="1500" loading="lazy"></div>
+      <i class="glow"></i><i class="grain"></i>
+    </figure>
+    <figure class="film coin">
+      <div class="pan"><video data-reel muted loop playsinline preload="none" poster="../media/v/latte-art.jpg" src="../media/v/latte-art.mp4" aria-label="Steamed milk being poured into a cappuccino"></video></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. The menu: slide a cup or a plate into the ring -->
+<section class="room r-table" id="menu">
+  <div class="light" id="t-light"></div>
+  <div class="copy">
+    <h2>Pull up <span class="thin">a chair.</span></h2>
+    <p class="sub">This is the menu. Slide something into the ring and it'll tell you about itself.</p>
+    <div class="seg" role="group" aria-label="What is on the table">
+      <button type="button" id="t-drinks" aria-pressed="true">Drinks</button>
+      <button type="button" id="t-food" aria-pressed="false">Food</button>
+    </div>
+  </div>
+  <div class="play" id="t-play">
+    <div class="dock" id="t-dock" aria-hidden="true">
+      <svg viewBox="0 0 600 600"><defs><path id="rp" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/></defs><text><textPath href="#rp" id="t-ring" textLength="1750" lengthAdjust="spacing"></textPath></text></svg>
+      <div class="land"></div>
+    </div>
+  </div>
+  <div class="cue" id="t-cue"><i></i><span id="t-cuet">Drag a cup into the ring</span></div>
+  <div class="plate">
+    <small>In the ring</small>
+    <div class="swap" id="t-swap"><strong id="t-name">Nothing yet</strong><p id="t-line" aria-live="polite">Slide something over and it will introduce itself.</p></div>
+    <div class="pick" id="t-pick"></div>
+  </div>
+</section>
+
+<!-- 4. What goes in: pull a drink apart -->
+<section class="room r-apart" id="inside">
+  <div class="ghost" id="a-ghost" aria-hidden="true"></div>
+  <div class="copy">
+    <h2>Nothing <span class="thin">to hide.</span></h2>
+    <p class="sub">Pull a drink open and see what really goes in. No secret powders, promise.</p>
+  </div>
+  <div class="zone" id="a-zone"><div class="rig" id="a-rig"></div></div>
+  <div class="cue off" id="a-cue"><i></i><span id="a-cuet">Drag up to close it</span></div>
+  <div class="plate">
+    <small>You're looking at</small>
+    <div class="swap" id="a-swap"><strong id="a-name"></strong><p id="a-line" aria-live="polite"></p></div>
+    <div class="pick" id="a-pick"></div>
+  </div>
+</section>
+
+<!-- 5. Your turn: hold to pour -->
+<section class="room r-pour" id="pour" aria-label="Pour one: a small pouring game">
+  <div class="copy">
+    <h2>Your turn <span class="thin">to pour.</span></h2>
+    <p class="sub">Hold the button to pour. Let go on the line. Five drinks, and Mo keeps score.</p>
+  </div>
+  <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+  <div class="counter"></div>
+  <img class="spout" id="p-spout" src="../media/g17/spout.jpg" alt="" width="486" height="701" loading="lazy">
+  <div class="stream" id="p-stream"></div>
+  <div class="col" id="p-col">
+    <div class="liq"><div class="fillbox"><div class="fill" id="p-fill"><b id="p-foam"></b></div></div></div>
+    <div class="mark" id="p-mark"><span>Stop here</span></div>
+    <img class="glass" id="p-glass" src="../media/g17/glass.jpg" alt="An empty glass under the tap" width="675" height="861" loading="lazy">
+    <i class="drip l" id="p-dl"></i><i class="drip r" id="p-dr"></i><i class="puddle" id="p-pud"></i>
+  </div>
+  <img class="mo" id="p-mo" src="../media/g17/mo-wave.webp" alt="Mo, a small robot barista built from a Coffee &amp; More cup" width="616" height="763" loading="lazy">
+  <div class="bubble" id="p-say" role="status" aria-live="polite"></div>
+  <div class="ticket">
+    <small id="p-no">Order 1 of 5</small>
+    <strong id="p-tname">Espresso</strong>
+    <p id="p-note">Short and fast. Let go early.</p>
+  </div>
+  <div class="hud"><small>Score</small><div class="num" id="p-score">000</div></div>
+  <div class="queue" id="p-queue" aria-hidden="true">
+    <div><img src="../media/g17/shot.webp" alt="" loading="lazy"><b></b></div>
+    <div><img src="../media/g17/cappuccino.webp" alt="" loading="lazy"><b></b></div>
+    <div><img src="../media/g17/hotchoc.webp" alt="" loading="lazy"><b></b></div>
+    <div><img src="../media/g17/cooler.webp" alt="" loading="lazy"><b></b></div>
+    <div><img src="../media/g17/shake.webp" alt="" loading="lazy"><b></b></div>
+  </div>
+  <button class="hold" id="p-hold" type="button"><i></i><span id="p-holdt">Hold to pour</span></button>
+  <div class="end" id="p-end" hidden>
+    <div class="endcard">
+      <img id="p-endmo" src="../media/g17/mo-cheer.webp" alt="" loading="lazy">
+      <div class="num big" id="p-final">0</div>
+      <p>out of 500</p>
+      <h3 id="p-rank">Trainee</h3>
+      <p id="p-best">Your best: 0</p>
+      <div class="ctas"><button class="btn pri" id="p-again" type="button">Pour again</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Night: a film still of the Banjara Hills door at 2 am -->
+<section class="room r-night film" id="night" data-film>
+  <div class="pan"><img src="../media/site/ph-night.webp" alt="The Coffee &amp; More entrance late at night, the round sign glowing above the door and the road wet from rain" width="1920" height="1080" loading="lazy"></div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <i class="scrim"></i><i class="grain"></i>
+  <figure class="film coin">
+    <div class="pan"><img src="../media/site/ph-cup.webp" alt="Espresso running into a brown Coffee &amp; More cup, steam rising in warm light" width="900" height="900" loading="lazy"></div>
+  </figure>
+  <div class="copy rv">
+    <h2>It's 2 am. <span class="thin">We're still up.</span></h2>
+    <p class="sub">Banjara Hills pours till 3. Come as you are, and bring whoever's still awake.</p>
+  </div>
+</section>
+
+<!-- 7. Where to find us -->
+<section class="free find" id="find">
+  <h2 class="rv">Two houses. <span class="thin">One barely sleeps.</span></h2>
+  <article class="house">
+    <div class="hpic"><img src="../media/site/h-banjara.webp" alt="A tiny model of the Banjara Hills coffee shop at night, every window lit" width="1200" height="1200" loading="lazy"></div>
+    <div class="rv">
+      <p class="state" id="s-b" hidden><i></i><span></span></p>
+      <h3>Banjara Hills</h3>
+      <p class="hrs">7 am to 3 am</p>
+      <p class="note">The night owl. Opens at 7, shuts at 3, and yes, that's 3 in the morning.</p>
+      <address>B4 &amp; B5, Bhasker Plaza, Road No. 1, Banjara Hills, Hyderabad 500034</address>
+      <div class="hlinks"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+%26+More+Bhasker+Plaza+Road+No+1+Banjara+Hills+Hyderabad" target="_blank" rel="noopener">Get directions</a><a href="tel:+917032516999">+91 70325 16999</a></div>
+    </div>
+  </article>
+  <article class="house">
+    <div class="hpic"><img src="../media/site/h-hitech.webp" alt="A tiny model of the Hitech City coffee shop under a glass office building" width="1200" height="1200" loading="lazy"></div>
+    <div class="rv">
+      <p class="state" id="s-h" hidden><i></i><span></span></p>
+      <h3>Hitech City</h3>
+      <p class="hrs">10:30 am to 11 pm</p>
+      <p class="note">The one near work. For the meeting that should have been a coffee anyway.</p>
+      <address>Ground Floor, Meera One, Image Gardens Road, Madhapur, Hyderabad 500081</address>
+      <div class="hlinks"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+%26+More+Meera+One+Image+Gardens+Road+Madhapur+Hyderabad" target="_blank" rel="noopener">Get directions</a><a href="tel:+917995559764">+91 79955 59764</a></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <div class="room r-bye film" id="bye" data-film>
+    <div class="pan"><img src="../media/site/ph-hall.webp" alt="Inside Coffee &amp; More at dusk: hanging filament bulbs under a curved wooden ceiling, people talking at the tables" width="1920" height="1080" loading="lazy"></div>
+    <i class="scrim"></i><i class="grain"></i>
+    <div class="byebox">
+      <div>
+        <p class="bye">See you <span class="thin">soon.</span></p>
+        <p>Or at 2:45 am. That works too.</p>
+        <p class="links"><a href="https://www.instagram.com/coffeeandmoreind/" target="_blank" rel="noopener">Instagram</a><a href="tel:+917032516999">Call Banjara Hills</a><a href="tel:+917995559764">Call Hitech City</a></p>
+      </div>
+      <img class="flymo" src="../media/g17/mo-saucer.webp" alt="Mo the robot barista flying past on a saucer, holding a cup" width="500" height="600" loading="lazy">
+    </div>
+  </div>
+  <p class="fine">A concept site for Coffee &amp; More, Hyderabad. The pictures here were made for this preview: the photographs are AI re-creations of the cafe's own Instagram pictures, the little worlds and cut-outs are generated, and the layers in "Nothing to hide" are an illustration, not the shop's recipe card. The short clip of milk being poured is from the cafe's Instagram.</p>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
